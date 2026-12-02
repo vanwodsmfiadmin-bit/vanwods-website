@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import products from '../data/products.json';
+const tones = ['moss', 'sand', 'forest', 'white'];
+---
+<Layout title="Loans & savings" description="Micro Credit, Small Micro Enterprise, MicroPEPs and Solar loans, with Pledge, Flexi and Pikinini Kea savings.">
+  <PageHero title="Loans and savings" intro="VANWODS is a group savings scheme that follows the Grameen model. Whether you want to save for your family's future or need capital to grow your business, we are here to help." />
+
+  <section class="band band--paper">
+    <div class="wrap">
+      <h2>Loans</h2>
+      <p class="lead narrow">Every loan comes with weekly savings. When your loan is released, 5% of it goes straight into your Pledge Savings. It is still your money.</p>
+      <div class="grid grid--2 list">
+        {(products.loans ?? []).map((p, i) => (
+          <article class={`card card--${tones[i % tones.length]}`}>
+            <Icon name={p.icon} />
+            <h3>{p.name}</h3>
+            <p class="best"><strong>Best for:</strong> {p.best_for}</p>
+            <p>{p.summary}</p>
+            {(p.points ?? []).length > 0 && <ul class="ticks">{(p.points ?? []).map((x) => <li>{x}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave from="var(--paper)" to="var(--sand)" />
+  <section class="band band--sand">
+    <div class="wrap">
+      <h2>Savings</h2>
+      <p class="lead narrow">Save a little every week. Your savings grow with you, and they are always yours.</p>
+      <div class="grid grid--3 list">
+        {(products.savings ?? []).map((p) => (
+          <article class="card card--white">
+            <Icon name={p.icon} />
+            <h3>{p.name}</h3>
+            <p class="best"><strong>Best for:</strong> {p.best_for}</p>
+            <p>{p.summary}</p>
+            {(p.points ?? []).length > 0 && <ul class="ticks">{(p.points ?? []).map((x) => <li>{x}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+      <p class="rates">{products.rates_note}</p>
+      <div class="btn-row"><a class="btn btn--forest" href="/join/">How to join</a><a class="btn btn--ghost" href="/contact/">Find a branch</a></div>
+    </div>
+  </section>
+  <Wave from="var(--sand)" to="var(--forest-deep)" flip />
+</Layout>
+
+<style>
+  .list { margin-top: 2rem; }
+  .card--forest :global(.icon) { color: var(--gold); }
+  .card--white :global(.icon), .card--sand :global(.icon) { color: var(--forest); }
+  .best { font-size: 1.05rem; }
+  .rates { margin: 2rem 0 1.25rem; font-weight: 600; }
+</style>

@@ -1,0 +1,19 @@
+---
+import Wave from './Wave.astro';
+const { title, intro = '', next = 'var(--paper)' } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{title}</h1>
+    {intro && <p class="page-intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+<Wave from="var(--forest)" to={next} />
+
+<style>
+  .page-hero { background: var(--forest); color: #fff; padding: clamp(3rem, 7vw, 5rem) 0 1.5rem; }
+  .page-hero h1 { max-width: 22ch; }
+  .page-intro { font-size: 1.2rem; color: #E3E8D6; max-width: 60ch; }
+  .page-hero :global(.btn--ghost) { color: #fff; }
+</style>

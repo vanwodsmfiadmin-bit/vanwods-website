@@ -1,0 +1,443 @@
+# Pages CMS settings for the VANWODS website.
+# Staff edit the website at https://app.pagescms.org – no code needed.
+# Each save updates the live website in about 2 minutes.
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  # ---------- Things that change often ----------
+  - name: news
+    label: News
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Short and clear, for example "Open Day in Santo on 14 July".
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: Short summary
+        type: text
+        description: One or two sentences. Shown on the home page and news list.
+      - name: image
+        label: Photo (optional)
+        type: image
+        description: Landscape photos look best. Only use photos of people who agreed to be on the website.
+      - name: image_alt
+        label: Describe the photo
+        type: string
+        description: For people who cannot see the photo, for example "Members at a centre meeting in Tanna".
+      - name: draft
+        label: Hide this news (draft)
+        type: boolean
+        default: false
+        description: Turn on to save without showing it on the website.
+      - name: body
+        label: Full story
+        type: rich-text
+
+  - name: settings
+    label: Notice, numbers and contact
+    type: file
+    path: src/data/settings.json
+    fields:
+      - name: notice_show
+        label: Show a notice at the top of every page
+        type: boolean
+        description: Use for holidays, closures or urgent news.
+      - name: notice_text
+        label: Notice text
+        type: string
+      - name: stats
+        label: Numbers on the home page
+        type: object
+        list:
+          min: 1
+          max: 4
+        fields:
+          - name: value
+            label: Number
+            type: string
+            description: For example "4,500+".
+          - name: label
+            label: What it means
+            type: string
+      - name: cashier_hours
+        label: Opening hours
+        type: string
+      - name: phone
+        label: Main phone number
+        type: string
+      - name: email
+        label: Main email address
+        type: string
+      - name: member_form_url
+        label: Link to the "call me back" form for new members (optional)
+        type: string
+        description: Paste a Google Form link. Leave empty to hide the button.
+      - name: partner_form_url
+        label: Link to the partner enquiry form (optional)
+        type: string
+        description: Paste a Google Form link. If empty, partners are sent to the email address above.
+      - name: facebook_url
+        label: Facebook page link (optional)
+        type: string
+      - name: site_name
+        label: Website name
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+
+  - name: branches
+    label: Branches
+    type: file
+    path: src/data/branches.json
+    fields:
+      - name: branches
+        label: Branches
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Branch name
+            type: string
+            required: true
+          - name: island
+            label: Island
+            type: string
+          - name: address
+            label: Address
+            type: text
+          - name: phone
+            label: Phone
+            type: string
+          - name: email
+            label: Email
+            type: string
+          - name: map_url
+            label: Google Maps link (optional)
+            type: string
+
+  # ---------- Pages ----------
+  - name: home
+    label: Home page
+    type: file
+    path: src/data/home.json
+    fields:
+      - name: hero_eyebrow
+        label: Small line above the big title
+        type: string
+      - name: hero_title
+        label: Big title
+        type: string
+      - name: hero_text
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Big background photo (optional)
+        type: image
+        description: Leave empty to show the island drawing.
+      - name: hero_image_alt
+        label: Describe the background photo
+        type: string
+      - name: why_title
+        label: Second section title
+        type: string
+      - name: why_text
+        label: Second section text
+        type: text
+      - name: why_points
+        label: Second section ticks
+        type: string
+        list:
+          max: 5
+      - name: why_image
+        label: Second section photo (optional)
+        type: image
+      - name: why_image_alt
+        label: Describe the second section photo
+        type: string
+
+  - name: stories
+    label: Member stories
+    type: collection
+    path: src/content/stories
+    filename: "{primary}.md"
+    view:
+      fields: [name, consent]
+      primary: name
+    fields:
+      - name: name
+        label: Member's name
+        type: string
+        required: true
+      - name: place
+        label: Island or village
+        type: string
+      - name: business
+        label: Business
+        type: string
+      - name: member_since
+        label: Member since (year)
+        type: string
+      - name: quote
+        label: Her or his words
+        type: text
+        required: true
+      - name: photo
+        label: Photo
+        type: image
+      - name: consent
+        label: The member has given written consent to appear on the website
+        type: boolean
+        default: false
+        description: The story is only shown when this is turned on.
+
+  - name: products
+    label: Loans and savings
+    type: file
+    path: src/data/products.json
+    fields:
+      - name: loans
+        label: Loans
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields: &productFields
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: icon
+            label: Picture
+            type: select
+            options:
+              values:
+                - { value: seedling, label: Seedling }
+                - { value: sapling, label: Young tree }
+                - { value: seed, label: Seed }
+                - { value: leaf, label: Leaf }
+                - { value: sun, label: Sun }
+                - { value: child, label: Child }
+                - { value: briefcase, label: Briefcase }
+                - { value: hands, label: Hands }
+                - { value: group, label: Group of five }
+          - name: best_for
+            label: Best for
+            type: string
+          - name: summary
+            label: Description
+            type: text
+          - name: points
+            label: Key points
+            type: string
+            list: true
+      - name: savings
+        label: Savings
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields: *productFields
+      - name: rates_note
+        label: Note about rates and fees
+        type: text
+
+  - name: faq
+    label: Questions and answers
+    type: file
+    path: src/data/faq.json
+    fields:
+      - name: questions
+        label: Questions
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: answer
+            label: Answer
+            type: text
+
+  - name: about
+    label: About us page
+    type: file
+    path: src/data/about.json
+    fields:
+      - name: intro
+        label: Introduction
+        type: text
+      - name: history_title
+        label: History title
+        type: string
+      - name: history_text
+        label: History text
+        type: text
+      - name: milestones
+        label: Milestones
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year} {text}"
+        fields:
+          - name: year
+            label: Year
+            type: string
+          - name: text
+            label: What happened
+            type: string
+      - name: mission
+        label: Mission
+        type: text
+      - name: principles
+        label: Four principles
+        type: string
+        list: true
+      - name: values
+        label: Values
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Value
+            type: string
+          - name: text
+            label: Meaning
+            type: string
+      - name: governance
+        label: Governance text
+        type: text
+
+  - name: trustees
+    label: Board of Trustees
+    type: file
+    path: src/data/trustees.json
+    fields:
+      - name: trustees
+        label: Trustees
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{role}: {name}"
+        fields:
+          - name: name
+            label: Full name
+            type: string
+            description: The board list appears on the website once at least one name is filled in.
+          - name: role
+            label: Role
+            type: string
+          - name: expertise
+            label: Area of expertise
+            type: string
+
+  - name: support
+    label: Support & partner page
+    type: file
+    path: src/data/support.json
+    fields:
+      - name: hero_title
+        label: Big title
+        type: string
+      - name: hero_text
+        label: Text under the title
+        type: text
+      - name: waiting_figure
+        label: Members waiting for a loan (optional)
+        type: string
+        description: A number, for example "320". Leave empty to hide.
+      - name: why
+        label: Why support matters now
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: label
+            label: Small label
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
+      - name: model
+        label: How our model works (steps)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Step
+            type: string
+          - name: text
+            label: Explanation
+            type: string
+      - name: differences
+        label: VANWODS compared with a typical bank
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{topic}"
+        fields:
+          - name: topic
+            label: Topic
+            type: string
+          - name: vanwods
+            label: VANWODS
+            type: string
+          - name: bank
+            label: A typical bank
+            type: string
+      - name: ways
+        label: Ways to work with us
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text

@@ -1,0 +1,36 @@
+{
+  "branches": [
+    {
+      "name": "Head Office – Port Vila",
+      "island": "Efate",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "map_url": ""
+    },
+    {
+      "name": "Santo Branch",
+      "island": "Espiritu Santo",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "map_url": ""
+    },
+    {
+      "name": "Malekula Branch",
+      "island": "Malekula",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "map_url": ""
+    },
+    {
+      "name": "Tanna Branch",
+      "island": "Tanna",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "map_url": ""
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import about from '../data/about.json';
+import trusteesData from '../data/trustees.json';
+const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.trim());
+---
+<Layout title="About us" description={about.intro}>
+  <PageHero title="About VANWODS" intro={about.intro} />
+
+  <section class="band band--paper">
+    <div class="wrap split history">
+      <div>
+        <h2>{about.history_title}</h2>
+        <p>{about.history_text}</p>
+      </div>
+      <ol class="timeline" aria-label="Milestones">
+        {(about.milestones ?? []).map((m) => (
+          <li><span class="year">{m.year}</span><span>{m.text}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Wave from="var(--paper)" to="var(--sand)" />
+  <section class="band band--sand">
+    <div class="wrap narrow center">
+      <Icon name="sapling" />
+      <h2>Our mission</h2>
+      <p class="mission">{about.mission}</p>
+    </div>
+  </section>
+  <Wave from="var(--sand)" to="var(--paper)" flip />
+
+  <section class="band band--paper">
+    <div class="wrap split top">
+      <div>
+        <h2>Four simple principles</h2>
+        <p>Every member and every staff member lives by them.</p>
+        <ol class="principles">{(about.principles ?? []).map((p) => <li>{p}</li>)}</ol>
+      </div>
+      <div>
+        <h2>Our values</h2>
+        <dl class="values">
+          {(about.values ?? []).map((v) => (<div><dt>{v.name}</dt><dd>{v.text}</dd></div>))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist">
+    <div class="wrap">
+      <div class="narrow">
+        <h2>Governance</h2>
+        <p>{about.governance}</p>
+      </div>
+      {trustees.length > 0 && (
+        <>
+          <h3 class="board-title">Board of Trustees</h3>
+          <ul class="grid grid--3 board">
+            {trustees.map((t) => (
+              <li class="card card--white"><p class="t-name">{t.name}</p><p class="t-role">{t.role}</p>{t.expertise && <p class="t-exp">{t.expertise}</p>}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+  <Wave from="var(--mist)" to="var(--forest-deep)" />
+</Layout>
+
+<style>
+  .history { align-items: start; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 3px solid var(--moss); }
+  .timeline li { position: relative; display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: .6rem 0; }
+  .timeline li::before { content: ""; position: absolute; left: calc(-1.5rem - 9px); top: 1.05rem; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 3px solid var(--forest); }
+  .year { font-family: var(--head); font-weight: 600; color: var(--forest); }
+  .mission { font-family: var(--head); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.45; }
+  .band--sand :global(.icon) { margin-inline: auto; color: var(--forest); }
+  .top { align-items: start; }
+  .principles { padding-left: 1.4rem; font-family: var(--head); font-size: 1.3rem; }
+  .principles li { margin-bottom: .5rem; padding-left: .3rem; }
+  .principles li::marker { color: var(--forest); font-weight: 600; }
+  .values { margin: 0; }
+  .values div { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .values dt { font-family: var(--head); font-weight: 600; font-size: 1.1rem; }
+  .values dd { margin: .2rem 0 0; color: var(--ink-soft); }
+  .board-title { margin-top: 2.5rem; }
+  .board { list-style: none; padding: 0; }
+  .board p { margin: 0; }
+  .t-name { font-family: var(--head); font-size: 1.2rem; }
+  .t-role { color: var(--forest); font-weight: 600; }
+  .t-exp { color: var(--ink-soft); font-size: .95rem; }
+</style>

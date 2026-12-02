@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import faq from '../data/faq.json';
+import settings from '../data/settings.json';
+import branchesData from '../data/branches.json';
+const forYou = [
+  { icon: 'seedling', title: 'You sell at the market', text: 'and want capital to grow your stall.' },
+  { icon: 'child', title: 'You are a parent', text: 'saving for school fees every year.' },
+  { icon: 'sun', title: 'You need power at home', text: 'or want to start sewing or cold storage.' },
+  { icon: 'briefcase', title: 'You work for a company', text: 'and want an easy credit line.' },
+];
+const steps = [
+  { title: 'Talk to us', text: 'Visit a branch, or ask your community leader to invite VANWODS for an awareness visit.' },
+  { title: 'Form a group of five', text: 'Find four friends or neighbours who want to save and grow together.' },
+  { title: 'Join the training', text: 'Five weekly sessions on how VANWODS works, saving and managing money.' },
+  { title: 'Register', text: 'Fill in the membership form. You receive your passbook and member ID at your first centre meeting.' },
+  { title: 'Save, then borrow', text: 'After at least five weeks of saving, you can apply for your first loan.' },
+];
+const branches = branchesData.branches ?? [];
+---
+<Layout title="Join VANWODS" description="Join a group of five in your community, save from VT200 a week and borrow when you are ready.">
+  <PageHero title="Start your own business with VT200 a week" intro="Join a group of five in your community, save a little every week, and borrow when you are ready. No collateral. Your group's trust is your guarantee.">
+    <div class="btn-row">
+      {settings.member_form_url
+        ? <a class="btn btn--gold" href={settings.member_form_url}>Ask us to call you</a>
+        : <a class="btn btn--gold" href="#talk">Talk to us</a>}
+      <a class="btn btn--ghost" href="/loans-savings/">See loans and savings</a>
+    </div>
+  </PageHero>
+
+  <section class="band band--paper">
+    <div class="wrap">
+      <h2>VANWODS is for you if…</h2>
+      <ul class="grid grid--2 foryou">
+        {forYou.map((f) => (<li><Icon name={f.icon} /><p><strong>{f.title}</strong> {f.text}</p></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <Wave from="var(--paper)" to="var(--sand)" />
+  <section class="band band--sand">
+    <div class="wrap">
+      <h2>Five steps to become a member</h2>
+      <p class="lead">About five weeks from your first meeting to your first loan.</p>
+      <ol class="steps">
+        {steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+      </ol>
+      <p class="note">When you join, you open your Pledge Savings with a small starting balance and pay one-time fees for membership, your passbook and your member ID. Your Field Account Officer explains the current amounts during training.</p>
+    </div>
+  </section>
+  <Wave from="var(--sand)" to="var(--paper)" flip />
+
+  <section class="band band--paper">
+    <div class="wrap narrow">
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        {(faq.questions ?? []).map((q) => (
+          <details><summary>{q.question}</summary><p>{q.answer}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist" id="talk">
+    <div class="wrap split">
+      <div>
+        <h2>Ready to start?</h2>
+        <p>Visit your nearest branch in the morning, or talk to a Field Account Officer at a centre meeting near you.</p>
+        <p class="hours">{settings.cashier_hours}</p>
+        {settings.member_form_url && <a class="btn btn--forest" href={settings.member_form_url}>Ask us to call you</a>}
+      </div>
+      <ul class="branch-list">
+        {branches.map((b) => (
+          <li>
+            <Icon name="pin" />
+            <div>
+              <p class="b-name">{b.name}</p>
+              <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Wave from="var(--mist)" to="var(--forest-deep)" />
+</Layout>
+
+<style>
+  .foryou { list-style: none; padding: 0; margin-top: 1.5rem; }
+  .foryou li { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+  .foryou :global(.icon) { flex: 0 0 48px; width: 48px; height: 48px; margin: 0; color: var(--forest); }
+  .foryou p { margin: 0; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  .steps li { counter-increment: s; background: var(--paper); border-radius: var(--radius); padding: 1.5rem; position: relative; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--forest); color: #fff; font-family: var(--head); font-size: 1.25rem; margin-bottom: .75rem; }
+  .steps h3 { font-size: 1.2rem; }
+  .steps p { margin: 0; font-size: 1rem; }
+  .note { max-width: 64ch; }
+  .faq details { border-bottom: 1px solid var(--line); padding: .25rem 0; }
+  .faq summary { cursor: pointer; font-family: var(--head); font-size: 1.2rem; padding: .9rem 2rem .9rem 0; position: relative; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: .25rem; top: .7rem; font-size: 1.5rem; color: var(--forest); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 0 0 1rem; color: var(--ink-soft); }
+  .hours { font-weight: 600; }
+  .branch-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .branch-list li { display: flex; gap: 1rem; align-items: center; background: #fff; border-radius: var(--radius); padding: 1rem 1.25rem; }
+  .branch-list :global(.icon) { width: 40px; height: 40px; margin: 0; color: var(--forest); flex: 0 0 40px; }
+  .branch-list p { margin: 0; }
+  .b-name { font-family: var(--head); font-size: 1.1rem; }
+</style>

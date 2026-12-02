@@ -1,0 +1,45 @@
+---
+// Illustrated sunrise over Vanuatu's islands, with a seedling growing on the shore.
+// Shown when no hero photo has been uploaded.
+---
+<svg class="hero-art" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F3826" />
+      <stop offset=".62" stop-color="#2B4A33" />
+      <stop offset="1" stop-color="#5E6B3A" />
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".78" r=".45">
+      <stop offset="0" stop-color="#E5A823" stop-opacity=".55" />
+      <stop offset="1" stop-color="#E5A823" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="720" fill="url(#glow)" />
+  <circle cx="720" cy="560" r="92" fill="#E5A823" />
+  <circle cx="720" cy="560" r="130" fill="none" stroke="#E5A823" stroke-opacity=".35" stroke-width="2" />
+  <circle cx="720" cy="560" r="175" fill="none" stroke="#E5A823" stroke-opacity=".18" stroke-width="2" />
+  <!-- far islands -->
+  <path d="M0 560 C120 520 210 470 330 500 C420 520 470 560 560 566 L560 720 L0 720 Z" fill="#7C8550" />
+  <path d="M880 570 C960 520 1040 450 1150 470 C1260 490 1330 540 1440 530 L1440 720 L880 720 Z" fill="#7C8550" />
+  <!-- sea -->
+  <rect y="590" width="1440" height="130" fill="#3F5E46" />
+  <path d="M120 618h90M300 640h140M980 628h120M1180 650h90M560 660h80" stroke="#E5A823" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" />
+  <!-- near hills -->
+  <path d="M0 640 C160 600 300 610 420 650 C520 684 600 690 700 700 L0 720 Z" fill="#A2A45C" />
+  <path d="M760 720 C900 650 1060 620 1220 640 C1320 652 1390 640 1440 628 L1440 720 Z" fill="#A2A45C" />
+  <!-- namele fronds, left -->
+  <g fill="none" stroke="#C9C98F" stroke-width="5" stroke-linecap="round">
+    <path d="M150 660 C150 560 190 480 250 430" />
+    <path d="M168 590 l-38 -18 M178 560 l-36 -22 M190 532 l-32 -24 M204 506 l-28 -24 M220 482 l-24 -22 M172 600 l34 -24 M182 570 l34 -26 M196 540 l32 -26 M212 512 l28 -26 M228 488 l24 -22" stroke-width="4" />
+  </g>
+  <!-- seedling on right shore -->
+  <g class="sprout-grow">
+    <path d="M1080 640 V520" stroke="#E5A823" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M1080 560 C1080 520 1050 494 1006 494 C1006 534 1036 560 1080 560 Z" fill="#E5A823" />
+    <path d="M1080 532 C1080 486 1114 456 1162 456 C1162 502 1128 532 1080 532 Z" fill="#F0C55A" />
+  </g>
+</svg>
+
+<style>
+  .hero-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+</style>

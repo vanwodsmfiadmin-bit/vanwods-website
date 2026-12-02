@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Wave from '../../components/Wave.astro';
+import Img from '../../components/Img.astro';
+import { getCollection } from 'astro:content';
+const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Layout title="News" description="News and announcements from VANWODS Microfinance.">
+  <PageHero title="News" intro="Announcements, events and stories from our centres and branches." />
+  <section class="band band--paper">
+    <div class="wrap">
+      {news.length === 0 && <p>No news yet. Check back soon.</p>}
+      <ul class="list">
+        {news.map((n) => (
+          <li class="item">
+            {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} />}
+            <div>
+              <p class="date"><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time></p>
+              <h2><a href={`/news/${n.id}/`}>{n.data.title}</a></h2>
+              {n.data.summary && <p>{n.data.summary}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Wave from="var(--paper)" to="var(--forest-deep)" />
+</Layout>
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+  .item { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: center; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .item h2 { font-size: 1.6rem; }
+  .item h2 a { color: var(--ink); text-decoration: none; }
+  .item h2 a:hover { text-decoration: underline; }
+  .date { color: var(--ink-soft); margin-bottom: .25rem; }
+</style>
