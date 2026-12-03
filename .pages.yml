@@ -58,6 +58,10 @@ content:
     type: file
     path: src/data/settings.json
     fields:
+      - name: hide_from_search
+        label: Hide the website from Google and other search engines
+        type: boolean
+        description: Keep this ON while the website is being prepared. People with the link can still open it. Turn it OFF on launch day so people can find VANWODS on Google.
       - name: notice_show
         label: Show a notice at the top of every page
         type: boolean
