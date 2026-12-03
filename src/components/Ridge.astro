@@ -1,0 +1,21 @@
+---
+// Layered island ridgelines that join two sections, like cut paper.
+// `to` is the colour of the section below. `back` and `mid` are the two ridges behind it.
+// `bg` is the colour above (leave as transparent when it sits over a photo or drawing).
+const {
+  to = 'var(--paper)',
+  back = 'var(--moss)',
+  mid = 'var(--green)',
+  bg = 'transparent',
+  class: cls = '',
+} = Astro.props;
+---
+<svg class:list={['ridge', cls]} viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" style={`background:${bg}`}>
+  <path fill={back} opacity=".85" d="M0 70 C90 62 150 40 230 30 C300 22 340 44 400 60 C470 78 540 70 610 52 C690 30 760 8 840 14 C930 22 990 60 1070 66 C1150 72 1210 48 1290 40 C1350 34 1400 42 1440 50 L1440 140 L0 140 Z" />
+  <path fill={mid} d="M0 92 C120 84 210 66 320 70 C430 74 500 96 600 92 C700 88 780 62 880 58 C980 54 1060 84 1160 88 C1260 92 1350 76 1440 72 L1440 140 L0 140 Z" />
+  <path fill={to} d="M0 112 C160 104 300 98 450 106 C600 114 720 122 880 114 C1040 106 1180 98 1300 102 C1370 104 1410 108 1440 110 L1440 140 L0 140 Z" />
+</svg>
+
+<style>
+  .ridge { display: block; width: 100%; height: clamp(56px, 8vw, 120px); margin: -1px 0; }
+</style>

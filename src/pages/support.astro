@@ -1,30 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import Wave from '../components/Wave.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import Ridge from '../components/Ridge.astro';
+import Sprig from '../components/Sprig.astro';
 import Icon from '../components/Icon.astro';
 import support from '../data/support.json';
 import settings from '../data/settings.json';
 import about from '../data/about.json';
 const wayIcons = ['seed', 'rings', 'hands', 'briefcase', 'mail', 'leaf'];
+const tones = ['green', 'gold', 'red', 'lagoon'];
 const contactHref = settings.partner_form_url || (settings.email ? `mailto:${settings.email}?subject=Partnering%20with%20VANWODS` : '/contact/');
 ---
 <Layout title="Support & partner" description={support.hero_text}>
-  <PageHero title={support.hero_title} intro={support.hero_text}>
-    <div class="btn-row"><a class="btn btn--gold" href={contactHref}>Talk to us about partnering</a><a class="btn btn--ghost" href="#ways">See ways to help</a></div>
+  <PageHero
+    title={support.hero_title}
+    intro={support.hero_text}
+    image={support.hero_image}
+    image_alt={support.hero_image_alt}
+    label="Support › Top photo"
+    sprig="taro"
+    next="var(--lagoon)"
+  >
+    <div class="btn-row">
+      {support.hero_button && <a class="btn btn--gold" href={contactHref}>{support.hero_button}</a>}
+      {support.hero_button_ways && <a class="btn btn--ghost" href="#ways">{support.hero_button_ways}</a>}
+    </div>
   </PageHero>
 
-  <section class="band band--paper">
+  <!-- Numbers on the sea -->
+  <section class="horizon" aria-label="VANWODS in numbers">
+    <ul class="wrap facts">
+      {(settings.stats ?? []).filter((s) => s?.value).map((s) => (<li><span class="f-val">{s.value}</span><span class="f-label">{s.label}</span></li>))}
+      {support.waiting_figure && <li class="f-alert"><span class="f-val">{support.waiting_figure}</span><span class="f-label">{support.waiting_label}</span></li>}
+    </ul>
+    <Ridge to="var(--paper)" back="var(--moss)" mid="var(--green)" bg="var(--lagoon)" />
+  </section>
+
+  <!-- Why now -->
+  <section class="why-band">
     <div class="wrap">
-      <ul class="grid grid--3 facts">
-        {(settings.stats ?? []).map((s) => (<li><span class="f-val">{s.value}</span><span>{s.label}</span></li>))}
-        {support.waiting_figure && <li class="f-alert"><span class="f-val">{support.waiting_figure}</span><span>members waiting for a loan</span></li>}
-      </ul>
-      <h2 class="why-title">Why your support matters now</h2>
-      <div class="grid grid--3">
+      <h2 class="why-title">{support.why_title}</h2>
+      <div class="why">
         {(support.why ?? []).map((w, i) => (
-          <article class={`card ${i === 1 ? 'card--forest' : 'card--sand'}`}>
-            <p class="tag">{w.label}</p>
+          <article class:list={['why-item', { 'why-item--key': i === 1 }]}>
+            {w.label && <p class="tag">{w.label}</p>}
             <h3>{w.title}</h3>
             <p>{w.text}</p>
           </article>
@@ -33,27 +53,29 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
     </div>
   </section>
 
-  <Wave from="var(--paper)" to="var(--mist)" />
-  <section class="band band--mist">
-    <div class="wrap split top">
+  <!-- Mission (the old "how our model works" list is no longer shown) -->
+  <Ridge to="var(--mist)" back="var(--sand)" mid="var(--moss)" bg="var(--paper)" />
+  <section class="model-band">
+    <div class="wrap model-grid">
       <div>
-        <h2>Save first. Borrow together. Grow with dignity.</h2>
-        <blockquote class="mission">“{about.mission}”<footer>Mission, VANWODS Constitution</footer></blockquote>
+        {support.model_heading && <h2>{support.model_heading}</h2>}
+        {about.mission && <blockquote class="mission">“{about.mission}”<footer>{support.mission_caption}</footer></blockquote>}
       </div>
-      <div>
-        <h3>How our model works</h3>
-        <ol class="model">{(support.model ?? []).map((m) => (<li><strong>{m.title}.</strong> {m.text}</li>))}</ol>
+      <div class="model-frame">
+        <PhotoSlot src={support.model_image} alt={support.model_image_alt} label="Support › Mission photo" tone="green" sprig="cassava" class="model-photo" />
+        <Sprig name="flower" class="model-flower" />
       </div>
     </div>
   </section>
-  <Wave from="var(--mist)" to="var(--paper)" flip />
+  <Ridge to="var(--paper)" back="var(--moss)" mid="var(--mist)" bg="var(--mist)" />
 
-  <section class="band band--paper">
+  <!-- Compared with a bank -->
+  <section class="diff-band">
     <div class="wrap">
-      <h2 class="narrow">Not a bank. Not a project. A lender owned by the women it serves.</h2>
+      <h2 class="diff-title">{support.differences_title}</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col" class="us">VANWODS</th><th scope="col">A typical bank</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col" class="us">{support.differences_vanwods_label}</th><th scope="col">{support.differences_bank_label}</th></tr></thead>
           <tbody>
             {(support.differences ?? []).map((d) => (<tr><th scope="row">{d.topic}</th><td class="us">{d.vanwods}</td><td>{d.bank}</td></tr>))}
           </tbody>
@@ -62,58 +84,107 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
     </div>
   </section>
 
-  <Wave from="var(--paper)" to="var(--sand)" />
-  <section class="band band--sand" id="ways">
+  <!-- Ways to help -->
+  <Ridge to="var(--sand)" back="var(--mist)" mid="var(--moss)" bg="var(--paper)" />
+  <section class="ways-band" id="ways">
     <div class="wrap">
-      <h2>Ways to work with us</h2>
-      <div class="grid grid--3 ways">
+      <h2>{support.ways_title}</h2>
+      <ul class="ways">
         {(support.ways ?? []).map((w, i) => (
-          <article class="card card--white"><Icon name={wayIcons[i % wayIcons.length]} /><h3>{w.title}</h3><p>{w.text}</p></article>
+          <li class={`way way--${tones[i % tones.length]}`}>
+            <span class="way-badge"><Icon name={wayIcons[i % wayIcons.length]} class="way-icon" /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
-  <Wave from="var(--sand)" to="var(--forest)" flip />
 
-  <section class="band band--forest">
-    <div class="wrap split">
-      <div>
-        <h2>Let's talk about what we can do together</h2>
-        <p>Tell us a little about you and how you would like to work with us. Our head office in Port Vila will get back to you.</p>
-      </div>
-      <div class="btn-row cta-btns">
-        <a class="btn btn--gold" href={contactHref}>Contact our head office</a>
-        <a class="btn btn--ghost" href="/about/">Read about our history</a>
+  <!-- The ask -->
+  <section class="cta-band">
+    <Ridge to="var(--forest)" back="var(--moss)" mid="var(--green)" bg="var(--sand)" />
+    <div class="cta-inner">
+      <div class="wrap cta">
+        <PhotoSlot src={support.cta_image} alt={support.cta_image_alt} label="Support › Closing photo" tone="lagoon" sprig="taro" class="cta-photo" />
+        <div>
+          <h2>{support.cta_title}</h2>
+          <p>{support.cta_text}</p>
+          <div class="btn-row">
+            {support.cta_button && <a class="btn btn--gold" href={contactHref}>{support.cta_button}</a>}
+            {support.cta_button_history && <a class="btn btn--ghost" href="/about/">{support.cta_button_history}</a>}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .facts { list-style: none; padding: 0; margin-bottom: 3rem; }
-  .facts li { display: flex; flex-direction: column; border-top: 3px solid var(--moss); padding-top: .75rem; }
-  .f-val { font-family: var(--head); font-size: 2.4rem; line-height: 1.1; color: var(--forest); }
-  .f-alert { border-color: #B4472F; }
-  .f-alert .f-val { color: #B4472F; }
+  .horizon { background: var(--lagoon); color: #fff; }
+  .facts { list-style: none; margin-block: 0; padding: 1.25rem 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 3rem; }
+  .facts li { display: flex; flex-direction: column; gap: .25rem; padding-left: 1rem; border-left: 3px solid var(--gold); }
+  .f-val { font-family: var(--head); font-weight: 650; font-variation-settings: 'SOFT' 100; font-size: clamp(2.4rem, 4.5vw, 3.4rem); line-height: 1; color: var(--gold); }
+  .f-label { color: #E6F1EE; }
+  .f-alert { border-color: #FF8A80; }
+  .f-alert .f-val { color: #FFB4AB; }
+
+  .why-band { background: var(--paper); padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
   .why-title { margin-bottom: 1.5rem; }
-  .tag { font-weight: 600; margin-bottom: .25rem; }
-  .card--sand .tag { color: var(--forest); }
-  .card--forest .tag { color: var(--gold); }
-  .top { align-items: start; }
-  .mission { margin: 1.5rem 0 0; padding-left: 1.25rem; border-left: 4px solid var(--moss); font-family: var(--head); font-size: 1.3rem; line-height: 1.5; }
+  .why { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 1.25rem; align-items: stretch; }
+  .why-item { padding: 1.5rem 0 0; border-top: 3px solid var(--moss); }
+  .why-item--key { background: var(--forest); color: #fff; border: 0; border-radius: 26px 26px 26px 6px; padding: 1.75rem; margin-top: -.75rem; }
+  .tag { font-weight: 600; color: var(--green); margin-bottom: .3rem; }
+  .why-item--key .tag { color: var(--gold); }
+  .why-item h3 { font-size: 1.45rem; }
+  .why-item p:last-child { margin: 0; }
+
+  .model-band { background: var(--mist); padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .model-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .mission { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 4px solid var(--green); font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.45; max-width: 32ch; }
   .mission footer { font-family: var(--body); font-size: .95rem; color: var(--ink-soft); margin-top: .5rem; }
-  .model { padding-left: 1.4rem; }
-  .model li { margin-bottom: .75rem; padding-left: .3rem; }
-  .model li::marker { color: var(--forest); font-weight: 600; font-family: var(--head); }
+  .model-frame { position: relative; max-width: 440px; width: 100%; justify-self: end; }
+  .model-frame :global(.model-photo) { aspect-ratio: 4 / 3; border-radius: 26px 26px 26px 6px; }
+  .model-frame :global(.model-flower) { position: absolute; right: -30px; top: -30px; width: 84px; color: var(--red); }
+
+  .diff-band { background: var(--paper); padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .diff-title { max-width: 22ch; }
   .table-wrap { overflow-x: auto; margin-top: 1.5rem; }
   table { width: 100%; min-width: 34rem; border-collapse: collapse; }
   th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { font-family: var(--head); font-size: 1.15rem; border-bottom: 2px solid var(--ink); }
+  thead th { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.2rem; border-bottom: 2px solid var(--ink); }
   tbody th { font-weight: 600; }
   .us { background: var(--mist); }
-  thead .us { background: var(--forest); color: #fff; border-radius: 10px 10px 0 0; }
+  thead .us { background: var(--forest); color: #fff; border-radius: 14px 14px 0 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ways :global(.icon) { color: var(--forest); }
-  .cta-btns { justify-content: flex-start; }
-  .band--forest :global(.btn--ghost) { color: #fff; }
+
+  .ways-band { background: var(--sand); padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .ways { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; }
+  .way { --tone: var(--green); --on: #fff; padding: 1.4rem 0; border-top: 1px solid rgba(20,32,26,.18); }
+  .way--gold { --tone: var(--gold); --on: var(--ink); }
+  .way--red { --tone: var(--red); }
+  .way--lagoon { --tone: var(--lagoon); }
+  .way-badge { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50% 50% 50% 12px; background: var(--tone); color: var(--on); margin-bottom: .75rem; }
+  .way-badge :global(.way-icon) { width: 30px; height: 30px; margin: 0; }
+  .way h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+  .way p { margin: 0; }
+
+  .cta-band { background: var(--sand); }
+  .cta-inner { background: var(--forest); color: #fff; padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .cta { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .cta :global(.cta-photo) { aspect-ratio: 4 / 3; border-radius: 26px 26px 26px 6px; }
+  .cta h2 { max-width: 18ch; }
+  .cta p { color: #EEF3E4; max-width: 46ch; }
+  .cta :global(.btn--ghost) { color: #fff; }
+
+  @media (max-width: 900px) {
+    .why, .model-grid, .cta { grid-template-columns: 1fr; }
+    .why-item--key { margin-top: 0; }
+    .ways { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .ways { grid-template-columns: 1fr; }
+    .model-frame :global(.model-flower) { right: -10px; }
+    .model-frame { justify-self: start; }
+  }
 </style>

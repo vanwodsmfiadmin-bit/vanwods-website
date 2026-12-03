@@ -1,6 +1,6 @@
 {
-  "hero_title": "Behind many small businesses in Vanuatu is a woman who saved VT200 a week.",
-  "hero_text": "VANWODS is Vanuatu's longest-serving, locally owned microfinance institution – owned by its members since 2001. Help us keep that door open for the next generation.",
+  "hero_title": "Get involved. Partner with VANWODS.",
+  "hero_text": "Since 1996, VANWODS has provided accessible financial services to women and families across Vanuatu. There are many ways to be part of this work – funding, technical support, training, research or joint projects. We would love to work with you.",
   "waiting_figure": "",
   "why": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "label": "What's at stake",
-      "title": "Trust built over 30 years",
-      "text": "A locally owned, member-run lender with weekly meetings in communities across four islands cannot be rebuilt quickly."
+      "title": "Trust built over decades",
+      "text": "A locally owned, member-run lender built on years of trust cannot be rebuilt quickly."
     }
   ],
   "model": [
@@ -25,20 +25,20 @@
       "text": "Neighbours guarantee each other's loans instead of collateral."
     },
     {
-      "title": "Centres of up to 7 groups",
-      "text": "Run by elected members: chief, secretary, treasurer and auditor."
+      "title": "Groups that run themselves",
+      "text": "Run by members they elect from among themselves."
     },
     {
       "title": "Training before credit",
       "text": "Group Formation Training and financial literacy for every member."
     },
     {
-      "title": "Weekly meetings in the village",
-      "text": "Our officers come to members to collect savings and repayments."
+      "title": "Close to members",
+      "text": "Our staff support members where they live and work."
     },
     {
       "title": "Every loan builds savings",
-      "text": "5% of each loan goes into the member's own Pledge Savings."
+      "text": "Part of each loan goes into the member's own Pledge Savings."
     }
   ],
   "differences": [
@@ -56,11 +56,6 @@
       "topic": "Security",
       "vanwods": "Group trust, Christian principles and Melanesian values",
       "bank": "Assets and income"
-    },
-    {
-      "topic": "Where it works",
-      "vanwods": "Weekly in the village",
-      "bank": "At the branch counter"
     }
   ],
   "ways": [
@@ -74,7 +69,7 @@
     },
     {
       "title": "Partner on skills",
-      "text": "NGOs and agencies: bring business and skills training to our centres."
+      "text": "NGOs and agencies: bring business and skills training to our members."
     },
     {
       "title": "Employers: offer MicroPEPs",
@@ -82,11 +77,32 @@
     },
     {
       "title": "Media and research",
-      "text": "Interviews, member stories and centre visits. Ask us for our profile and photos."
+      "text": "Interviews, member stories and visits. Ask us for our profile and photos."
     },
     {
       "title": "Accountable to you",
-      "text": "Registered charity. Annual report each year and an open Stakeholders Consultation every July."
+      "text": "A registered charity that reports openly to members, government and partners."
     }
-  ]
+  ],
+  "hero_image": "",
+  "hero_image_alt": "",
+  "hero_button": "Talk to us about partnering",
+  "hero_button_ways": "See ways to get involved",
+  "waiting_label": "members waiting for a loan",
+  "why_title": "Why your support matters now",
+  "model_heading": "Our mission",
+  "mission_caption": "Mission, VANWODS Constitution",
+  "model_title": "How our model works",
+  "model_image": "",
+  "model_image_alt": "",
+  "differences_title": "Not a bank. Not a project. A lender owned by the women it serves.",
+  "differences_vanwods_label": "VANWODS",
+  "differences_bank_label": "A typical bank",
+  "ways_title": "Ways to work with us",
+  "cta_title": "Let's talk about what we can do together",
+  "cta_text": "Tell us a little about you and how you would like to work with us. Our head office in Port Vila will get back to you.",
+  "cta_button": "Contact our head office",
+  "cta_button_history": "Read about our history",
+  "cta_image": "",
+  "cta_image_alt": ""
 }

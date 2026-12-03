@@ -75,13 +75,14 @@ content:
           - name: value
             label: Number
             type: string
-            description: For example "4,500+".
+            description: For example "4,500+" or "VT 1 billion+". If this is empty, the whole number is hidden.
           - name: label
             label: What it means
             type: string
       - name: cashier_hours
         label: Opening hours
         type: string
+        description: Shown in the footer of every page and on the Join and Contact pages. Change it here once and the whole site updates. For holiday closures, use the notice at the top of the site instead. Leave empty to hide.
       - name: phone
         label: Main phone number
         type: string
@@ -155,11 +156,55 @@ content:
         label: Text under the title
         type: text
       - name: hero_image
-        label: Big background photo (optional)
+        label: Big top photo (optional)
         type: image
-        description: Leave empty to show the island drawing.
+        description: A wide (landscape) photo, for example members working in a garden or at the market. The left side sits behind the title, so a calm area on the left works best. Leave empty to show the island drawing.
       - name: hero_image_alt
-        label: Describe the background photo
+        label: Describe the top photo
+        type: string
+        description: For people who cannot see the photo, for example "A member weeding her garden in Tanna".
+      - name: hero_button_join
+        label: Top button for new members
+        type: string
+        description: Short, for example "Join VANWODS".
+      - name: hero_button_support
+        label: Top button for supporters
+        type: string
+        description: Short, for example "Support our work".
+      - name: paths_title
+        label: Title above the two choices
+        type: string
+      - name: member_title
+        label: Members choice – title
+        type: string
+      - name: member_text
+        label: Members choice – text
+        type: text
+      - name: member_button
+        label: Members choice – button
+        type: string
+      - name: member_image
+        label: Members choice – photo (optional)
+        type: image
+        description: For example a member at her market stall. Leave empty to show a garden drawing.
+      - name: member_image_alt
+        label: Members choice – describe the photo
+        type: string
+      - name: partner_title
+        label: Supporters choice – title
+        type: string
+      - name: partner_text
+        label: Supporters choice – text
+        type: text
+      - name: partner_button
+        label: Supporters choice – button
+        type: string
+      - name: partner_image
+        label: Supporters choice – photo (optional)
+        type: image
+        description: For example a centre meeting. Leave empty to show a tree drawing.
+      - name: partner_image_alt
+        label: Supporters choice – describe the photo
         type: string
       - name: why_title
         label: Second section title
@@ -175,8 +220,34 @@ content:
       - name: why_image
         label: Second section photo (optional)
         type: image
+        description: For example a group of members at a centre meeting. Leave empty to show a drawing.
       - name: why_image_alt
         label: Describe the second section photo
+        type: string
+      - name: loans_title
+        label: Loans section – title
+        type: string
+      - name: loans_text
+        label: Loans section – text
+        type: text
+      - name: loans_image
+        label: Loans section – photo (optional)
+        type: image
+        description: A tall (portrait) photo works best, for example a member at her market stall or sewing business.
+      - name: loans_image_alt
+        label: Loans section – describe the photo
+        type: string
+      - name: savings_title
+        label: Loans section – small title above the savings list
+        type: string
+      - name: loans_button
+        label: Loans section – button
+        type: string
+      - name: news_title
+        label: News section – title
+        type: string
+      - name: news_link
+        label: News section – link to all news
         type: string
 
   - name: stories
@@ -219,6 +290,41 @@ content:
     type: file
     path: src/data/products.json
     fields:
+      - name: page_title
+        label: Page title
+        type: string
+      - name: page_intro
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+        description: For example a member with the goods she bought with her loan.
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: loans_title
+        label: Loans – title
+        type: string
+      - name: loans_text
+        label: Loans – text
+        type: text
+      - name: savings_title
+        label: Savings – title
+        type: string
+      - name: savings_text
+        label: Savings – text
+        type: text
+      - name: best_for_label
+        label: Words before "Best for"
+        type: string
+        description: Shown in bold before each "Best for" line.
+      - name: join_button
+        label: Button to the Join page
+        type: string
+      - name: branch_button
+        label: Button to the Contact page
+        type: string
       - name: loans
         label: Loans
         type: object
@@ -255,6 +361,13 @@ content:
             label: Key points
             type: string
             list: true
+          - name: image
+            label: Photo (optional, loans only)
+            type: image
+            description: Shown at the top of each loan. Not shown for savings.
+          - name: image_alt
+            label: Describe the photo
+            type: string
       - name: savings
         label: Savings
         type: object
@@ -264,8 +377,9 @@ content:
             summary: "{name}"
         fields: *productFields
       - name: rates_note
-        label: Note about rates and fees
+        label: Note under the savings
         type: text
+        description: Do not mention interest rates or fees on the website.
 
   - name: faq
     label: Questions and answers
@@ -375,6 +489,72 @@ content:
       - name: hero_text
         label: Text under the title
         type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+        description: For example members at a centre meeting.
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: hero_button
+        label: Top button – contact
+        type: string
+      - name: hero_button_ways
+        label: Top button – ways to help
+        type: string
+      - name: waiting_label
+        label: Words after the waiting number
+        type: string
+      - name: why_title
+        label: Why it matters – title
+        type: string
+      - name: model_heading
+        label: Mission – title
+        type: string
+        description: Shown above the mission text, for example "Our mission".
+      - name: mission_caption
+        label: Model – words under the mission
+        type: string
+      - name: model_title
+        label: (Not shown) Old title for the model list
+        type: string
+        description: No longer shown on the website.
+      - name: model_image
+        label: Mission – photo (optional)
+        type: image
+      - name: model_image_alt
+        label: Mission – describe the photo
+        type: string
+      - name: differences_title
+        label: Comparison – title
+        type: string
+      - name: differences_vanwods_label
+        label: Comparison – VANWODS column name
+        type: string
+      - name: differences_bank_label
+        label: Comparison – bank column name
+        type: string
+      - name: ways_title
+        label: Ways to help – title
+        type: string
+      - name: cta_title
+        label: Closing – title
+        type: string
+      - name: cta_text
+        label: Closing – text
+        type: text
+      - name: cta_button
+        label: Closing – contact button
+        type: string
+      - name: cta_button_history
+        label: Closing – history button
+        type: string
+      - name: cta_image
+        label: Closing – photo (optional)
+        type: image
+      - name: cta_image_alt
+        label: Closing – describe the photo
+        type: string
       - name: waiting_figure
         label: Members waiting for a loan (optional)
         type: string
@@ -397,7 +577,8 @@ content:
             label: Text
             type: text
       - name: model
-        label: How our model works (steps)
+        label: (Not shown) Old list of how the model works
+        description: No longer shown on the website.
         type: object
         list:
           collapsible:
@@ -441,3 +622,274 @@ content:
           - name: text
             label: Text
             type: text
+
+  # ---------- Food processing facility ----------
+  - name: food
+    label: Food processing facility
+    type: file
+    path: src/data/food.json
+    fields:
+      - name: show_in_menu
+        label: Show the page in the main menu
+        type: boolean
+        description: Turn on when the facility opens. The page always exists at /food-processing/.
+      - name: show_on_home
+        label: Show a short section about the facility on the home page
+        type: boolean
+      - name: menu_label
+        label: Menu name
+        type: string
+        description: Short, for example "Food processing".
+      - name: status
+        label: Status (small yellow label)
+        type: string
+        description: For example "Opening in 2027" or "Now open". Leave empty to hide.
+      - name: title
+        label: Page title
+        type: string
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+        description: For example women preparing food in the facility.
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: need_title
+        label: Is this you – title
+        type: string
+        description: A friendly question to people who might use the facility.
+      - name: need_text
+        label: Is this you – text
+        type: text
+      - name: need_points
+        label: Is this you – list
+        type: string
+        description: Short sentences a food maker might recognise in themselves. Keep them positive.
+        list:
+          max: 5
+      - name: need_link
+        label: Is this you – link text
+        type: string
+        description: Link that jumps down to the "For producers" part of the page. Leave empty to hide.
+      - name: pillars_title
+        label: How it works – title
+        type: string
+      - name: pillars
+        label: How it works – parts
+        type: object
+        list:
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: image
+            label: Photo (optional)
+            type: image
+          - name: image_alt
+            label: Describe the photo
+            type: string
+      - name: producers_title
+        label: For producers – title
+        type: string
+      - name: producers_text
+        label: For producers – text
+        type: text
+      - name: products_title
+        label: For producers – title above the product list
+        type: string
+      - name: products
+        label: For producers – products women can make
+        type: string
+        list: true
+      - name: steps_title
+        label: For producers – title above the steps
+        type: string
+      - name: steps
+        label: For producers – steps of a production day
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Step name
+            type: string
+          - name: text
+            label: What happens
+            type: text
+      - name: producers_button
+        label: For producers – button
+        type: string
+      - name: buyers_title
+        label: For buyers – title
+        type: string
+      - name: buyers_text
+        label: For buyers – text
+        type: text
+      - name: buyers_points
+        label: For buyers – ticks
+        type: string
+        list:
+          max: 5
+      - name: buyers_image
+        label: For buyers – photo (optional)
+        type: image
+        description: For example finished, packed products.
+      - name: buyers_image_alt
+        label: For buyers – describe the photo
+        type: string
+      - name: buyers_button
+        label: For buyers – button
+        type: string
+      - name: gallery_title
+        label: Product photos – title
+        type: string
+      - name: gallery
+        label: Product photos
+        type: object
+        list:
+          max: 8
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: image_alt
+            label: Describe the photo
+            type: string
+      - name: contact_title
+        label: Contact – title
+        type: string
+      - name: contact_text
+        label: Contact – text
+        type: text
+      - name: contact_button
+        label: Contact – button
+        type: string
+      - name: home_title
+        label: Home page section – title
+        type: string
+      - name: home_text
+        label: Home page section – text
+        type: text
+      - name: home_button
+        label: Home page section – button
+        type: string
+      - name: home_image
+        label: Home page section – photo (optional)
+        type: image
+      - name: home_image_alt
+        label: Home page section – describe the photo
+        type: string
+
+  # ---------- Join page ----------
+  - name: join
+    label: Join page
+    type: file
+    path: src/data/join.json
+    fields:
+      - name: hero_title
+        label: Big title
+        type: string
+      - name: hero_text
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+        description: For example a group of five members together.
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: hero_button
+        label: Top button (when there is no call-back form)
+        type: string
+      - name: hero_button_form
+        label: Top button (when there is a call-back form)
+        type: string
+      - name: hero_button_loans
+        label: Top button to loans and savings
+        type: string
+      - name: for_you_title
+        label: For you if – title
+        type: string
+      - name: for_you
+        label: For you if – list
+        type: object
+        list:
+          max: 6
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: icon
+            label: Picture
+            type: select
+            options:
+              values:
+                - { value: seedling, label: Seedling }
+                - { value: sapling, label: Young tree }
+                - { value: seed, label: Seed }
+                - { value: leaf, label: Leaf }
+                - { value: sun, label: Sun }
+                - { value: child, label: Child }
+                - { value: briefcase, label: Briefcase }
+                - { value: hands, label: Hands }
+                - { value: group, label: Group of five }
+                - { value: home, label: House }
+          - name: title
+            label: Bold words
+            type: string
+          - name: text
+            label: Rest of the sentence
+            type: string
+      - name: steps_title
+        label: Steps – title
+        type: string
+      - name: steps_text
+        label: Steps – text under the title
+        type: string
+      - name: steps_image
+        label: Steps – photo (optional)
+        type: image
+        description: For example a centre meeting.
+      - name: steps_image_alt
+        label: Steps – describe the photo
+        type: string
+      - name: steps
+        label: Steps to become a member
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Step name
+            type: string
+          - name: text
+            label: What happens
+            type: text
+      - name: steps_note
+        label: Steps – note under the steps
+        type: text
+      - name: faq_title
+        label: Questions – title
+        type: string
+        description: The questions themselves are under "Questions and answers".
+      - name: ready_title
+        label: Ready to start – title
+        type: string
+      - name: ready_text
+        label: Ready to start – text
+        type: text

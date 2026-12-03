@@ -1,24 +1,27 @@
-@import '@fontsource/outfit/latin-400.css';
-@import '@fontsource/outfit/latin-500.css';
-@import '@fontsource/outfit/latin-600.css';
+@import '@fontsource-variable/fraunces/full.css';
 @import '@fontsource/noto-sans/latin-400.css';
 @import '@fontsource/noto-sans/latin-600.css';
 
+/* Colours follow the VANWODS logo: green, yellow, red and black,
+   softened with sand and paper tones for warmth. */
 :root {
-  --forest: #2B4A33;
-  --forest-deep: #1F3826;
-  --moss: #A2A45C;
-  --moss-light: #C9C98F;
-  --sand: #F1DFA4;
-  --mist: #EEF1DE;
-  --paper: #FCFBF5;
-  --gold: #E5A823;
-  --ink: #1C2B20;
-  --ink-soft: #46554A;
-  --line: #D6D7C2;
+  --green: #00803A;        /* logo green – links, small accents */
+  --forest: #0F5A32;       /* deep logo green – main dark bands */
+  --forest-deep: #0A3D23;  /* footer, hero shade */
+  --moss: #7DA83C;         /* leaf green – hills, tiles */
+  --lagoon: #1B6670;       /* sea */
+  --sand: #F6E7B4;
+  --mist: #EAF1DC;
+  --paper: #FBF8EF;
+  --gold: #F2C200;         /* logo yellow – main buttons */
+  --red: #D7261E;          /* logo red – tiny accents only */
+  --soil: #6B5530;
+  --ink: #14201A;
+  --ink-soft: #44524A;
+  --line: #D9DCC6;
   --radius: 14px;
-  --wrap: 1120px;
-  --head: 'Outfit', system-ui, sans-serif;
+  --wrap: 1180px;
+  --head: 'Fraunces Variable', Georgia, serif;
   --body: 'Noto Sans', system-ui, sans-serif;
 }
 
@@ -33,12 +36,13 @@ body {
   line-height: 1.7;
 }
 img { max-width: 100%; height: auto; display: block; }
-h1, h2, h3, h4 { text-wrap: balance; font-family: var(--head); font-weight: 500; line-height: 1.2; margin: 0 0 .5em; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2.4rem, 5.5vw, 3.75rem); }
+/* Fraunces with its SOFT axis turned up: rounded and warm, but still strong at heavy weights. */
+h1, h2, h3, h4 { text-wrap: balance; font-family: var(--head); font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 0; line-height: 1.1; margin: 0 0 .5em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.04; }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
-h3 { font-size: 1.35rem; }
+h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: 0; }
 p { margin: 0 0 1em; }
-a { color: var(--forest); text-underline-offset: 3px; }
+a { color: var(--green); text-underline-offset: 3px; }
 a:hover { color: var(--forest-deep); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
@@ -62,11 +66,11 @@ a:hover { color: var(--forest-deep); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 48px; padding: .7rem 1.5rem; border-radius: 999px;
-  font-family: var(--head); font-weight: 500; font-size: 1.05rem; text-decoration: none;
+  font-family: var(--body); font-weight: 600; font-size: 1rem; text-decoration: none;
   border: 2px solid transparent; cursor: pointer;
 }
 .btn--gold { background: var(--gold); color: var(--ink); }
-.btn--gold:hover { background: #F0BB45; color: var(--ink); }
+.btn--gold:hover { background: #FFD633; color: var(--ink); }
 .btn--forest { background: var(--forest); color: #fff; }
 .btn--forest:hover { background: var(--forest-deep); color: #fff; }
 .btn--ghost { border-color: currentColor; color: inherit; background: transparent; }

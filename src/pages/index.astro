@@ -1,115 +1,166 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HeroArt from '../components/HeroArt.astro';
-import Wave from '../components/Wave.astro';
+import Ridge from '../components/Ridge.astro';
+import Sprig from '../components/Sprig.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import home from '../data/home.json';
 import settings from '../data/settings.json';
 import products from '../data/products.json';
+import food from '../data/food.json';
 import { getCollection } from 'astro:content';
 
 const news = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-const stories = (await getCollection('stories', ({ data }) => data.consent));
+const stories = await getCollection('stories', ({ data }) => data.consent);
 const story = stories[0];
-const statIcons = ['rings', 'group', 'sun'];
-const tones = ['moss', 'sand', 'forest'];
-const offer = [...(products.loans ?? []).slice(0, 2), ...(products.savings ?? []).slice(0, 1)]
-  .map((p, i) => ({ ...p, tone: tones[i % 3] }));
+const loans = products.loans ?? [];
+const savings = products.savings ?? [];
+const stats = (settings.stats ?? []).filter((s) => s?.value);
+// Loans are equals: one size, one layout, each with a logo colour.
+const loanTones = ['green', 'gold', 'red', 'lagoon'];
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Layout overlay>
+<Layout>
+  <!-- 1. Top: big photo on the right, title on the left -->
   <section class="hero">
-    {home.hero_image
-      ? <div class="hero-photo"><Img src={home.hero_image} alt={home.hero_image_alt} class="hero-img" eager /></div>
-      : <HeroArt />}
-    <div class="wrap hero-inner">
-      <p class="hero-eyebrow">{home.hero_eyebrow}</p>
-      <h1>{home.hero_title}</h1>
-      <p class="hero-text">{home.hero_text}</p>
+    <div class="hero-copy">
+      {home.hero_eyebrow && <p class="hero-eyebrow">{home.hero_eyebrow}</p>}
+      <h1>{(home.hero_title ?? '').split(/(?<=[.!?])\s+/).map((line) => <span class="h1-line">{line} </span>)}</h1>
+      {home.hero_text && <p class="hero-text">{home.hero_text}</p>}
       <div class="btn-row hero-btns">
-        <a class="btn btn--gold" href="/join/">Join VANWODS</a>
-        <a class="btn btn--ghost" href="/support/">Support our work</a>
+        {home.hero_button_join && <a class="btn btn--gold" href="/join/">{home.hero_button_join}</a>}
+        {home.hero_button_support && <a class="btn btn--ghost" href="/support/">{home.hero_button_support}</a>}
+      </div>
+      <Sprig name="fern" class="hero-fern" />
+    </div>
+    <div class="hero-media">
+      <PhotoSlot src={home.hero_image} alt={home.hero_image_alt} label="Home page › Big top photo" tone="green" sprig="cassava" class="hero-slot" eager />
+      <svg class="hero-edge" viewBox="0 0 80 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 H34 C58 120 18 230 40 360 C60 480 22 600 46 800 H0 Z" />
+      </svg>
+      <Sprig name="taro" class="hero-taro" />
+      <Ridge class="hero-ridge-mobile" to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" />
+    </div>
+    <Ridge class="hero-ridge" to="var(--paper)" back="var(--moss)" mid="var(--green)" />
+  </section>
+
+  <!-- 2. Two paths: members and supporters -->
+  <section class="paths-band" aria-labelledby="paths-title">
+    <div class="wrap">
+      <h2 id="paths-title" class="paths-title">{home.paths_title}</h2>
+      <div class="paths">
+        <a class="door door--member" href="/join/">
+          <PhotoSlot src={home.member_image} alt={home.member_image_alt} label="Home page › Members choice photo" tone="sand" sprig="flower" class="door-photo" />
+          <div class="door-body">
+            <h3>{home.member_title}</h3>
+            <p>{home.member_text}</p>
+            <span class="btn btn--forest">{home.member_button}</span>
+          </div>
+        </a>
+        <a class="door door--partner" href="/support/">
+          <PhotoSlot src={home.partner_image} alt={home.partner_image_alt} label="Home page › Supporters choice photo" tone="green" sprig="taro" class="door-photo" />
+          <div class="door-body">
+            <h3>{home.partner_title}</h3>
+            <p>{home.partner_text}</p>
+            <span class="btn btn--gold">{home.partner_button}</span>
+          </div>
+        </a>
       </div>
     </div>
-    <div class="hero-wave"><Wave from="transparent" to="var(--forest)" /></div>
   </section>
 
-  <section class="band band--forest stats" aria-label="VANWODS in numbers">
-    <ul class="wrap grid grid--3 stat-list">
-      {(settings.stats ?? []).map((s, i) => (
-        <li>
-          <Icon name={statIcons[i % statIcons.length]} />
-          <p class="stat-value">{s.value}</p>
-          <p class="stat-label">{s.label}</p>
-        </li>
-      ))}
-    </ul>
+  <!-- 3. Loans – the main offer -->
+  <section class="loans-band">
+    <div class="wrap">
+      <div class="loans-head">
+        <h2>{home.loans_title}</h2>
+        <p class="lead">{home.loans_text}</p>
+        <Sprig name="vine" class="loans-vine" />
+      </div>
+      <div class="loans">
+        <PhotoSlot src={home.loans_image} alt={home.loans_image_alt} label="Home page › Loans photo" tone="mist" sprig="fern" class="loans-photo" />
+        <ul class="loan-grid">
+          {loans.map((l, i) => (
+            <li class={`loan loan--${loanTones[i % loanTones.length]}`}>
+              <span class="loan-badge"><Icon name={l.icon} class="loan-icon" /></span>
+              <h3>{l.name}</h3>
+              <p>{l.best_for}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {savings.length > 0 && (
+        <div class="savings">
+          {home.savings_title && <h3 class="savings-title">{home.savings_title}</h3>}
+          <ul class="savings-list">
+            {savings.map((s) => (
+              <li><strong>{s.name}</strong><span>{s.best_for}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {home.loans_button && <p class="loans-more"><a class="btn btn--forest" href="/loans-savings/">{home.loans_button}</a></p>}
+    </div>
   </section>
-  <Wave from="var(--forest)" to="var(--sand)" />
 
-  <section class="band band--sand">
-    <div class="wrap split">
-      <div>
+  <!-- 4. How groups work -->
+  <Ridge to="var(--sand)" back="var(--mist)" mid="var(--moss)" bg="var(--paper)" />
+  <section class="why-band">
+    <div class="wrap why">
+      <div class="why-frame">
+        <PhotoSlot src={home.why_image} alt={home.why_image_alt} label="Home page › Second section photo" tone="green" sprig="cassava" class="why-photo" />
+        <Sprig name="flower" class="why-flower" />
+      </div>
+      <div class="why-copy">
         <h2>{home.why_title}</h2>
         <p>{home.why_text}</p>
         <ul class="ticks">{(home.why_points ?? []).map((p) => <li>{p}</li>)}</ul>
       </div>
-      <div class="why-visual">
-        {home.why_image
-          ? <Img src={home.why_image} alt={home.why_image_alt} />
-          : <div class="why-art" aria-hidden="true"><Icon name="group" class="why-icon" /></div>}
-        <span class="seal" aria-hidden="true"><Icon name="seedling" class="seal-icon" /></span>
-      </div>
-    </div>
-  </section>
-  <Wave from="var(--sand)" to="var(--paper)" flip />
-
-  <section class="band band--paper">
-    <div class="wrap">
-      <h2 class="center paths-title">Two ways to grow with us</h2>
-      <div class="grid grid--2 paths">
-        <a class="path path--member" href="/join/">
-          <Icon name="seedling" />
-          <h3>I want to save and borrow</h3>
-          <p>Join a group of five in your community and start saving from VT200 a week. Your first loan can follow after five weeks.</p>
-          <span class="btn btn--gold">How to join</span>
-        </a>
-        <a class="path path--partner" href="/support/">
-          <Icon name="hands" />
-          <h3>I want to support or partner</h3>
-          <p>For funders, NGOs, employers and journalists. See why VANWODS matters now and the ways we can work together.</p>
-          <span class="btn btn--forest">Support and partner</span>
-        </a>
-      </div>
     </div>
   </section>
 
-  <section class="band band--mist">
-    <div class="wrap">
-      <div class="center narrow">
-        <h2>Loans and savings made for village life</h2>
-        <p class="lead">Every loan comes with weekly savings, so you build your own money while you repay.</p>
+  <!-- 5. Numbers, set on the sea -->
+  {stats.length > 0 && (
+    <section class="horizon" aria-label="VANWODS in numbers">
+      <Ridge to="var(--lagoon)" back="var(--moss)" mid="var(--forest)" bg="var(--sand)" />
+      <div class="horizon-sea">
+        <ul class="wrap stat-list">
+          {stats.map((s) => (
+            <li>
+              <span class="stat-value">{s.value}</span>
+              <span class="stat-label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div class="grid grid--3 offer">
-        {offer.map((o) => (
-          <article class={`card card--${o.tone}`}>
-            <Icon name={o.icon} />
-            <h3>{o.name}</h3>
-            <p>{o.best_for}</p>
-          </article>
-        ))}
+      <Ridge to="var(--paper)" back="var(--moss)" mid="var(--green)" bg="var(--lagoon)" />
+    </section>
+  )}
+
+  <!-- 6. Food processing facility (staff switch this on/off) -->
+  {food.show_on_home && food.home_title && (
+    <section class="food-band">
+      <div class="wrap food">
+        <PhotoSlot src={food.home_image} alt={food.home_image_alt} label="Food processing › Home page photo" tone="sand" sprig="flower" class="food-photo" />
+        <div class="food-copy">
+          {food.status && <p class="food-status">{food.status}</p>}
+          <h2>{food.home_title}</h2>
+          {food.home_text && <p>{food.home_text}</p>}
+          {food.home_button && <a class="btn btn--forest" href="/food-processing/">{food.home_button}</a>}
+        </div>
       </div>
-      <p class="center more"><a class="btn btn--forest" href="/loans-savings/">See all loans and savings</a></p>
-    </div>
-  </section>
+    </section>
+  )}
 
   {story && (
-    <section class="band band--paper">
-      <div class="wrap split">
-        {story.data.photo ? <Img src={story.data.photo} alt={`${story.data.name}, VANWODS member`} /> : <div class="why-art" aria-hidden="true"><Icon name="sapling" class="why-icon" /></div>}
+    <section class="story-band">
+      <div class="wrap why">
+        <div class="why-frame">
+          <PhotoSlot src={story.data.photo} alt={`${story.data.name}, VANWODS member`} label="Member story photo" tone="sand" sprig="flower" class="why-photo" />
+        </div>
         <figure class="quote">
           <blockquote>“{story.data.quote}”</blockquote>
           <figcaption>{story.data.name}{story.data.business && `, ${story.data.business}`}{story.data.place && `, ${story.data.place}`}</figcaption>
@@ -119,16 +170,16 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   )}
 
   {news.length > 0 && (
-    <section class="band band--paper news-band">
+    <section class="news-band">
       <div class="wrap">
         <div class="news-head">
-          <h2>Latest news</h2>
-          <a href="/news/">All news</a>
+          <h2>{home.news_title}</h2>
+          {home.news_link && <a href="/news/">{home.news_link}</a>}
         </div>
-        <div class="grid grid--3">
+        <div class="news-list">
           {news.map((n) => (
-            <article class="card card--white news-card">
-              {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} />}
+            <article class="news-item">
+              {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} class="news-img" />}
               <p class="date"><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time></p>
               <h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3>
               {n.data.summary && <p>{n.data.summary}</p>}
@@ -138,54 +189,142 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       </div>
     </section>
   )}
-  <Wave from="var(--paper)" to="var(--forest-deep)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--paper)" />
 </Layout>
 
 <style>
-  .hero { position: relative; color: #fff; overflow: hidden; background: linear-gradient(180deg, #1F3826 0%, #2B4A33 55%, #4C5D38 100%); }
-  .hero-photo { position: absolute; inset: 0; }
-  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,56,38,.75), rgba(31,56,38,.45) 60%, rgba(31,56,38,.8)); }
-  :global(.hero-img) { width: 100%; height: 100%; object-fit: cover; }
-  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 8.5rem 0 calc(24vw + 2.5rem); max-width: 46rem; }
-  .hero-eyebrow { font-family: var(--head); font-size: 1.15rem; color: var(--sand); margin-bottom: 1rem; }
-  .hero h1 { margin-bottom: 1.25rem; }
-  .hero-text { font-size: 1.15rem; color: #EEF1DE; max-width: 38rem; margin-inline: auto; }
-  .hero-btns { justify-content: center; margin-top: 2rem; }
+  /* ---------- 1. Top ---------- */
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); min-height: min(82vh, 720px); background: var(--forest-deep); color: #fff; overflow: hidden; }
+  .hero-copy { position: relative; z-index: 2; align-self: center; padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 3rem) clamp(6rem, 10vw, 9rem) max(1.25rem, calc((100vw - var(--wrap)) / 2)); }
+  .hero-eyebrow { font-weight: 600; font-size: 1.05rem; line-height: 1.4; color: var(--gold); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2.5rem, 3.7vw, 3.4rem); margin-bottom: 1.4rem; }
+  /* each sentence of the title starts on its own line */
+  .h1-line { display: block; }
+  .hero-text { font-size: 1.15rem; line-height: 1.65; color: #EEF3E4; max-width: 34rem; }
+  .hero-btns { margin-top: 2rem; }
   .hero .btn--ghost { color: #fff; }
-  .hero-wave { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; }
+  .hero-copy :global(.hero-fern) { position: absolute; left: -38px; bottom: 30px; width: 150px; color: var(--moss); opacity: .55; transform: rotate(-8deg); }
+  .hero-media { position: relative; }
+  .hero-media :global(.hero-slot) { position: absolute; inset: 0; }
+  .hero-edge { position: absolute; left: -1px; top: 0; height: 100%; width: 70px; fill: var(--forest-deep); }
+  .hero-media :global(.hero-taro) { position: absolute; left: 20px; top: 6%; width: 120px; color: var(--gold); transform: rotate(-28deg); z-index: 2; }
+  .hero-media :global(.hero-ridge-mobile) { display: none; }
+  .hero :global(.hero-ridge) { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
 
-  .stats { padding-top: 3rem; padding-bottom: 2.5rem; }
-  .stat-list { list-style: none; padding: 0; text-align: center; }
-  .stat-list :global(.icon) { color: var(--gold); margin-inline: auto; }
-  .stat-value { font-family: var(--head); font-size: 2.4rem; line-height: 1.1; margin: 0; color: #fff; }
-  .stat-label { margin: .25rem 0 0; color: #DDE3CC; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-media { order: -1; aspect-ratio: 4 / 3; max-height: 62vh; }
+    .hero-edge { display: none; }
+    .hero-media :global(.hero-taro) { left: auto; right: 14px; top: 12px; width: 84px; transform: rotate(18deg); }
+    .hero-media :global(.hero-ridge-mobile) { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; z-index: 2; }
+    .hero-copy { padding: 2.25rem 1.25rem calc(56px + 3rem); }
+    .hero h1 { font-size: clamp(2.4rem, 10.5vw, 3.2rem); }
+    .hero-text { font-size: 1.05rem; }
+    .hero-copy :global(.hero-fern) { width: 110px; left: auto; right: -30px; bottom: 50px; transform: scaleX(-1) rotate(-8deg); opacity: .4; }
+  }
 
-  .why-visual { position: relative; }
-  .why-art { aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--forest); color: var(--sand); display: grid; place-items: center; }
-  :global(.why-icon) { width: 45%; height: auto; }
-  .seal { position: absolute; left: -22px; bottom: -22px; width: 92px; height: 92px; border-radius: 50%; background: var(--moss); color: var(--forest-deep); display: grid; place-items: center; border: 6px solid var(--sand); }
-  :global(.seal-icon) { width: 52px; height: 52px; margin: 0; }
+  /* ---------- 2. Two paths ---------- */
+  .paths-band { background: var(--paper); padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .paths-title { margin-bottom: 1.5rem; }
+  .paths { display: grid; gap: 1.5rem; grid-template-columns: 7fr 5fr; }
+  .door { display: flex; flex-direction: column; border-radius: 26px 26px 26px 6px; overflow: hidden; text-decoration: none; color: var(--ink); }
+  .door :global(.door-photo) { aspect-ratio: 16 / 9; }
+  .door--partner :global(.door-photo) { aspect-ratio: 5 / 4; }
+  .door-body { display: flex; flex-direction: column; align-items: flex-start; flex-grow: 1; padding: clamp(1.4rem, 3vw, 2.1rem); }
+  .door-body p { flex-grow: 1; max-width: 42ch; }
+  .door h3 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
+  .door--member { background: var(--sand); }
+  .door--partner { background: var(--forest); color: #fff; }
+  .door:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  @media (max-width: 860px) {
+    .paths { grid-template-columns: 1fr; }
+    .door--partner :global(.door-photo) { aspect-ratio: 16 / 9; }
+  }
 
-  .paths-title { margin-bottom: 2rem; }
-  .path { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; text-decoration: none; border-radius: var(--radius); padding: 2rem; color: var(--ink); }
-  .path p { flex-grow: 1; }
-  .path--member { background: var(--forest); color: #fff; }
-  .path--member :global(.icon) { color: var(--gold); }
-  .path--partner { background: var(--sand); }
-  .path--partner :global(.icon) { color: var(--forest); }
-  .path:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  /* ---------- 3. Loans ---------- */
+  .loans-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .loans-head { position: relative; max-width: 44rem; margin-bottom: 2rem; }
+  .loans-head h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+  .loans-head :global(.loans-vine) { width: 220px; color: var(--moss); margin-top: -.5rem; }
+  .loans { display: grid; grid-template-columns: 4fr 7fr; gap: 1.5rem; align-items: stretch; }
+  .loans :global(.loans-photo) { border-radius: 200px 200px 22px 22px; min-height: 380px; }
+  .loan-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .loan { --tone: var(--green); --on: #fff; background: #fff; border-radius: 22px 22px 22px 6px; padding: 1.6rem; border: 1px solid var(--line); border-top: 6px solid var(--tone); }
+  .loan--gold { --tone: var(--gold); --on: var(--ink); }
+  .loan--red { --tone: var(--red); }
+  .loan--lagoon { --tone: var(--lagoon); }
+  .loan-badge { display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 50% 50% 50% 14px; background: var(--tone); color: var(--on); margin-bottom: 1rem; }
+  .loan-badge :global(.loan-icon) { width: 36px; height: 36px; margin: 0; }
+  .loan h3 { font-size: 1.45rem; margin-bottom: .35rem; }
+  .loan p { margin: 0; color: var(--ink-soft); }
+  .savings { margin-top: 2.25rem; display: grid; grid-template-columns: 4fr 7fr; gap: 1.5rem; align-items: start; }
+  .savings-title { font-size: 1.25rem; margin: .2rem 0 0; }
+  .savings-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.5rem; }
+  .savings-list li { display: flex; flex-direction: column; gap: .15rem; padding-top: .6rem; border-top: 2px solid var(--moss); }
+  .savings-list strong { font-family: var(--head); font-weight: 600; font-size: 1.1rem; font-variation-settings: 'SOFT' 100; }
+  .savings-list span { color: var(--ink-soft); font-size: .98rem; line-height: 1.5; }
+  .loans-more { margin: 2rem 0 0; }
+  @media (max-width: 960px) {
+    .loans { grid-template-columns: 1fr; }
+    .loans :global(.loans-photo) { min-height: 0; aspect-ratio: 16 / 10; border-radius: 22px 22px 22px 6px; }
+    .savings { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .loan-grid, .savings-list { grid-template-columns: 1fr; gap: .9rem; }
+    .loan { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; padding: 1.1rem 1.2rem; border-top-width: 1px; border-left: 6px solid var(--tone); }
+    .loan-badge { grid-row: span 2; width: 52px; height: 52px; margin: 0; }
+    .loan-badge :global(.loan-icon) { width: 30px; height: 30px; }
+    .loan h3 { font-size: 1.3rem; }
+  }
 
-  .offer { margin-top: 2rem; }
-  .card--forest :global(.icon) { color: var(--gold); }
-  .more { margin-top: 2rem; }
+  /* ---------- 4. Groups ---------- */
+  .why-band { background: var(--sand); padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .why { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .why-frame { position: relative; max-width: 440px; width: 100%; }
+  .why-frame :global(.why-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; }
+  .why-frame :global(.why-flower) { position: absolute; right: -34px; bottom: 18px; width: 110px; color: var(--red); }
+  .why-copy h2 { max-width: 16ch; }
+  .why-copy p { max-width: 52ch; }
+  @media (max-width: 860px) {
+    .why { grid-template-columns: 1fr; }
+    .why-frame { max-width: 320px; justify-self: center; }
+    .why-frame :global(.why-photo) { aspect-ratio: 1 / 1; }
+    .why-frame :global(.why-flower) { width: 84px; right: -18px; }
+  }
 
+  /* ---------- 5. Numbers ---------- */
+  .horizon { background: var(--sand); }
+  .horizon-sea { background: var(--lagoon); color: #fff; padding: 1rem 0 .5rem; }
+  .stat-list { list-style: none; margin-block: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 3rem; }
+  .stat-list li { display: flex; flex-direction: column; gap: .25rem; padding-left: 1rem; border-left: 3px solid var(--gold); }
+  .stat-value { font-family: var(--head); font-weight: 650; font-variation-settings: 'SOFT' 100; font-size: clamp(2.4rem, 4.5vw, 3.6rem); line-height: 1; color: var(--gold); }
+  .stat-label { color: #E6F1EE; }
+  @media (max-width: 760px) {
+    .stat-list { grid-template-columns: 1fr; gap: 1rem; }
+    .stat-list li { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; }
+    .stat-value { min-width: 4.2ch; }
+  }
+
+  /* ---------- 6. Food facility ---------- */
+  .food-band { background: var(--paper); padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem); }
+  .food { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .food :global(.food-photo) { aspect-ratio: 3 / 2; border-radius: 26px 26px 26px 6px; }
+  .food-status { display: inline-block; font-weight: 600; background: var(--gold); color: var(--ink); padding: .25rem .8rem; border-radius: 999px; margin-bottom: 1rem; }
+  @media (max-width: 860px) { .food { grid-template-columns: 1fr; } }
+
+  /* ---------- Story and news ---------- */
+  .story-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
   .quote { margin: 0; }
-  .quote blockquote { margin: 0; font-family: var(--head); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.35; }
+  .quote blockquote { margin: 0; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.3; }
   .quote figcaption { margin-top: 1rem; color: var(--ink-soft); }
 
-  .news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
-  .news-card h3 a { text-decoration: none; color: var(--ink); }
-  .news-card h3 a:hover { text-decoration: underline; }
-  .date { color: var(--ink-soft); font-size: .9rem; margin: .75rem 0 .25rem; }
-  .news-card :global(.photo) { margin: -1.75rem -1.75rem 0; width: calc(100% + 3.5rem); max-width: none; border-radius: var(--radius) var(--radius) 0 0; }
+  .news-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; border-top: 2px solid var(--ink); padding-top: 1.5rem; }
+  .news-head h2 { margin: 0; }
+  .news-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem 2rem; }
+  .news-item h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+  .news-item h3 a { color: var(--ink); text-decoration: none; }
+  .news-item h3 a:hover { text-decoration: underline; }
+  .news-item :global(.news-img) { border-radius: 14px; aspect-ratio: 3 / 2; object-fit: cover; width: 100%; margin-bottom: .75rem; }
+  .date { color: var(--ink-soft); font-size: .95rem; margin: 0 0 .25rem; }
 </style>

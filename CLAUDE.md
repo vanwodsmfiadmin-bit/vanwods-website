@@ -1,0 +1,88 @@
+# VANWODS Microfinance website — notes for Claude Code
+
+## What this is
+Website for VANWODS Microfinance, a member-owned microfinance institution in Vanuatu
+(since 1996, 4,500+ members, branches on Efate, Santo, Malekula and Tanna).
+Local staff with no coding skills update it through **Pages CMS** after launch.
+
+Two audiences, two paths:
+1. **People who want to join / are members** (ni-Vanuatu women and men, often on a phone,
+   sometimes with English as a second language) → `/loans-savings/`, `/join/`, `/contact/`.
+2. **Donors, partner organisations, media** → `/support/` (landing page: urgency & need,
+   vision / concept / method, what makes VANWODS different, ways to help).
+
+## Stack
+- Astro (static), `npm run dev` → http://localhost:4321
+- `npm run build` = image resize (sharp) + astro build → `dist/`
+- Hosting: Cloudflare Pages (build `npm run build`, output `dist`, NODE_VERSION=22)
+- CMS: Pages CMS, configured in `.pages.yml`
+
+## Hard rules (do not break)
+- **All text that staff may change lives in `src/data/*.json` and `src/content/**`.**
+  Never hard-code that copy into `.astro` files. If you add a new editable field,
+  add it to BOTH the JSON file and `.pages.yml` (with a plain-English `label` and `description`).
+- Do not rename or remove existing JSON keys (staff content depends on them).
+- Every `.map()` over CMS data must be guarded: `(data.list ?? []).map(...)`.
+- Content decisions by the owner:
+  - Mission text follows the Constitution — do not rewrite it.
+  - **Interest rates and fees exist, but the site never mentions them** – not the amounts and not
+    that they exist (no "fees apply", no "ask about rates and fees").
+  - **No SEF product.**
+  - **Pikinini Kea has a withdrawal period, but never state it on the site.** Describe it only as
+    savings for the cost of raising a child (care, schooling, future). Eligibility: MC, SME and MPEPs members.
+  - **Loans are shown side by side as equals** — never as steps or growth stages (no "start here, then move up").
+  - **No operational details or numbers that may change** (owner, 2026-12-03): no loan limits or
+    amounts (VT…), percentages, weekly amounts, number of weeks/sessions, meeting days or months
+    (e.g. "every July"), board size. Do not promise centre meetings (they run irregularly), do not
+    say where/how repayments are made. Keep copy general; ask the owner when unsure.
+  - Member count "4,500+". Trustee names / branch contacts are filled in by staff later; empty fields must render gracefully (hide, not "undefined").
+- **The logo (`public/vanwods-logo.png`) has a white background → the header/logo area must stay white.**
+- Accessibility: WCAG AA contrast, visible keyboard focus, `prefers-reduced-motion` respected,
+  works at 360px wide, body text ≥ 16px.
+- Keep `public/_headers` (security headers / CSP). No third-party scripts or CDNs; fonts are self-hosted via @fontsource.
+
+## Design direction (owner feedback, 2026-12-03)
+- Colours follow the VANWODS logo (green #008030, yellow #F0D000, red, black), not the reference site.
+  Take only the overall mood from the reference.
+- Photos lead; illustration is minimal. The owner adds photos herself. Use `PhotoSlot` for every
+  place a photo belongs (empty = calm tinted panel + one line plant; in `npm run dev` it also names
+  the CMS field). Do not draw scenes (suns, islands built from shapes) – owner said they look "glued together".
+- Decoration = hand-drawn line plants only (`Sprig`: fern, taro, flower, cassava, vine), used sparingly.
+- Section joins = layered island ridgelines (`Ridge`). Owner likes sea, ridgelines, garden rows.
+- Type: Fraunces (SOFT axis 100) for headings – soft but strong, for a women's organisation;
+  Noto Sans for body, buttons and menu.
+- Loans are the main offer; savings come second.
+- 1996 = start as a pilot project; 2001 = registered as an independent, member-owned NGO.
+- `/food-processing/` is for the facility opening in 2027 (producers and buyers). Staff turn on the
+  menu link / home section in `food.json` (`show_in_menu`, `show_on_home`). Never show facility fees.
+
+## Design direction (original)
+Reference: `docs/design-reference-sowilli.png` (owner likes this: plants, waves, earthy greens, cream,
+friendly hand-made feel).
+**Plants are a visual mood only (the owner's personal image), not VANWODS's message.** Never use plant
+metaphors in copy (no "every big tree starts as a small seed", no seeds/roots/harvest wording).
+Exception approved by the owner: the About heading "Rooted in Vanuatu's communities" stays.
+
+Current palette (`src/styles/global.css`):
+forest #2B4A33, forest-deep #1F3826, moss #A2A45C, sand #F1DFA4, mist #EEF1DE, paper #FCFBF5, gold #E5A823, ink #1C2B20.
+Fonts: Outfit (headings), Noto Sans (body).
+
+History — learn from it:
+- v1 (this base): illustrated forest hero with island sunrise, waves between sections, coloured cards. **Owner liked this.**
+- v2 (commit 700935f): white hero, single wave, thin rows, "growth path". **Owner said it got worse** —
+  too plain and corporate, lost the warmth and illustration.
+- Owner also said earlier versions looked "AI-made". Avoid: identical rounded cards everywhere, generic centred
+  hero + 3 stat blocks, ALL-CAPS eyebrows, emoji-like icons, stock gradients.
+  Do keep: warmth, illustration, plants, real local context (Vanuatu islands, market, garden, family).
+
+What to strengthen:
+- Give the hand-drawn / illustrated feel more character (organic shapes, leaves, layered waves) without clutter.
+- Make the two audience paths obvious from the home page.
+- `/support/` should feel persuasive and credible for donors (clear numbers, story, method, a strong ask).
+- Mobile first: most members will use a phone.
+
+## Review loop
+After each visual change: run the dev server, then use the Playwright MCP to open
+`/`, `/loans-savings/`, `/join/`, `/support/` at 1366px and 390px, take screenshots,
+critique them against this file, and fix before reporting back.
+`npm run build` must pass before you finish.

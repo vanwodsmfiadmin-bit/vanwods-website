@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import Ridge from '../components/Ridge.astro';
+import Sprig from '../components/Sprig.astro';
+import food from '../data/food.json';
+import settings from '../data/settings.json';
+const contactHref = settings.partner_form_url || (settings.email ? `mailto:${settings.email}?subject=Food%20processing%20facility` : '/contact/');
+const pillarTones = ['green', 'gold', 'red'];
+const pillarSprigs = ['cassava', 'vine', 'flower'];
+---
+<Layout title={food.menu_label || food.title} description={food.intro}>
+  <PageHero
+    title={food.title}
+    intro={food.intro}
+    kicker={food.status}
+    image={food.hero_image}
+    image_alt={food.hero_image_alt}
+    label="Food processing › Top photo"
+    sprig="cassava"
+  >
+    <div class="btn-row">
+      {food.producers_button && <a class="btn btn--gold" href="#producers">{food.producers_button}</a>}
+      {food.buyers_button && <a class="btn btn--ghost" href="#buyers">{food.buyers_button}</a>}
+    </div>
+  </PageHero>
+
+  <!-- "Is this you?" – an invitation to potential producers -->
+  <section class="need-band">
+    <div class="wrap need">
+      <div>
+        <h2>{food.need_title}</h2>
+        <p class="lead">{food.need_text}</p>
+        {food.need_link && <a class="need-link" href="#producers">{food.need_link} <span aria-hidden="true">↓</span></a>}
+      </div>
+      <ul class="need-list">
+        {(food.need_points ?? []).map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Three pillars -->
+  <section class="pillars-band">
+    <div class="wrap">
+      <h2>{food.pillars_title}</h2>
+      <div class="pillars">
+        {(food.pillars ?? []).map((p, i) => (
+          <article class={`pillar pillar--${pillarTones[i % pillarTones.length]}`}>
+            <PhotoSlot src={p.image} alt={p.image_alt} label={`Food processing › ${p.title} photo`} tone="mist" sprig={pillarSprigs[i % pillarSprigs.length]} class="pillar-photo" />
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- For producers -->
+  <Ridge to="var(--sand)" back="var(--mist)" mid="var(--moss)" bg="var(--paper)" />
+  <section class="producers-band" id="producers">
+    <div class="wrap producers">
+      <div class="producers-copy">
+        <h2>{food.producers_title}</h2>
+        <p>{food.producers_text}</p>
+        {(food.products ?? []).length > 0 && (
+          <>
+            {food.products_title && <h3 class="products-title">{food.products_title}</h3>}
+            <ul class="products">{(food.products ?? []).map((p) => <li>{p}</li>)}</ul>
+          </>
+        )}
+        {food.producers_button && <a class="btn btn--forest" href={contactHref}>{food.producers_button}</a>}
+      </div>
+      <div class="steps-wrap">
+        {food.steps_title && <h3 class="steps-title">{food.steps_title}</h3>}
+        <ol class="steps">
+          {(food.steps ?? []).map((s) => (
+            <li><h4>{s.title}</h4><p>{s.text}</p></li>
+          ))}
+        </ol>
+        <Sprig name="fern" class="steps-fern" />
+      </div>
+    </div>
+  </section>
+
+  <!-- For buyers -->
+  <section class="buyers-band" id="buyers">
+    <Ridge to="var(--forest)" back="var(--moss)" mid="var(--green)" bg="var(--sand)" />
+    <div class="buyers-inner">
+      <div class="wrap buyers">
+        <PhotoSlot src={food.buyers_image} alt={food.buyers_image_alt} label="Food processing › Buyers photo" tone="lagoon" sprig="taro" class="buyers-photo" />
+        <div>
+          <h2>{food.buyers_title}</h2>
+          <p>{food.buyers_text}</p>
+          <ul class="ticks">{(food.buyers_points ?? []).map((p) => <li>{p}</li>)}</ul>
+          {food.buyers_button && <a class="btn btn--gold" href={contactHref}>{food.buyers_button}</a>}
+        </div>
+      </div>
+    </div>
+    <Ridge to="var(--paper)" back="var(--moss)" mid="var(--green)" bg="var(--forest)" />
+  </section>
+
+  <!-- Products made by members -->
+  {(food.gallery ?? []).length > 0 && (
+    <section class="gallery-band">
+      <div class="wrap">
+        {food.gallery_title && <h2>{food.gallery_title}</h2>}
+        <ul class="gallery">
+          {(food.gallery ?? []).map((g, i) => (
+            <li><PhotoSlot src={g.image} alt={g.image_alt} label={`Food processing › Product photo ${i + 1}`} tone={i % 2 ? 'sand' : 'mist'} sprig={['flower', 'cassava', 'taro', 'fern'][i % 4]} class="gallery-photo" /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Contact -->
+  <section class="contact-band">
+    <div class="wrap contact">
+      <div>
+        <h2>{food.contact_title}</h2>
+        <p>{food.contact_text}</p>
+      </div>
+      {food.contact_button && <a class="btn btn--forest" href={contactHref}>{food.contact_button}</a>}
+    </div>
+  </section>
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--paper)" />
+</Layout>
+
+<style>
+  .need-band { background: var(--paper); padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .need { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .need h2 { max-width: 18ch; }
+  .need-list { list-style: none; margin: 0; padding: 0; }
+  .need-list li { padding: 1rem 0 1rem 2.25rem; border-top: 1px solid var(--line); position: relative; font-size: 1.05rem; }
+  .need-list li:last-child { border-bottom: 1px solid var(--line); }
+  .need-list li::before { content: ""; position: absolute; left: .2rem; top: 1.35rem; width: 16px; height: 16px; border-radius: 50% 50% 50% 4px; background: var(--gold); box-shadow: inset 0 0 0 3px var(--green); }
+  .need-link { display: inline-block; margin-top: .25rem; font-weight: 600; color: var(--green); text-underline-offset: .2em; }
+
+  .pillars-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+  .pillar { --tone: var(--green); border-top: 6px solid var(--tone); padding-top: 1.1rem; }
+  .pillar--gold { --tone: var(--gold); }
+  .pillar--red { --tone: var(--red); }
+  .pillar :global(.pillar-photo) { aspect-ratio: 4 / 3; border-radius: 22px 22px 22px 6px; margin-bottom: 1.1rem; }
+  .pillar h3 { font-size: 1.4rem; }
+  .pillar p { margin: 0; color: var(--ink-soft); }
+
+  .producers-band { background: var(--sand); padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .producers { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .producers-copy p { max-width: 46ch; }
+  .products-title { font-size: 1.2rem; margin-top: 1.5rem; }
+  .products { list-style: none; padding: 0; margin: 0 0 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .products li { background: var(--paper); border: 1.5px solid var(--moss); border-radius: 999px; padding: .3rem .9rem; font-weight: 600; font-size: .98rem; }
+  .steps-wrap { position: relative; background: var(--paper); border-radius: 26px 26px 26px 6px; padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .steps-title { font-size: 1.35rem; }
+  .steps { list-style: none; counter-reset: s; margin: 1rem 0 0; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 1.25rem 3.5rem; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -.15rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: #fff; font-family: var(--head); font-weight: 600; font-size: 1.15rem; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.15rem; top: 2.4rem; bottom: .2rem; border-left: 2px dashed var(--moss); }
+  .steps h4 { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.15rem; margin: 0 0 .2rem; }
+  .steps p { margin: 0; color: var(--ink-soft); }
+  .steps-wrap :global(.steps-fern) { position: absolute; right: -20px; bottom: -30px; width: 110px; color: var(--moss); }
+
+  .buyers-band { background: var(--sand); }
+  .buyers-inner { background: var(--forest); color: #fff; padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .buyers { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .buyers :global(.buyers-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; max-width: 420px; width: 100%; }
+  .buyers p { max-width: 48ch; color: #EEF3E4; }
+  .buyers :global(.ticks) { margin-bottom: 1.75rem; }
+  .buyers :global(.ticks li::before) { border-color: var(--gold); }
+
+  .gallery-band { background: var(--paper); padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .gallery { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .gallery :global(.gallery-photo) { aspect-ratio: 1; border-radius: 18px; }
+
+  .contact-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; border-top: 2px solid var(--ink); padding-top: 2rem; }
+  .contact h2 { max-width: 22ch; }
+  .contact p { max-width: 52ch; margin: 0; }
+
+  @media (max-width: 900px) {
+    .need, .producers, .buyers { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .pillar :global(.pillar-photo) { aspect-ratio: 16 / 9; }
+    .buyers :global(.buyers-photo) { aspect-ratio: 1; max-width: 300px; justify-self: center; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

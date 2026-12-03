@@ -1,0 +1,101 @@
+---
+// Hand-drawn line plants from Vanuatu gardens, used as light decoration.
+//   fern   – a namele / fern frond
+//   taro   – a taro leaf
+//   flower – a frangipani flower
+//   cassava – a cassava (maniok) leaf
+//   vine   – a trailing vine
+// The colour comes from CSS `color`. A small wobble filter makes the line look drawn by hand.
+const { name = 'fern', class: cls = '', weight = 1.8 } = Astro.props;
+const uid = `sp${Math.random().toString(36).slice(2, 8)}`;
+const r = (n: number) => Math.round(n * 10) / 10;
+
+type Pt = [number, number];
+const bez = (p: Pt[], t: number): Pt => {
+  const u = 1 - t;
+  return [0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]) as Pt;
+};
+const leaf = (from: Pt, ang: number, len: number, wid: number) => {
+  const tip: Pt = [from[0] + Math.cos(ang) * len, from[1] + Math.sin(ang) * len];
+  const nx = -Math.sin(ang) * wid, ny = Math.cos(ang) * wid;
+  const m: Pt = [(from[0] + tip[0]) / 2, (from[1] + tip[1]) / 2];
+  return `M${r(from[0])} ${r(from[1])} Q${r(m[0] + nx)} ${r(m[1] + ny)} ${r(tip[0])} ${r(tip[1])} Q${r(m[0] - nx * 0.7)} ${r(m[1] - ny * 0.7)} ${r(from[0])} ${r(from[1])}`;
+};
+
+let viewBox = '0 0 240 300';
+let paths: string[] = [];
+
+if (name === 'fern') {
+  const P: Pt[] = [[30, 292], [64, 200], [120, 112], [214, 22]];
+  paths.push(`M${P[0].join(' ')} C${P[1].join(' ')} ${P[2].join(' ')} ${P[3].join(' ')}`);
+  for (let i = 0; i < 15; i++) {
+    const t = 0.1 + i * 0.058;
+    const a = bez(P, t), b = bez(P, Math.min(t + 0.01, 1));
+    const dir = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const len = 58 * (1 - t * 0.78);
+    paths.push(leaf(a, dir - 1.05, len, len * 0.17));
+    paths.push(leaf(bez(P, t + 0.02), dir + 1.0, len * 0.92, len * 0.16));
+  }
+} else if (name === 'taro') {
+  viewBox = '0 0 220 290';
+  // heart-shaped leaf hanging tip-down, stalk rising from the notch
+  paths = [
+    'M110 72 C92 42 42 32 22 72 C4 114 32 172 110 252 C188 172 216 114 198 72 C178 32 128 42 110 72 Z',
+    'M110 100 L110 246',
+    'M110 100 C84 104 54 108 30 104', 'M110 100 C136 104 166 108 190 104',
+    'M110 104 C92 132 74 160 58 182', 'M110 104 C128 132 146 160 162 182',
+    'M110 100 C108 72 116 40 130 6',
+  ];
+} else if (name === 'flower') {
+  viewBox = '-74 -74 148 148';
+  for (let i = 0; i < 5; i++) {
+    const a = (i * 72 * Math.PI) / 180;
+    const rot = (x: number, y: number) => `${r(x * Math.cos(a) - y * Math.sin(a))} ${r(x * Math.sin(a) + y * Math.cos(a))}`;
+    paths.push(`M${rot(0, 0)} C${rot(4, -20)} ${rot(22, -48)} ${rot(48, -54)} C${rot(60, -38)} ${rot(42, -12)} ${rot(0, 0)}`);
+    paths.push(`M${rot(4, -6)} C${rot(14, -20)} ${rot(24, -32)} ${rot(36, -40)}`);
+  }
+  paths.push('M-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0');
+} else if (name === 'cassava') {
+  viewBox = '0 0 220 270';
+  const c: Pt = [110, 150];
+  const lobes = [-162, -134, -110, -90, -70, -46, -18];
+  lobes.forEach((d, i) => {
+    const len = [62, 86, 104, 112, 104, 86, 62][i];
+    paths.push(leaf(c, (d * Math.PI) / 180, len, len * 0.16));
+    const a = (d * Math.PI) / 180;
+    paths.push(`M${c[0]} ${c[1]} L${r(c[0] + Math.cos(a) * len * 0.82)} ${r(c[1] + Math.sin(a) * len * 0.82)}`);
+  });
+  paths.push('M110 150 C112 190 118 228 128 266');
+} else if (name === 'vine') {
+  viewBox = '0 0 420 90';
+  const segs: Pt[][] = [
+    [[0, 56], [50, 22], [96, 74], [150, 44]],
+    [[150, 44], [204, 14], [250, 34], [300, 48]],
+    [[300, 48], [350, 62], [390, 52], [420, 30]],
+  ];
+  paths.push(`M0 56 C50 22 96 74 150 44 C204 14 250 34 300 48 C350 62 390 52 420 30`);
+  segs.forEach((S, si) => {
+    [0.3, 0.75].forEach((t, k) => {
+      const a = bez(S, t), b = bez(S, t + 0.02);
+      const dir = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      const side = (si + k) % 2 ? 1 : -1;
+      paths.push(leaf(a, dir + side * 0.9, 30, 7));
+    });
+  });
+}
+---
+<svg class:list={['sprig', `sprig--${name}`, cls]} viewBox={viewBox} fill="none" aria-hidden="true">
+  <defs>
+    <filter id={`${uid}-ink`} x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed={String(Math.floor(Math.random() * 50))} />
+      <feDisplacementMap in="SourceGraphic" scale="3" />
+    </filter>
+  </defs>
+  <g filter={`url(#${uid}-ink)`} stroke="currentColor" stroke-width={weight} stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    {paths.map((d) => <path d={d} vector-effect="non-scaling-stroke" />)}
+  </g>
+</svg>
+
+<style>
+  .sprig { display: block; overflow: visible; pointer-events: none; }
+</style>

@@ -1,35 +1,51 @@
 {
+  "page_title": "Loans and savings",
+  "page_intro": "VANWODS is a group savings scheme that follows the Grameen model. Whether you want to save for your family's future or need capital to grow your business, we are here to help.",
+  "hero_image": "",
+  "hero_image_alt": "",
+  "loans_title": "Loans",
+  "loans_text": "Every loan comes with regular savings, so you build your own money while you repay. It is always your money.",
+  "savings_title": "Savings",
+  "savings_text": "Save a little at a time. Your savings grow with you, and they are always yours.",
+  "best_for_label": "Best for:",
+  "join_button": "How to join",
+  "branch_button": "Find a branch",
   "loans": [
     {
       "name": "Micro Credit",
       "icon": "seedling",
       "best_for": "Starting or growing a small business, or covering urgent family needs.",
-      "summary": "Loans are approved and repaid at your centre, so members support and trust each other. Your first loan can be VT10,000. As your Pledge Savings grow, you can borrow up to 4 times your Pledge balance.",
+      "summary": "Members in your group support and trust each other, so you can borrow without collateral. As your savings grow, you can borrow more.",
       "points": [
         "Business, housing, household, education or family needs",
-        "Approved by your group and centre",
-        "Repaid weekly at your centre meeting"
-      ]
+        "Approved with the support of your group"
+      ],
+      "image": "",
+      "image_alt": ""
     },
     {
       "name": "Small Micro Enterprise (SME)",
       "icon": "sapling",
       "best_for": "Experienced Micro Credit members ready to scale up.",
-      "summary": "A bigger loan – up to VT250,000 – to take your enterprise to the next level.",
+      "summary": "A bigger loan to take your enterprise to the next level.",
       "points": [
-        "For members with at least 3 years' proven track record",
+        "For members with a proven track record",
         "An existing business is required"
-      ]
+      ],
+      "image": "",
+      "image_alt": ""
     },
     {
       "name": "MicroPEPs",
       "icon": "briefcase",
       "best_for": "Private-sector employees who want a convenient credit line.",
-      "summary": "Your employer partners with VANWODS. Repayments and savings are deducted from your salary each payday – no centre meetings needed.",
+      "summary": "Your employer partners with VANWODS. Repayments and savings are deducted from your salary each payday.",
       "points": [
-        "Bring your 3 most recent payslips",
-        "Employers: registered 3+ years, 10+ regular staff, a payroll officer"
-      ]
+        "Bring your recent payslips",
+        "Employers: an established business with regular staff and a payroll officer"
+      ],
+      "image": "",
+      "image_alt": ""
     },
     {
       "name": "Solar",
@@ -39,7 +55,9 @@
       "points": [
         "Solar PV systems and lights",
         "Sewing machines and deep freezers"
-      ]
+      ],
+      "image": "",
+      "image_alt": ""
     }
   ],
   "savings": [
@@ -47,27 +65,25 @@
       "name": "Pledge Savings",
       "icon": "seed",
       "best_for": "Building a lump sum for your future.",
-      "summary": "A compulsory weekly saving for all members – VT200 a week at your centre (MicroPEPs members save 5% of each pay). Your Pledge balance also sets how much you can borrow, and 5% of every loan is added to it.",
+      "summary": "Regular savings that every member builds up. Your Pledge Savings also help decide how much you can borrow.",
       "points": []
     },
     {
       "name": "Flexi Savings",
       "icon": "leaf",
       "best_for": "Everyday needs and personal projects.",
-      "summary": "Save any amount, from as little as VT1, and take it out when you need it – for family emergencies or something special, like materials for your house.",
+      "summary": "Save any amount and take it out when you need it – for family emergencies or something special, like materials for your house.",
       "points": []
     },
     {
       "name": "Pikinini Kea",
       "icon": "child",
-      "best_for": "Parents who want to secure their children's education.",
-      "summary": "A savings account for each child, from birth to age 18. Save at least VT200 each week at your centre meeting, then withdraw it when school fees are due.",
+      "best_for": "Parents saving for the cost of raising their children.",
+      "summary": "A savings account for each child, to build up money for your child's care, schooling and future.",
       "points": [
-        "Open to Micro Credit, SME and MicroPEPs members",
-        "Bring the child's birth certificate and an ID photo",
-        "Ask your branch for the withdrawal period"
+        "Open to Micro Credit, SME and MicroPEPs members"
       ]
     }
   ],
-  "rates_note": "For current interest rates, fees and loan terms, please ask your Field Account Officer or visit your nearest branch."
+  "rates_note": "For more about any loan or savings account, ask your Field Account Officer or visit your nearest branch."
 }
