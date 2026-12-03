@@ -1,0 +1,16 @@
+---
+// Shows an uploaded photo. Uses the small web copy made at build time when it exists.
+import fs from 'node:fs';
+const { src = '', alt = '', class: cls = 'photo', eager = false } = Astro.props;
+let web = '';
+if (src.startsWith('/uploads/') && !src.startsWith('/uploads/_web/')) {
+  const candidate = src.replace('/uploads/', '/uploads/_web/').replace(/\.[^.]+$/, '.webp');
+  if (fs.existsSync('public' + candidate)) web = candidate;
+}
+---
+{src && (
+  <picture>
+    {web && <source srcset={web} type="image/webp" />}
+    <img src={src} alt={alt} class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+)}

@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+import settings from '../data/settings.json';
+import branchesData from '../data/branches.json';
+import Icon from '../components/Icon.astro';
+
+const { title = '', description = settings.tagline } = Astro.props;
+const pageTitle = title ? `${title} | ${settings.site_name}` : `${settings.site_name} – ${settings.tagline}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/about/', label: 'About us' },
+  { href: '/loans-savings/', label: 'Loans & savings' },
+  { href: '/news/', label: 'News' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/support/', label: 'Support us' },
+];
+const isCurrent = (href: string) => path === href.replace(/\/$/, '');
+const branches = branchesData.branches ?? [];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#2B4A33" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {settings.notice_show && settings.notice_text && <div class="notice" role="status">{settings.notice_text}</div>}
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="/" class="brand" aria-label={`${settings.site_name} home`}>
+        <img class="brand-logo" src="/vanwods-logo.png" alt="" width="147" height="64" />
+      </a>
+      <nav class="nav-desktop" aria-label="Main">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+        <a class="btn btn--gold" href="/join/">Become a member</a>
+      </nav>
+      <details class="menu">
+        <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="Main (mobile)">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+          <a class="btn btn--gold" href="/join/">Become a member</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <p class="foot-name">{settings.site_name}</p>
+          <p class="foot-tag">{settings.tagline}</p>
+          <p class="foot-small">{settings.cashier_hours}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="/join/">Become a member</a>
+          <a class="btn btn--ghost" href="/support/">Support or partner</a>
+        </div>
+      </div>
+      <ul class="foot-branches">
+        {branches.map((b) => (
+          <li>
+            <p class="b-name">{b.name}</p>
+            {b.address && <p>{b.address}</p>}
+            {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
+            {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
+            {!b.address && !b.phone && !b.email && <p class="foot-small">{b.island}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="foot-small">© {year} VANWODS Microfinance Inc. A registered charitable organisation in Vanuatu.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .site-header { background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
+  .site-header::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--forest) 0 33.3%, var(--gold) 33.3% 66.6%, #B4472F 66.6%); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 84px; }
+  .brand-logo { height: 52px; width: auto; }
+  .nav-desktop { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-desktop ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+  .nav-desktop ul a { color: var(--ink); text-decoration: none; font-family: var(--head); font-size: 1.05rem; padding: .4rem 0; border-bottom: 2px solid transparent; }
+  .nav-desktop ul a:hover, .nav-desktop ul a[aria-current='page'] { border-bottom-color: var(--gold); }
+  .menu { display: none; position: relative; }
+  .menu summary { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; cursor: pointer; list-style: none; border-radius: 10px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: block; height: 2.5px; width: 26px; margin-inline: auto; background: currentColor; border-radius: 2px; }
+  .menu nav { position: absolute; right: 0; top: 56px; width: min(86vw, 320px); display: flex; flex-direction: column; gap: 1rem; background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 1rem; box-shadow: 0 12px 32px rgba(28,43,32,.18); }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu ul a { display: block; color: var(--ink); text-decoration: none; font-family: var(--head); font-size: 1.1rem; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
+  .menu ul a[aria-current='page'] { color: var(--forest); font-weight: 600; }
+  @media (max-width: 960px) {
+    .nav-desktop { display: none; }
+    .menu { display: block; }
+  }
+
+  .site-footer { background: var(--forest-deep); color: #E3E8D6; padding: 3.5rem 0 2rem; }
+  .site-footer a { color: #fff; }
+  .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: center; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .foot-name { font-family: var(--head); font-size: 1.5rem; color: #fff; margin: 0; }
+  .foot-tag { margin: 0; }
+  .foot-small { font-size: .9rem; opacity: .85; margin: .25rem 0 0; }
+  .site-footer .btn--ghost { color: #fff; }
+  .foot-branches { list-style: none; padding: 2rem 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); font-size: .95rem; }
+  .foot-branches p { margin: 0; }
+  .b-name { font-family: var(--head); color: #fff; font-size: 1.1rem; }
+</style>

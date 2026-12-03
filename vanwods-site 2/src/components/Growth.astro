@@ -1,0 +1,42 @@
+---
+// One stage of a plant growing: 1 seed, 2 seedling, 3 young tree, 4 tree.
+// Used to show how a member's savings and loans grow over time.
+const { stage = 1, class: cls = 'growth' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 160 160" aria-hidden="true">
+  <path d="M8 140 H152" stroke="#2B4A33" stroke-width="3" stroke-linecap="round" />
+  <path d="M40 140 C52 128 108 128 120 140" fill="#E8D9A8" />
+  {stage === 1 && (
+    <g>
+      <ellipse cx="80" cy="128" rx="11" ry="8" fill="#E5A823" />
+      <path d="M80 120 C80 114 83 110 88 108" stroke="#2B4A33" stroke-width="3" fill="none" stroke-linecap="round" />
+    </g>
+  )}
+  {stage === 2 && (
+    <g>
+      <path d="M80 138 V104" stroke="#2B4A33" stroke-width="4" stroke-linecap="round" />
+      <path d="M80 114 C80 100 70 92 56 92 C56 106 66 114 80 114 Z" fill="#A2A45C" />
+      <path d="M80 106 C80 90 92 82 106 82 C106 98 94 106 80 106 Z" fill="#6E8C45" />
+    </g>
+  )}
+  {stage === 3 && (
+    <g>
+      <path d="M80 138 V64" stroke="#2B4A33" stroke-width="5" stroke-linecap="round" />
+      <path d="M80 118 C80 102 68 94 52 94 C52 110 64 118 80 118 Z" fill="#A2A45C" />
+      <path d="M80 100 C80 82 94 74 110 74 C110 92 96 100 80 100 Z" fill="#6E8C45" />
+      <path d="M80 84 C80 68 68 60 54 60 C54 76 66 84 80 84 Z" fill="#6E8C45" />
+      <path d="M80 70 C80 54 90 46 102 44 C102 60 92 70 80 70 Z" fill="#A2A45C" />
+    </g>
+  )}
+  {stage === 4 && (
+    <g>
+      <path d="M80 138 V86 M80 104 L62 88 M80 96 L98 80" stroke="#5B4632" stroke-width="7" stroke-linecap="round" fill="none" />
+      <circle cx="80" cy="60" r="34" fill="#2B4A33" />
+      <circle cx="54" cy="78" r="20" fill="#6E8C45" />
+      <circle cx="106" cy="76" r="22" fill="#6E8C45" />
+      <circle cx="80" cy="44" r="20" fill="#3F6A3E" />
+      <circle cx="96" cy="58" r="5" fill="#E5A823" />
+      <circle cx="64" cy="66" r="5" fill="#E5A823" />
+    </g>
+  )}
+</svg>

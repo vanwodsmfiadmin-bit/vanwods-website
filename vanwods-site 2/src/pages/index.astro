@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import home from '../data/home.json';
+import settings from '../data/settings.json';
+import products from '../data/products.json';
+import { getCollection } from 'astro:content';
+
+const news = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const stories = (await getCollection('stories', ({ data }) => data.consent));
+const story = stories[0];
+const statIcons = ['rings', 'group', 'sun'];
+const tones = ['moss', 'sand', 'forest'];
+const offer = [...(products.loans ?? []).slice(0, 2), ...(products.savings ?? []).slice(0, 1)]
+  .map((p, i) => ({ ...p, tone: tones[i % 3] }));
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Layout>
+  <section class="hero">
+    {home.hero_image
+      ? <div class="hero-photo"><Img src={home.hero_image} alt={home.hero_image_alt} class="hero-img" eager /></div>
+      : <HeroArt />}
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">{home.hero_eyebrow}</p>
+      <h1>{home.hero_title}</h1>
+      <p class="hero-text">{home.hero_text}</p>
+      <div class="btn-row hero-btns">
+        <a class="btn btn--gold" href="/join/">Join VANWODS</a>
+        <a class="btn btn--ghost" href="/support/">Support our work</a>
+      </div>
+    </div>
+    <div class="hero-wave"><Wave from="transparent" to="var(--forest)" /></div>
+  </section>
+
+  <section class="band band--forest stats" aria-label="VANWODS in numbers">
+    <ul class="wrap grid grid--3 stat-list">
+      {(settings.stats ?? []).map((s, i) => (
+        <li>
+          <Icon name={statIcons[i % statIcons.length]} />
+          <p class="stat-value">{s.value}</p>
+          <p class="stat-label">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Wave from="var(--forest)" to="var(--sand)" />
+
+  <section class="band band--sand">
+    <div class="wrap split">
+      <div>
+        <h2>{home.why_title}</h2>
+        <p>{home.why_text}</p>
+        <ul class="ticks">{(home.why_points ?? []).map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="why-visual">
+        {home.why_image
+          ? <Img src={home.why_image} alt={home.why_image_alt} />
+          : <div class="why-art" aria-hidden="true"><Icon name="group" class="why-icon" /></div>}
+        <span class="seal" aria-hidden="true"><Icon name="seedling" class="seal-icon" /></span>
+      </div>
+    </div>
+  </section>
+  <Wave from="var(--sand)" to="var(--paper)" flip />
+
+  <section class="band band--paper">
+    <div class="wrap">
+      <h2 class="center paths-title">Two ways to grow with us</h2>
+      <div class="grid grid--2 paths">
+        <a class="path path--member" href="/join/">
+          <Icon name="seedling" />
+          <h3>I want to save and borrow</h3>
+          <p>Join a group of five in your community and start saving from VT200 a week. Your first loan can follow after five weeks.</p>
+          <span class="btn btn--gold">How to join</span>
+        </a>
+        <a class="path path--partner" href="/support/">
+          <Icon name="hands" />
+          <h3>I want to support or partner</h3>
+          <p>For funders, NGOs, employers and journalists. See why VANWODS matters now and the ways we can work together.</p>
+          <span class="btn btn--forest">Support and partner</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist">
+    <div class="wrap">
+      <div class="center narrow">
+        <h2>Loans and savings made for village life</h2>
+        <p class="lead">Every loan comes with weekly savings, so you build your own money while you repay.</p>
+      </div>
+      <div class="grid grid--3 offer">
+        {offer.map((o) => (
+          <article class={`card card--${o.tone}`}>
+            <Icon name={o.icon} />
+            <h3>{o.name}</h3>
+            <p>{o.best_for}</p>
+          </article>
+        ))}
+      </div>
+      <p class="center more"><a class="btn btn--forest" href="/loans-savings/">See all loans and savings</a></p>
+    </div>
+  </section>
+
+  {story && (
+    <section class="band band--paper">
+      <div class="wrap split">
+        {story.data.photo ? <Img src={story.data.photo} alt={`${story.data.name}, VANWODS member`} /> : <div class="why-art" aria-hidden="true"><Icon name="sapling" class="why-icon" /></div>}
+        <figure class="quote">
+          <blockquote>“{story.data.quote}”</blockquote>
+          <figcaption>{story.data.name}{story.data.business && `, ${story.data.business}`}{story.data.place && `, ${story.data.place}`}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  {news.length > 0 && (
+    <section class="band band--paper news-band">
+      <div class="wrap">
+        <div class="news-head">
+          <h2>Latest news</h2>
+          <a href="/news/">All news</a>
+        </div>
+        <div class="grid grid--3">
+          {news.map((n) => (
+            <article class="card card--white news-card">
+              {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} />}
+              <p class="date"><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time></p>
+              <h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3>
+              {n.data.summary && <p>{n.data.summary}</p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <Wave from="var(--paper)" to="var(--forest-deep)" />
+</Layout>
+
+<style>
+  .hero { position: relative; color: #fff; overflow: hidden; background: linear-gradient(180deg, #1F3826 0%, #2B4A33 55%, #4C5D38 100%); }
+  .hero-photo { position: absolute; inset: 0; }
+  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,56,38,.75), rgba(31,56,38,.45) 60%, rgba(31,56,38,.8)); }
+  :global(.hero-img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 4.5rem 0 calc(24vw + 2.5rem); max-width: 46rem; }
+  .hero-eyebrow { font-family: var(--head); font-size: 1.15rem; color: var(--sand); margin-bottom: 1rem; }
+  .hero h1 { margin-bottom: 1.25rem; }
+  .hero-text { font-size: 1.15rem; color: #EEF1DE; max-width: 38rem; margin-inline: auto; }
+  .hero-btns { justify-content: center; margin-top: 2rem; }
+  .hero .btn--ghost { color: #fff; }
+  .hero-wave { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; }
+
+  .stats { padding-top: 3rem; padding-bottom: 2.5rem; }
+  .stat-list { list-style: none; padding: 0; text-align: center; }
+  .stat-list :global(.icon) { color: var(--gold); margin-inline: auto; }
+  .stat-value { font-family: var(--head); font-size: 2.4rem; line-height: 1.1; margin: 0; color: #fff; }
+  .stat-label { margin: .25rem 0 0; color: #DDE3CC; }
+
+  .why-visual { position: relative; }
+  .why-art { aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--forest); color: var(--sand); display: grid; place-items: center; }
+  :global(.why-icon) { width: 45%; height: auto; }
+  .seal { position: absolute; left: -22px; bottom: -22px; width: 92px; height: 92px; border-radius: 50%; background: var(--moss); color: var(--forest-deep); display: grid; place-items: center; border: 6px solid var(--sand); }
+  :global(.seal-icon) { width: 52px; height: 52px; margin: 0; }
+
+  .paths-title { margin-bottom: 2rem; }
+  .path { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; text-decoration: none; border-radius: var(--radius); padding: 2rem; color: var(--ink); }
+  .path p { flex-grow: 1; }
+  .path--member { background: var(--forest); color: #fff; }
+  .path--member :global(.icon) { color: var(--gold); }
+  .path--partner { background: var(--sand); }
+  .path--partner :global(.icon) { color: var(--forest); }
+  .path:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+  .offer { margin-top: 2rem; }
+  .card--forest :global(.icon) { color: var(--gold); }
+  .more { margin-top: 2rem; }
+
+  .quote { margin: 0; }
+  .quote blockquote { margin: 0; font-family: var(--head); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.35; }
+  .quote figcaption { margin-top: 1rem; color: var(--ink-soft); }
+
+  .news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .news-card h3 a { text-decoration: none; color: var(--ink); }
+  .news-card h3 a:hover { text-decoration: underline; }
+  .date { color: var(--ink-soft); font-size: .9rem; margin: .75rem 0 .25rem; }
+  .news-card :global(.photo) { margin: -1.75rem -1.75rem 0; width: calc(100% + 3.5rem); max-width: none; border-radius: var(--radius) var(--radius) 0 0; }
+</style>

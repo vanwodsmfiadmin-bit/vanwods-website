@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import settings from '../data/settings.json';
+import branchesData from '../data/branches.json';
+const branches = branchesData.branches ?? [];
+---
+<Layout title="Contact" description="Find a VANWODS branch on Efate, Santo, Malekula or Tanna.">
+  <PageHero title="Visit us or call your nearest branch" intro={settings.cashier_hours + '. Branches close on public holidays and for two weeks over Christmas.'} />
+  <section class="band band--paper">
+    <div class="wrap">
+      <ul class="grid grid--2 branches">
+        {branches.map((b) => (
+          <li class="card card--white">
+            <h2>{b.name}</h2>
+            <p class="island">{b.island}</p>
+            <ul class="lines">
+              {b.address && <li><Icon name="pin" /><span>{b.address}</span></li>}
+              {b.phone && <li><Icon name="phone" /><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></li>}
+              {b.email && <li><Icon name="mail" /><a href={`mailto:${b.email}`}>{b.email}</a></li>}
+              {!b.address && !b.phone && !b.email && <li><span>Contact details coming soon.</span></li>}
+            </ul>
+            {b.map_url && <a class="btn btn--forest" href={b.map_url}>Get directions</a>}
+          </li>
+        ))}
+      </ul>
+      {(settings.email || settings.phone) && (
+        <div class="general">
+          <h2>General enquiries</h2>
+          {settings.phone && <p><a href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a></p>}
+          {settings.email && <p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>}
+        </div>
+      )}
+    </div>
+  </section>
+  <Wave from="var(--paper)" to="var(--forest-deep)" />
+</Layout>
+<style>
+  .branches { list-style: none; padding: 0; }
+  .branches h2 { font-size: 1.5rem; margin-bottom: .1rem; }
+  .island { color: var(--forest); font-weight: 600; }
+  .lines { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+  .lines li { display: flex; gap: .75rem; align-items: center; padding: .35rem 0; }
+  .lines :global(.icon) { width: 28px; height: 28px; margin: 0; color: var(--forest); flex: 0 0 28px; }
+  .general { margin-top: 3rem; }
+</style>

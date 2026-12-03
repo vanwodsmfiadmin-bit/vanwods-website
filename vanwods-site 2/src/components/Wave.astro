@@ -1,0 +1,10 @@
+---
+// A soft wave between two sections. `from` is the colour above, `to` the colour below.
+const { from = 'var(--paper)', to = 'var(--forest)', flip = false } = Astro.props;
+const d = flip
+  ? 'M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,50 L1440,100 L0,100 Z'
+  : 'M0,60 C220,10 470,90 720,55 C980,20 1220,80 1440,35 L1440,100 L0,100 Z';
+---
+<svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" style={`background:${from}`}>
+  <path d={d} fill={to} />
+</svg>

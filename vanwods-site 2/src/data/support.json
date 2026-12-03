@@ -1,0 +1,92 @@
+{
+  "hero_title": "Behind many small businesses in Vanuatu is a woman who saved VT200 a week.",
+  "hero_text": "VANWODS is Vanuatu's longest-serving, locally owned microfinance institution – owned by its members since 2001. Help us keep that door open for the next generation.",
+  "waiting_figure": "",
+  "why": [
+    {
+      "label": "The need",
+      "title": "Banks don't reach the informal sector",
+      "text": "Market sellers, growers and home businesses rarely have the collateral or payslips banks ask for."
+    },
+    {
+      "label": "The urgency",
+      "title": "Our members are still recovering",
+      "text": "COVID-19 and Tropical Cyclone Harold in 2020 drew down members' savings and our loan capital. Members now wait longer for loans than they should."
+    },
+    {
+      "label": "What's at stake",
+      "title": "Trust built over 30 years",
+      "text": "A locally owned, member-run lender with weekly meetings in communities across four islands cannot be rebuilt quickly."
+    }
+  ],
+  "model": [
+    {
+      "title": "Groups of 5",
+      "text": "Neighbours guarantee each other's loans instead of collateral."
+    },
+    {
+      "title": "Centres of up to 7 groups",
+      "text": "Run by elected members: chief, secretary, treasurer and auditor."
+    },
+    {
+      "title": "Training before credit",
+      "text": "Group Formation Training and financial literacy for every member."
+    },
+    {
+      "title": "Weekly meetings in the village",
+      "text": "Our officers come to members to collect savings and repayments."
+    },
+    {
+      "title": "Every loan builds savings",
+      "text": "5% of each loan goes into the member's own Pledge Savings."
+    }
+  ],
+  "differences": [
+    {
+      "topic": "Who owns it",
+      "vanwods": "The members, mostly women",
+      "bank": "Shareholders"
+    },
+    {
+      "topic": "Access to credit",
+      "vanwods": "Every saver has the right to apply for a loan",
+      "bank": "Accepts savings, may not lend"
+    },
+    {
+      "topic": "Security",
+      "vanwods": "Group trust, Christian principles and Melanesian values",
+      "bank": "Assets and income"
+    },
+    {
+      "topic": "Where it works",
+      "vanwods": "Weekly in the village",
+      "bank": "At the branch counter"
+    }
+  ],
+  "ways": [
+    {
+      "title": "Fund loan capital",
+      "text": "Shorten the wait for members' next loans. Every vatu is repaid and lent again."
+    },
+    {
+      "title": "Strengthen our systems",
+      "text": "Help fund accounting software and audits so members see accurate balances."
+    },
+    {
+      "title": "Partner on skills",
+      "text": "NGOs and agencies: bring business and skills training to our centres."
+    },
+    {
+      "title": "Employers: offer MicroPEPs",
+      "text": "Give your staff savings and credit through payroll, instead of cash advances."
+    },
+    {
+      "title": "Media and research",
+      "text": "Interviews, member stories and centre visits. Ask us for our profile and photos."
+    },
+    {
+      "title": "Accountable to you",
+      "text": "Registered charity. Annual report each year and an open Stakeholders Consultation every July."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "site_name": "VANWODS Microfinance",
+  "tagline": "Saving together. Growing together.",
+  "notice_show": false,
+  "notice_text": "Our branches are closed for the Christmas holidays from 20 December to 6 January.",
+  "stats": [
+    {
+      "value": "1996",
+      "label": "Serving Vanuatu since"
+    },
+    {
+      "value": "4,500+",
+      "label": "Members today"
+    },
+    {
+      "value": "4",
+      "label": "Islands: Efate, Santo, Malekula, Tanna"
+    }
+  ],
+  "email": "",
+  "phone": "",
+  "cashier_hours": "Cashier services: Monday to Friday, 8:00 am – 12:00 pm",
+  "member_form_url": "",
+  "partner_form_url": "",
+  "facebook_url": ""
+}
