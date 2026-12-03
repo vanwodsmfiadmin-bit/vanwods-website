@@ -100,6 +100,19 @@ content:
       - name: facebook_url
         label: Facebook page link (optional)
         type: string
+      - name: not_found_title
+        label: Page not found – title
+        type: string
+        description: Shown when someone opens a link that does not exist on the site.
+      - name: not_found_text
+        label: Page not found – text
+        type: string
+      - name: not_found_home_button
+        label: Page not found – home button
+        type: string
+      - name: not_found_contact_button
+        label: Page not found – contact button
+        type: string
       - name: site_name
         label: Website name
         type: string

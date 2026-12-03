@@ -22,5 +22,9 @@
   "cashier_hours": "Cashier services: Monday to Friday, 8:00 am – 12:00 pm",
   "member_form_url": "",
   "partner_form_url": "",
-  "facebook_url": ""
+  "facebook_url": "",
+  "not_found_title": "We can't find that page",
+  "not_found_text": "The link may be old or mistyped.",
+  "not_found_home_button": "Go to the home page",
+  "not_found_contact_button": "Contact us"
 }

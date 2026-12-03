@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import settings from '../data/settings.json';
+---
+<Layout title={settings.not_found_title || 'Page not found'}>
+  <section class="wrap nf">
+    <h1>{settings.not_found_title}</h1>
+    {settings.not_found_text && <p>{settings.not_found_text}</p>}
+    <div class="btn-row">
+      {settings.not_found_home_button && <a class="btn btn--gold" href="/">{settings.not_found_home_button}</a>}
+      {settings.not_found_contact_button && <a class="btn btn--ghost" href="/contact/">{settings.not_found_contact_button}</a>}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf { padding-block: clamp(3rem, 8vw, 5rem); max-width: 40rem; }
+</style>
