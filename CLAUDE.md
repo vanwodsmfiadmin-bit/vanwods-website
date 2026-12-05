@@ -56,6 +56,18 @@ Two audiences, two paths:
 - `/food-processing/` is for the facility opening in 2027 (producers and buyers). Staff turn on the
   menu link / home section in `food.json` (`show_in_menu`, `show_on_home`). Never show facility fees.
 
+## Design pass "less AI-made" (2026-12-05)
+- Base is white (`--paper` = #FFF), not cream. Warmth comes from solid logo-colour fields
+  (yellow `--gold`, green) and sand bands, not from a cream page.
+- The four logo colours (green, yellow, red, black #000) mark the four loans – one colour each,
+  equal size. Reuse that set for other equal lists (join "for you", support "ways", branches).
+- Ridgeline only twice per page: under the page top and above the footer. Sections in between
+  change colour with a straight edge.
+- No cards with rounded/leaf corners, no icon badges, no small labels above headings, no check marks
+  (lists use a short green dash), no big-number banner. Photos are square-cornered; the arch is the
+  only shaped frame.
+- Numbers only where the content is a real sequence (join steps, production day).
+
 ## Design direction (original)
 Reference: `docs/design-reference-sowilli.png` (owner likes this: plants, waves, earthy greens, cream,
 friendly hand-made feel).

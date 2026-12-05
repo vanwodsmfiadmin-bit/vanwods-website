@@ -4,13 +4,12 @@ import PageHero from '../components/PageHero.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import Ridge from '../components/Ridge.astro';
 import Sprig from '../components/Sprig.astro';
-import Icon from '../components/Icon.astro';
 import join from '../data/join.json';
 import faq from '../data/faq.json';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
 const branches = branchesData.branches ?? [];
-const tones = ['green', 'gold', 'red', 'lagoon'];
+const tones = ['green', 'gold', 'red', 'black'];
 ---
 <Layout title="Join VANWODS" description={join.hero_text}>
   <PageHero
@@ -35,7 +34,6 @@ const tones = ['green', 'gold', 'red', 'lagoon'];
       <ul class="foryou-list">
         {(join.for_you ?? []).map((f, i) => (
           <li class={`fy fy--${tones[i % tones.length]}`}>
-            <span class="fy-badge"><Icon name={f.icon} class="fy-icon" /></span>
             <p><strong>{f.title}</strong> {f.text}</p>
           </li>
         ))}
@@ -43,7 +41,6 @@ const tones = ['green', 'gold', 'red', 'lagoon'];
     </div>
   </section>
 
-  <Ridge to="var(--sand)" back="var(--mist)" mid="var(--moss)" bg="var(--paper)" />
   <section class="steps-band">
     <div class="wrap steps-grid">
       <div class="steps-intro">
@@ -62,8 +59,6 @@ const tones = ['green', 'gold', 'red', 'lagoon'];
       </div>
     </div>
   </section>
-  <Ridge to="var(--paper)" back="var(--moss)" mid="var(--mist)" bg="var(--sand)" />
-
   <section class="faq-band">
     <div class="wrap faq-wrap">
       <h2>{join.faq_title}</h2>
@@ -86,45 +81,42 @@ const tones = ['green', 'gold', 'red', 'lagoon'];
       <ul class="branch-list">
         {branches.map((b) => (
           <li>
-            <Icon name="pin" />
-            <div>
-              <p class="b-name">{b.name}</p>
-              <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>
-            </div>
+            <p class="b-name">{b.name}</p>
+            <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
-  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--mist)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--gold)" />
 </Layout>
 
 <style>
-  .foryou-band { background: var(--paper); padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .foryou-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
   .foryou { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
-  .foryou-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; }
-  .fy { --tone: var(--green); --on: #fff; display: flex; gap: 1rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid var(--line); }
-  .fy--gold { --tone: var(--gold); --on: var(--ink); }
+  .foryou-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; }
+  .fy { padding: .2rem 0 .2rem 1.1rem; border-left: 6px solid var(--tone); }
+  .fy--green { --tone: var(--green); }
+  .fy--gold { --tone: var(--gold); }
   .fy--red { --tone: var(--red); }
-  .fy--lagoon { --tone: var(--lagoon); }
-  .fy-badge { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50% 50% 50% 12px; background: var(--tone); color: var(--on); }
-  .fy-badge :global(.fy-icon) { width: 30px; height: 30px; margin: 0; }
+  .fy--black { --tone: #000; }
   .fy p { margin: 0; font-size: 1.05rem; }
+  .fy strong { display: block; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.25rem; line-height: 1.25; margin-bottom: .2rem; }
 
-  .steps-band { background: var(--sand); padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .steps-band { background: var(--sand); padding: clamp(3rem, 6vw, 5rem) 0; }
   .steps-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .steps-frame { position: relative; max-width: 360px; margin-top: 1.5rem; }
-  .steps-frame :global(.steps-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; }
+  .steps-frame :global(.steps-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
   .steps-frame :global(.steps-flower) { position: absolute; right: -30px; bottom: 20px; width: 96px; color: var(--red); }
+  /* A real sequence, so the steps are numbered */
   .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
-  .steps li { counter-increment: s; position: relative; padding: 0 0 1.6rem 4rem; }
-  .steps li::before { content: counter(s); position: absolute; left: 0; top: -.2rem; width: 2.8rem; height: 2.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: #fff; font-family: var(--head); font-weight: 600; font-size: 1.3rem; }
-  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.35rem; top: 2.8rem; bottom: .2rem; border-left: 2px dashed var(--forest); opacity: .5; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 3.25rem 1fr; padding: 1.1rem 0; border-top: 1px solid rgba(20, 32, 26, .2); }
+  .steps li::before { content: counter(s); grid-row: span 2; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 650; font-size: 2.2rem; line-height: 1; color: var(--green); }
   .steps h3 { font-size: 1.3rem; margin-bottom: .2rem; }
   .steps p { margin: 0; }
-  .note { margin: .5rem 0 0; padding: 1rem 1.25rem; background: var(--paper); border-radius: 14px; font-size: 1rem; color: var(--ink-soft); }
+  .note { margin: 1rem 0 0; padding: .25rem 0 .25rem 1rem; border-left: 4px solid var(--green); font-size: 1rem; color: var(--ink-soft); }
 
-  .faq-band { background: var(--paper); padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 4.5rem); }
+  .faq-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
   .faq-wrap { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
   .faq details { border-bottom: 1px solid var(--line); padding: .25rem 0; }
   .faq details:first-child { border-top: 1px solid var(--line); }
@@ -134,14 +126,14 @@ const tones = ['green', 'gold', 'red', 'lagoon'];
   .faq details[open] summary::after { content: "–"; }
   .faq details p { margin: 0 0 1rem; color: var(--ink-soft); }
 
-  .talk-band { background: var(--mist); padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .talk-band { background: var(--gold); padding: clamp(3rem, 6vw, 5rem) 0; }
   .talk { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .hours { font-weight: 600; }
-  .branch-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  .branch-list li { display: flex; gap: .9rem; align-items: center; background: #fff; border-radius: 18px 18px 18px 4px; padding: 1rem 1.1rem; }
-  .branch-list :global(.icon) { width: 36px; height: 36px; margin: 0; color: var(--green); flex: 0 0 36px; }
+  .branch-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; }
+  .branch-list li { padding: .9rem 0; border-top: 2px solid var(--ink); }
   .branch-list p { margin: 0; }
-  .b-name { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.1rem; }
+  .branch-list a { color: var(--ink); }
+  .b-name { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.15rem; }
 
   @media (max-width: 900px) {
     .foryou, .steps-grid, .faq-wrap, .talk { grid-template-columns: 1fr; }

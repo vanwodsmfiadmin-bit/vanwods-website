@@ -1,48 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import Wave from '../components/Wave.astro';
-import Icon from '../components/Icon.astro';
+import Ridge from '../components/Ridge.astro';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
 const branches = branchesData.branches ?? [];
 ---
-<Layout title="Contact" description="Find a VANWODS branch on Efate, Santo, Malekula or Tanna.">
-  <PageHero title="Visit us or call your nearest branch" intro={settings.cashier_hours} />
-  <section class="band band--paper">
+<Layout title="Contact" description="Find a VANWODS branch in Vanuatu.">
+  <PageHero title={settings.contact_title || 'Contact'} intro={settings.cashier_hours} />
+  <section class="sec">
     <div class="wrap">
-      <ul class="grid grid--2 branches">
+      <ul class="branches">
         {branches.map((b) => (
-          <li class="card card--white">
+          <li>
             <h2>{b.name}</h2>
             <p class="island">{b.island}</p>
-            <ul class="lines">
-              {b.address && <li><Icon name="pin" /><span>{b.address}</span></li>}
-              {b.phone && <li><Icon name="phone" /><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></li>}
-              {b.email && <li><Icon name="mail" /><a href={`mailto:${b.email}`}>{b.email}</a></li>}
-              {!b.address && !b.phone && !b.email && <li><span>Contact details coming soon.</span></li>}
-            </ul>
-            {b.map_url && <a class="btn btn--forest" href={b.map_url}>Get directions</a>}
+            {b.address && <p>{b.address}</p>}
+            {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
+            {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
+            {!b.address && !b.phone && !b.email && settings.contact_coming_soon && <p class="soon">{settings.contact_coming_soon}</p>}
+            {b.map_url && settings.contact_directions && <a class="btn btn--forest" href={b.map_url}>{settings.contact_directions}</a>}
           </li>
         ))}
       </ul>
       {(settings.email || settings.phone) && (
         <div class="general">
-          <h2>General enquiries</h2>
+          {settings.contact_general_title && <h2>{settings.contact_general_title}</h2>}
           {settings.phone && <p><a href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a></p>}
           {settings.email && <p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>}
         </div>
       )}
     </div>
   </section>
-  <Wave from="var(--paper)" to="var(--forest-deep)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="#fff" />
 </Layout>
 <style>
-  .branches { list-style: none; padding: 0; }
+  .sec { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .branches { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem; }
+  .branches li { padding-top: 1rem; border-top: 6px solid var(--green); }
+  .branches li:nth-child(4n+2) { border-color: var(--gold); }
+  .branches li:nth-child(4n+3) { border-color: var(--red); }
+  .branches li:nth-child(4n+4) { border-color: #000; }
   .branches h2 { font-size: 1.5rem; margin-bottom: .1rem; }
-  .island { color: var(--forest); font-weight: 600; }
-  .lines { list-style: none; padding: 0; margin: 0 0 1.25rem; }
-  .lines li { display: flex; gap: .75rem; align-items: center; padding: .35rem 0; }
-  .lines :global(.icon) { width: 28px; height: 28px; margin: 0; color: var(--forest); flex: 0 0 28px; }
+  .branches p { margin: 0 0 .35rem; }
+  .island { font-weight: 600; }
+  .soon { color: var(--ink-soft); }
+  .branches .btn { margin-top: .75rem; }
   .general { margin-top: 3rem; }
 </style>

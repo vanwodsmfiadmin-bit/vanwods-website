@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Wave from '../../components/Wave.astro';
+import Ridge from '../../components/Ridge.astro';
 import Img from '../../components/Img.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
@@ -21,7 +21,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       <div class="prose"><Content /></div>
     </div>
   </article>
-  <Wave from="var(--paper)" to="var(--forest-deep)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="#fff" />
 </Layout>
 <style>
   .date { color: var(--ink-soft); margin: 1rem 0 .25rem; }

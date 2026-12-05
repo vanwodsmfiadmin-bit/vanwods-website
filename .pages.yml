@@ -104,6 +104,20 @@ content:
       - name: facebook_url
         label: Facebook page link (optional)
         type: string
+      - name: contact_title
+        label: Contact page – title
+        type: string
+      - name: contact_coming_soon
+        label: Contact page – text when a branch has no details yet
+        type: string
+      - name: contact_directions
+        label: Contact page – directions button
+        type: string
+        description: Shown only when a branch has a map link.
+      - name: contact_general_title
+        label: Contact page – general enquiries heading
+        type: string
+        description: Shown only when the main phone or email is filled in.
       - name: not_found_title
         label: Page not found – title
         type: string
@@ -423,6 +437,28 @@ content:
     type: file
     path: src/data/about.json
     fields:
+      - name: page_title
+        label: Page title
+        type: string
+      - name: mission_title
+        label: Mission – heading
+        type: string
+      - name: principles_title
+        label: Principles – heading
+        type: string
+      - name: principles_text
+        label: Principles – short text
+        type: string
+      - name: values_title
+        label: Values – heading
+        type: string
+      - name: governance_title
+        label: Governance – heading
+        type: string
+      - name: board_title
+        label: Board of Trustees – heading
+        type: string
+        description: Shown only when at least one trustee name is filled in.
       - name: intro
         label: Introduction
         type: text
@@ -585,7 +621,7 @@ content:
             summary: "{title}"
         fields:
           - name: label
-            label: Small label
+            label: Small label (not shown)
             type: string
           - name: title
             label: Title

@@ -12,14 +12,14 @@
   --lagoon: #1B6670;       /* sea */
   --sand: #F6E7B4;
   --mist: #EAF1DC;
-  --paper: #FBF8EF;
+  --paper: #FFFFFF;
   --gold: #F2C200;         /* logo yellow – main buttons */
   --red: #D7261E;          /* logo red – tiny accents only */
   --soil: #6B5530;
   --ink: #14201A;
   --ink-soft: #44524A;
   --line: #D9DCC6;
-  --radius: 14px;
+  --radius: 4px;
   --wrap: 1180px;
   --head: 'Fraunces Variable', Georgia, serif;
   --body: 'Noto Sans', system-ui, sans-serif;
@@ -94,9 +94,9 @@ a:hover { color: var(--forest-deep); }
 .icon { width: 56px; height: 56px; color: currentColor; margin-bottom: .75rem; }
 
 .ticks { list-style: none; padding: 0; margin: 1rem 0 0; }
-.ticks li { position: relative; padding-left: 1.75rem; margin-bottom: .5rem; }
-.ticks li::before { content: ""; position: absolute; left: 0; top: .55em; width: .9rem; height: .55rem; border-left: 2.5px solid var(--forest); border-bottom: 2.5px solid var(--forest); transform: rotate(-45deg); }
-.band--forest .ticks li::before, .card--forest .ticks li::before { border-color: var(--gold); }
+.ticks li { position: relative; padding-left: 1.4rem; margin-bottom: .45rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .78em; width: .7rem; height: 3px; background: var(--green); }
+.band--forest .ticks li::before, .card--forest .ticks li::before { background: var(--gold); }
 
 .photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 

@@ -11,12 +11,12 @@ const {
   image_alt = '',
   label = '',
   sprig = 'fern',
-  next = 'var(--paper)',
+  next = '#fff',
 } = Astro.props;
 // Pages without a photo field (no label given) get a title-only header.
 const withMedia = Boolean(image || label);
 ---
-<section class:list={['page-hero', { 'page-hero--plain': !withMedia }]}>
+<section class:list={["page-hero", { "page-hero--plain": !withMedia }]} style={`--next:${next}`}>
   <div class="ph-copy">
     {kicker && <p class="ph-kicker">{kicker}</p>}
     <h1>{title}</h1>
@@ -25,20 +25,16 @@ const withMedia = Boolean(image || label);
   </div>
   {withMedia && <div class="ph-media">
     <PhotoSlot src={image} alt={image_alt} label={label} tone="green" sprig={sprig} class="ph-slot" eager />
-    <svg class="ph-edge" viewBox="0 0 80 800" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 H34 C58 120 18 230 40 360 C60 480 22 600 46 800 H0 Z" />
-    </svg>
     <Sprig name="flower" class="ph-flower" />
-    <Ridge class="ph-ridge-mobile" to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" />
   </div>}
   {!withMedia && <Sprig name="fern" class="ph-fern" />}
   <Ridge class="ph-ridge" to={next} back="var(--moss)" mid="var(--green)" />
 </section>
 
 <style>
-  .page-hero { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-height: 480px; background: var(--forest-deep); color: #fff; overflow: hidden; }
+  .page-hero { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); min-height: 480px; background: linear-gradient(var(--forest-deep) calc(100% - 6px), var(--next, #fff) 0); color: #fff; overflow: hidden; }
   .ph-copy { position: relative; z-index: 2; align-self: center; padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem) clamp(5.5rem, 9vw, 8rem) max(1.25rem, calc((100vw - var(--wrap)) / 2)); }
-  .ph-kicker { display: inline-block; font-weight: 600; background: var(--gold); color: var(--ink); padding: .2rem .8rem; border-radius: 999px; margin-bottom: 1rem; }
+  .ph-kicker { display: inline-block; font-weight: 600; background: var(--gold); color: var(--ink); padding: .2rem .7rem; margin-bottom: 1rem; }
   .page-hero h1 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); max-width: 18ch; margin-bottom: 1.1rem; }
   .ph-intro { font-size: 1.15rem; line-height: 1.65; color: #EEF3E4; max-width: 40rem; }
   .page-hero :global(.btn-row) { margin-top: 1.75rem; }
@@ -47,18 +43,14 @@ const withMedia = Boolean(image || label);
   .page-hero :global(.ph-fern) { position: absolute; right: max(1.25rem, calc((100vw - var(--wrap)) / 2)); bottom: 70px; width: 170px; color: var(--moss); opacity: .5; }
   .ph-media { position: relative; }
   .ph-media :global(.ph-slot) { position: absolute; inset: 0; }
-  .ph-edge { position: absolute; left: -1px; top: 0; height: 100%; width: 60px; fill: var(--forest-deep); }
-  .ph-media :global(.ph-flower) { position: absolute; left: 24px; top: 9%; width: 92px; color: var(--gold); z-index: 2; transform: rotate(-12deg); }
-  .ph-media :global(.ph-ridge-mobile) { display: none; }
-  .page-hero :global(.ph-ridge) { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+  .ph-media :global(.ph-flower) { position: absolute; left: -40px; top: 10%; width: 88px; color: var(--gold); z-index: 2; transform: rotate(-12deg); }
+  .page-hero :global(.ph-ridge) { position: absolute; left: 0; right: 0; bottom: -3px; z-index: 3; }
 
   @media (max-width: 820px) {
     .page-hero { grid-template-columns: 1fr; min-height: 0; }
     .page-hero :global(.ph-fern) { display: none; }
     .ph-media { order: -1; aspect-ratio: 16 / 10; max-height: 46vh; }
-    .ph-edge { display: none; }
-    .ph-media :global(.ph-flower) { left: auto; right: 16px; top: 14px; width: 64px; }
-    .ph-media :global(.ph-ridge-mobile) { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; z-index: 2; }
+    .ph-media :global(.ph-flower) { left: auto; right: 14px; top: auto; bottom: -22px; width: 60px; }
     .ph-copy { padding: 1.75rem 1.25rem calc(56px + 2.5rem); }
     .page-hero h1 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
     .ph-intro { font-size: 1.05rem; }

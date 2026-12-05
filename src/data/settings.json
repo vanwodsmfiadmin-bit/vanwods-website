@@ -27,5 +27,9 @@
   "not_found_title": "We can't find that page",
   "not_found_text": "The link may be old or mistyped.",
   "not_found_home_button": "Go to the home page",
-  "not_found_contact_button": "Contact us"
+  "not_found_contact_button": "Contact us",
+  "contact_title": "Visit us or call your nearest branch",
+  "contact_coming_soon": "Contact details coming soon.",
+  "contact_directions": "Get directions",
+  "contact_general_title": "General enquiries"
 }

@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Wave from '../../components/Wave.astro';
+import Ridge from '../../components/Ridge.astro';
 import Img from '../../components/Img.astro';
 import { getCollection } from 'astro:content';
 const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -26,7 +26,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       </ul>
     </div>
   </section>
-  <Wave from="var(--paper)" to="var(--forest-deep)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="#fff" />
 </Layout>
 <style>
   .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }

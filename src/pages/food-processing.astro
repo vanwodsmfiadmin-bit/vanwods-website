@@ -57,7 +57,6 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
   </section>
 
   <!-- For producers -->
-  <Ridge to="var(--sand)" back="var(--mist)" mid="var(--moss)" bg="var(--paper)" />
   <section class="producers-band" id="producers">
     <div class="wrap producers">
       <div class="producers-copy">
@@ -85,7 +84,6 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
 
   <!-- For buyers -->
   <section class="buyers-band" id="buyers">
-    <Ridge to="var(--forest)" back="var(--moss)" mid="var(--green)" bg="var(--sand)" />
     <div class="buyers-inner">
       <div class="wrap buyers">
         <PhotoSlot src={food.buyers_image} alt={food.buyers_image_alt} label="Food processing › Buyers photo" tone="lagoon" sprig="taro" class="buyers-photo" />
@@ -97,7 +95,6 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
         </div>
       </div>
     </div>
-    <Ridge to="var(--paper)" back="var(--moss)" mid="var(--green)" bg="var(--forest)" />
   </section>
 
   <!-- Products made by members -->
@@ -124,57 +121,56 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
       {food.contact_button && <a class="btn btn--forest" href={contactHref}>{food.contact_button}</a>}
     </div>
   </section>
-  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--paper)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="#fff" />
 </Layout>
 
 <style>
-  .need-band { background: var(--paper); padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .need-band { background: #fff; padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
   .need { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .need h2 { max-width: 18ch; }
   .need-list { list-style: none; margin: 0; padding: 0; }
   .need-list li { padding: 1rem 0 1rem 2.25rem; border-top: 1px solid var(--line); position: relative; font-size: 1.05rem; }
   .need-list li:last-child { border-bottom: 1px solid var(--line); }
-  .need-list li::before { content: ""; position: absolute; left: .2rem; top: 1.35rem; width: 16px; height: 16px; border-radius: 50% 50% 50% 4px; background: var(--gold); box-shadow: inset 0 0 0 3px var(--green); }
+  .need-list li::before { content: ""; position: absolute; left: 0; top: 1.62rem; width: 1.2rem; height: 3px; background: var(--green); }
   .need-link { display: inline-block; margin-top: .25rem; font-weight: 600; color: var(--green); text-underline-offset: .2em; }
 
-  .pillars-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .pillars-band { background: #fff; padding: 0 0 clamp(3rem, 6vw, 5rem); }
   .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
   .pillar { --tone: var(--green); border-top: 6px solid var(--tone); padding-top: 1.1rem; }
   .pillar--gold { --tone: var(--gold); }
   .pillar--red { --tone: var(--red); }
-  .pillar :global(.pillar-photo) { aspect-ratio: 4 / 3; border-radius: 22px 22px 22px 6px; margin-bottom: 1.1rem; }
+  .pillar :global(.pillar-photo) { aspect-ratio: 4 / 3; margin-bottom: 1.1rem; }
   .pillar h3 { font-size: 1.4rem; }
   .pillar p { margin: 0; color: var(--ink-soft); }
 
-  .producers-band { background: var(--sand); padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .producers-band { background: var(--sand); padding: clamp(3rem, 6vw, 5rem) 0; }
   .producers { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .producers-copy p { max-width: 46ch; }
   .products-title { font-size: 1.2rem; margin-top: 1.5rem; }
   .products { list-style: none; padding: 0; margin: 0 0 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .products li { background: var(--paper); border: 1.5px solid var(--moss); border-radius: 999px; padding: .3rem .9rem; font-weight: 600; font-size: .98rem; }
-  .steps-wrap { position: relative; background: var(--paper); border-radius: 26px 26px 26px 6px; padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .products li { background: #fff; padding: .3rem .8rem; font-weight: 600; font-size: .98rem; }
+  .steps-wrap { position: relative; }
   .steps-title { font-size: 1.35rem; }
   .steps { list-style: none; counter-reset: s; margin: 1rem 0 0; padding: 0; }
-  .steps li { counter-increment: s; position: relative; padding: 0 0 1.25rem 3.5rem; }
-  .steps li::before { content: counter(s); position: absolute; left: 0; top: -.15rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: #fff; font-family: var(--head); font-weight: 600; font-size: 1.15rem; }
-  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.15rem; top: 2.4rem; bottom: .2rem; border-left: 2px dashed var(--moss); }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; padding: 1rem 0; border-top: 1px solid rgba(20, 32, 26, .2); }
+  .steps li::before { content: counter(s); grid-row: span 2; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 650; font-size: 2rem; line-height: 1; color: var(--green); }
   .steps h4 { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.15rem; margin: 0 0 .2rem; }
   .steps p { margin: 0; color: var(--ink-soft); }
   .steps-wrap :global(.steps-fern) { position: absolute; right: -20px; bottom: -30px; width: 110px; color: var(--moss); }
 
-  .buyers-band { background: var(--sand); }
-  .buyers-inner { background: var(--forest); color: #fff; padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .buyers-band { background: var(--forest); }
+  .buyers-inner { color: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
   .buyers { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .buyers :global(.buyers-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; max-width: 420px; width: 100%; }
+  .buyers :global(.buyers-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; max-width: 420px; width: 100%; }
   .buyers p { max-width: 48ch; color: #EEF3E4; }
   .buyers :global(.ticks) { margin-bottom: 1.75rem; }
-  .buyers :global(.ticks li::before) { border-color: var(--gold); }
+  .buyers :global(.ticks li::before) { background: var(--gold); }
 
-  .gallery-band { background: var(--paper); padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .gallery-band { background: #fff; padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
   .gallery { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .gallery :global(.gallery-photo) { aspect-ratio: 1; border-radius: 18px; }
+  .gallery :global(.gallery-photo) { aspect-ratio: 1; }
 
-  .contact-band { background: var(--paper); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .contact-band { background: #fff; padding: 0 0 clamp(3rem, 6vw, 5rem); }
   .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; border-top: 2px solid var(--ink); padding-top: 2rem; }
   .contact h2 { max-width: 22ch; }
   .contact p { max-width: 52ch; margin: 0; }
