@@ -86,6 +86,7 @@
   ],
   "hero_image": "",
   "hero_image_alt": "",
+  "hero_image_position": "",
   "hero_button": "Talk to us about partnering",
   "hero_button_ways": "See ways to get involved",
   "waiting_label": "members waiting for a loan",
@@ -95,6 +96,7 @@
   "model_title": "How our model works",
   "model_image": "",
   "model_image_alt": "",
+  "model_image_position": "",
   "differences_title": "Not a bank. Not a project. A lender owned by the women it serves.",
   "differences_vanwods_label": "VANWODS",
   "differences_bank_label": "A typical bank",
@@ -104,5 +106,6 @@
   "cta_button": "Contact our head office",
   "cta_button_history": "Read about our history",
   "cta_image": "",
-  "cta_image_alt": ""
+  "cta_image_alt": "",
+  "cta_image_position": ""
 }

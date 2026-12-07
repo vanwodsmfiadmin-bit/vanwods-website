@@ -4,12 +4,12 @@
 // CMS field fills it, so it is easy to see where photos go.
 import Img from './Img.astro';
 import Sprig from './Sprig.astro';
-const { src = '', alt = '', label = '', sprig = 'fern', tone = 'sand', class: cls = '', eager = false } = Astro.props;
+const { src = '', alt = '', label = '', sprig = 'fern', tone = 'sand', class: cls = '', eager = false, position = '' } = Astro.props;
 const dev = import.meta.env.DEV;
 ---
 <div class:list={['slot', `slot--${tone}`, { 'slot--empty': !src }, cls]}>
   {src
-    ? <Img src={src} alt={alt} class="slot-img" eager={eager} />
+    ? <Img src={src} alt={alt} class="slot-img" eager={eager} position={position} />
     : (
       <>
         <Sprig name={sprig} class="slot-sprig" weight={1.4} />

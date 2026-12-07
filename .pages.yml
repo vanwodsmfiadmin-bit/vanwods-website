@@ -44,6 +44,21 @@ content:
         label: Describe the photo
         type: string
         description: For people who cannot see the photo, for example "Members at a centre meeting in Tanna".
+      - name: image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: &photoPositions
+          values:
+            - { value: "", label: Centre }
+            - { value: left-little, label: Move a little to the left side }
+            - { value: left, label: Show the left edge }
+            - { value: right-little, label: Move a little to the right side }
+            - { value: right, label: Show the right edge }
+            - { value: top-little, label: Move a little to the top }
+            - { value: top, label: Show the top edge }
+            - { value: bottom-little, label: Move a little to the bottom }
+            - { value: bottom, label: Show the bottom edge }
       - name: draft
         label: Hide this news (draft)
         type: boolean
@@ -104,6 +119,16 @@ content:
       - name: facebook_url
         label: Facebook page link (optional)
         type: string
+      - name: news_title
+        label: News page – title
+        type: string
+      - name: news_intro
+        label: News page – text under the title
+        type: text
+      - name: breadcrumb_home
+        label: Breadcrumbs – word for the home page
+        type: string
+        description: The first link in the small "Home › Page" trail at the top of each page.
       - name: contact_title
         label: Contact page – title
         type: string
@@ -194,6 +219,11 @@ content:
         label: Describe the top photo
         type: string
         description: For people who cannot see the photo, for example "A member weeding her garden in Tanna".
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: hero_button_join
         label: Top button for new members
         type: string
@@ -221,6 +251,11 @@ content:
       - name: member_image_alt
         label: Members choice – describe the photo
         type: string
+      - name: member_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: partner_title
         label: Supporters choice – title
         type: string
@@ -237,6 +272,11 @@ content:
       - name: partner_image_alt
         label: Supporters choice – describe the photo
         type: string
+      - name: partner_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: why_title
         label: Second section title
         type: string
@@ -255,6 +295,11 @@ content:
       - name: why_image_alt
         label: Describe the second section photo
         type: string
+      - name: why_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: loans_title
         label: Loans section – title
         type: string
@@ -268,6 +313,11 @@ content:
       - name: loans_image_alt
         label: Loans section – describe the photo
         type: string
+      - name: loans_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: savings_title
         label: Loans section – small title above the savings list
         type: string
@@ -310,6 +360,11 @@ content:
       - name: photo
         label: Photo
         type: image
+      - name: photo_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: consent
         label: The member has given written consent to appear on the website
         type: boolean
@@ -334,6 +389,11 @@ content:
       - name: hero_image_alt
         label: Describe the top photo
         type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: loans_title
         label: Loans – title
         type: string
@@ -400,6 +460,11 @@ content:
           - name: image_alt
             label: Describe the photo
             type: string
+          - name: image_position
+            label: Photo position
+            type: select
+            description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+            options: *photoPositions
       - name: savings
         label: Savings
         type: object
@@ -567,6 +632,11 @@ content:
       - name: hero_image_alt
         label: Describe the top photo
         type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: hero_button
         label: Top button – contact
         type: string
@@ -596,6 +666,11 @@ content:
       - name: model_image_alt
         label: Mission – describe the photo
         type: string
+      - name: model_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: differences_title
         label: Comparison – title
         type: string
@@ -626,6 +701,11 @@ content:
       - name: cta_image_alt
         label: Closing – describe the photo
         type: string
+      - name: cta_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: waiting_figure
         label: Members waiting for a loan (optional)
         type: string
@@ -728,6 +808,11 @@ content:
       - name: hero_image_alt
         label: Describe the top photo
         type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: need_title
         label: Is this you – title
         type: string
@@ -769,6 +854,11 @@ content:
           - name: image_alt
             label: Describe the photo
             type: string
+          - name: image_position
+            label: Photo position
+            type: select
+            description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+            options: *photoPositions
       - name: producers_title
         label: For producers – title
         type: string
@@ -820,6 +910,11 @@ content:
       - name: buyers_image_alt
         label: For buyers – describe the photo
         type: string
+      - name: buyers_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: buyers_button
         label: For buyers – button
         type: string
@@ -838,6 +933,11 @@ content:
           - name: image_alt
             label: Describe the photo
             type: string
+          - name: image_position
+            label: Photo position
+            type: select
+            description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+            options: *photoPositions
       - name: contact_title
         label: Contact – title
         type: string
@@ -863,6 +963,11 @@ content:
         label: Home page section – describe the photo
         type: string
 
+      - name: home_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
   # ---------- Join page ----------
   - name: join
     label: Join page
@@ -882,6 +987,11 @@ content:
       - name: hero_image_alt
         label: Describe the top photo
         type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: hero_button
         label: Top button (when there is no call-back form)
         type: string
@@ -938,6 +1048,11 @@ content:
       - name: steps_image_alt
         label: Steps – describe the photo
         type: string
+      - name: steps_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: steps
         label: Steps to become a member
         type: object

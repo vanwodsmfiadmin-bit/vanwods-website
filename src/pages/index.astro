@@ -38,7 +38,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       {home.hero_eyebrow && <p class="hero-note">{home.hero_eyebrow}</p>}
     </div>
     <div class="hero-media">
-      <PhotoSlot src={home.hero_image} alt={home.hero_image_alt} label="Home page › Big top photo" tone="green" sprig="cassava" class="hero-slot" eager />
+      <PhotoSlot src={home.hero_image} position={home.hero_image_position} alt={home.hero_image_alt} label="Home page › Big top photo" tone="green" sprig="cassava" class="hero-slot" eager />
       <Sprig name="taro" class="hero-taro" />
     </div>
     <Ridge class="hero-ridge" to="#fff" back="var(--moss)" mid="var(--green)" />
@@ -57,7 +57,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     <h2 id="paths-title" class="wrap paths-title">{home.paths_title}</h2>
     <div class="doors">
       <a class="door door--member" href="/join/">
-        <PhotoSlot src={home.member_image} alt={home.member_image_alt} label="Home page › Members choice photo" tone="sand" sprig="flower" class="door-photo" />
+        <PhotoSlot src={home.member_image} position={home.member_image_position} alt={home.member_image_alt} label="Home page › Members choice photo" tone="sand" sprig="flower" class="door-photo" />
         <div class="door-body">
           <h3>{home.member_title}</h3>
           <p>{home.member_text}</p>
@@ -65,7 +65,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
         </div>
       </a>
       <a class="door door--partner" href="/support/">
-        <PhotoSlot src={home.partner_image} alt={home.partner_image_alt} label="Home page › Supporters choice photo" tone="green" sprig="taro" class="door-photo" />
+        <PhotoSlot src={home.partner_image} position={home.partner_image_position} alt={home.partner_image_alt} label="Home page › Supporters choice photo" tone="green" sprig="taro" class="door-photo" />
         <div class="door-body">
           <h3>{home.partner_title}</h3>
           <p>{home.partner_text}</p>
@@ -82,7 +82,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
         <h2>{home.loans_title}</h2>
         <p class="lead">{home.loans_text}</p>
       </div>
-      <PhotoSlot src={home.loans_image} alt={home.loans_image_alt} label="Home page › Loans photo" tone="mist" sprig="fern" class="loans-photo" />
+      <PhotoSlot src={home.loans_image} position={home.loans_image_position} alt={home.loans_image_alt} label="Home page › Loans photo" tone="mist" sprig="fern" class="loans-photo" />
     </div>
     <ul class={`wrap loan-cols${loans.length % 2 ? ' loan-cols--odd' : ''}`} style={`--cols: ${loanCols}`}>
       {loans.map((l, i) => (
@@ -115,7 +115,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   <section class="why-band">
     <div class="wrap why">
       <div class="why-frame">
-        <PhotoSlot src={home.why_image} alt={home.why_image_alt} label="Home page › Second section photo" tone="green" sprig="cassava" class="why-photo" />
+        <PhotoSlot src={home.why_image} position={home.why_image_position} alt={home.why_image_alt} label="Home page › Second section photo" tone="green" sprig="cassava" class="why-photo" />
         <Sprig name="flower" class="why-flower" />
       </div>
       <div class="why-copy">
@@ -130,7 +130,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   {food.show_on_home && food.home_title && (
     <section class="food-band">
       <div class="wrap food">
-        <PhotoSlot src={food.home_image} alt={food.home_image_alt} label="Food processing › Home page photo" tone="sand" sprig="flower" class="food-photo" />
+        <PhotoSlot src={food.home_image} position={food.home_image_position} alt={food.home_image_alt} label="Food processing › Home page photo" tone="sand" sprig="flower" class="food-photo" />
         <div class="food-copy">
           {food.status && <p class="food-status">{food.status}</p>}
           <h2>{food.home_title}</h2>
@@ -144,7 +144,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   {story && (
     <section class="story-band">
       <div class="wrap story">
-        <PhotoSlot src={story.data.photo} alt={`${story.data.name}, VANWODS member`} label="Member story photo" tone="sand" sprig="flower" class="story-photo" />
+        <PhotoSlot src={story.data.photo} position={story.data.photo_position} alt={`${story.data.name}, VANWODS member`} label="Member story photo" tone="sand" sprig="flower" class="story-photo" />
         <figure class="quote">
           <blockquote>“{story.data.quote}”</blockquote>
           <figcaption>{story.data.name}{story.data.business && `, ${story.data.business}`}{story.data.place && `, ${story.data.place}`}</figcaption>
@@ -163,7 +163,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
         <div class="news-list">
           {news.map((n) => (
             <article class="news-item">
-              {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} class="news-img" />}
+              {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} position={n.data.image_position} class="news-img" />}
               <p class="date"><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time></p>
               <h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3>
               {n.data.summary && <p>{n.data.summary}</p>}

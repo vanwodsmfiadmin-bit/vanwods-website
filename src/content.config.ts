@@ -10,6 +10,7 @@ const news = defineCollection({
     summary: z.string().optional().default(''),
     image: z.string().optional().default(''),
     image_alt: z.string().optional().default(''),
+    image_position: z.string().optional().default(''),
     draft: z.boolean().optional().default(false),
   }),
 });
@@ -23,6 +24,7 @@ const stories = defineCollection({
     member_since: z.string().optional().default(''),
     quote: z.string(),
     photo: z.string().optional().default(''),
+    photo_position: z.string().optional().default(''),
     consent: z.boolean().default(false),
   }),
 });

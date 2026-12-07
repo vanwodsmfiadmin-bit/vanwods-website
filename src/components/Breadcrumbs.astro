@@ -1,0 +1,45 @@
+---
+// "Home › Page" trail at the top of inner pages. Pass `items` for deeper pages
+// (for example a news story); otherwise it is built from the current address.
+import settings from '../data/settings.json';
+import { pageName } from '../lib/nav';
+const { items, class: cls = '' } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const trail: { label: string; href?: string }[] = [
+  { label: settings.breadcrumb_home || 'Home', href: '/' },
+  ...(items ?? [{ label: pageName(path) }]),
+].filter((c) => c.label);
+const site = Astro.site ? Astro.site.origin : '';
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: `${site}${c.href ?? path}`,
+  })),
+});
+---
+{trail.length > 1 && (
+  <nav class:list={['crumbs', cls]} aria-label="Breadcrumb">
+    <ol>
+      {trail.map((c, i) => (
+        <li>
+          {i < trail.length - 1 && c.href
+            ? <a href={c.href}>{c.label}</a>
+            : <span aria-current="page">{c.label}</span>}
+        </li>
+      ))}
+    </ol>
+    <script type="application/ld+json" set:html={jsonLd} />
+  </nav>
+)}
+
+<style>
+  .crumbs ol { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: .15rem .5rem; font-size: 1rem; }
+  .crumbs li { display: flex; align-items: center; gap: .5rem; }
+  .crumbs li + li::before { content: "›"; opacity: .7; }
+  .crumbs a { color: inherit; text-underline-offset: 3px; }
+  .crumbs span { opacity: .85; }
+</style>

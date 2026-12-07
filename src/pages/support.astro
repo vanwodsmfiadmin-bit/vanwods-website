@@ -16,6 +16,7 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
     intro={support.hero_text}
     image={support.hero_image}
     image_alt={support.hero_image_alt}
+    image_position={support.hero_image_position}
     label="Support › Top photo"
     sprig="taro"
   >
@@ -56,7 +57,7 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
         {about.mission && <blockquote class="mission">“{about.mission}”<footer>{support.mission_caption}</footer></blockquote>}
       </div>
       <div class="model-frame">
-        <PhotoSlot src={support.model_image} alt={support.model_image_alt} label="Support › Mission photo" tone="green" sprig="cassava" class="model-photo" />
+        <PhotoSlot src={support.model_image} position={support.model_image_position} alt={support.model_image_alt} label="Support › Mission photo" tone="green" sprig="cassava" class="model-photo" />
         <Sprig name="flower" class="model-flower" />
       </div>
     </div>
@@ -97,7 +98,7 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
     <Ridge to="var(--forest)" back="var(--moss)" mid="var(--green)" bg="#fff" />
     <div class="cta-inner">
       <div class="wrap cta">
-        <PhotoSlot src={support.cta_image} alt={support.cta_image_alt} label="Support › Closing photo" tone="lagoon" sprig="taro" class="cta-photo" />
+        <PhotoSlot src={support.cta_image} position={support.cta_image_position} alt={support.cta_image_alt} label="Support › Closing photo" tone="lagoon" sprig="taro" class="cta-photo" />
         <div>
           <h2>{support.cta_title}</h2>
           <p>{support.cta_text}</p>

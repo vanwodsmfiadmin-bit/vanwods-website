@@ -3,6 +3,7 @@
   "page_intro": "VANWODS is a group savings scheme that follows the Grameen model. Whether you want to save for your family's future or need capital to grow your business, we are here to help.",
   "hero_image": "",
   "hero_image_alt": "",
+  "hero_image_position": "",
   "loans_title": "Loans",
   "loans_text": "Every loan comes with regular savings, so you build your own money while you repay. It is always your money.",
   "savings_title": "Savings",
@@ -21,7 +22,8 @@
         "Approved with the support of your group"
       ],
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "name": "Small Micro Enterprise (SME)",
@@ -33,7 +35,8 @@
         "An existing business is required"
       ],
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "name": "MicroPEPs",
@@ -45,7 +48,8 @@
         "Employers: an established business with regular staff and a payroll officer"
       ],
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "name": "Solar",
@@ -57,7 +61,8 @@
         "Sewing machines and deep freezers"
       ],
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     }
   ],
   "savings": [

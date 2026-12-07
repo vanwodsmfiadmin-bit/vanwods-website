@@ -17,6 +17,7 @@ const other = products.other ?? [];
     intro={products.page_intro}
     image={products.hero_image}
     image_alt={products.hero_image_alt}
+    image_position={products.hero_image_position}
     label="Loans and savings › Top photo"
     sprig="cassava"
   />
@@ -30,7 +31,7 @@ const other = products.other ?? [];
       <div class="loans">
         {(products.loans ?? []).map((p, i) => (
           <article class={`loan loan--${tones[i % tones.length]}`}>
-            <PhotoSlot src={p.image} alt={p.image_alt} label={`Loans › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="loan-photo" />
+            <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Loans › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="loan-photo" />
             <h3 class="loan-name">{p.name}</h3>
             <div class="loan-body">
               <p class="best"><strong>{products.best_for_label}</strong> {p.best_for}</p>
@@ -73,7 +74,7 @@ const other = products.other ?? [];
         <div class="others">
           {other.map((p, i) => (
             <article class="other">
-              {p.image && <PhotoSlot src={p.image} alt={p.image_alt} label={`Other services › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="other-photo" />}
+              {p.image && <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Other services › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="other-photo" />}
               <h3>{p.name}</h3>
               {p.best_for && <p class="best"><strong>{products.best_for_label}</strong> {p.best_for}</p>}
               {p.summary && <p>{p.summary}</p>}

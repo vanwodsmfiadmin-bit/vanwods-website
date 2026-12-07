@@ -17,6 +17,7 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
     kicker={food.status}
     image={food.hero_image}
     image_alt={food.hero_image_alt}
+    image_position={food.hero_image_position}
     label="Food processing › Top photo"
     sprig="cassava"
   >
@@ -47,7 +48,7 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
       <div class="pillars">
         {(food.pillars ?? []).map((p, i) => (
           <article class={`pillar pillar--${pillarTones[i % pillarTones.length]}`}>
-            <PhotoSlot src={p.image} alt={p.image_alt} label={`Food processing › ${p.title} photo`} tone="mist" sprig={pillarSprigs[i % pillarSprigs.length]} class="pillar-photo" />
+            <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Food processing › ${p.title} photo`} tone="mist" sprig={pillarSprigs[i % pillarSprigs.length]} class="pillar-photo" />
             <h3>{p.title}</h3>
             <p>{p.text}</p>
           </article>
@@ -86,7 +87,7 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
   <section class="buyers-band" id="buyers">
     <div class="buyers-inner">
       <div class="wrap buyers">
-        <PhotoSlot src={food.buyers_image} alt={food.buyers_image_alt} label="Food processing › Buyers photo" tone="lagoon" sprig="taro" class="buyers-photo" />
+        <PhotoSlot src={food.buyers_image} position={food.buyers_image_position} alt={food.buyers_image_alt} label="Food processing › Buyers photo" tone="lagoon" sprig="taro" class="buyers-photo" />
         <div>
           <h2>{food.buyers_title}</h2>
           <p>{food.buyers_text}</p>
@@ -104,7 +105,7 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
         {food.gallery_title && <h2>{food.gallery_title}</h2>}
         <ul class="gallery">
           {(food.gallery ?? []).map((g, i) => (
-            <li><PhotoSlot src={g.image} alt={g.image_alt} label={`Food processing › Product photo ${i + 1}`} tone={i % 2 ? 'sand' : 'mist'} sprig={['flower', 'cassava', 'taro', 'fern'][i % 4]} class="gallery-photo" /></li>
+            <li><PhotoSlot src={g.image} position={g.image_position} alt={g.image_alt} label={`Food processing › Product photo ${i + 1}`} tone={i % 2 ? 'sand' : 'mist'} sprig={['flower', 'cassava', 'taro', 'fern'][i % 4]} class="gallery-photo" /></li>
           ))}
         </ul>
       </div>

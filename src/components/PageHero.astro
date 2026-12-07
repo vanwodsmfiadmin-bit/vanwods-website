@@ -3,12 +3,14 @@
 import Ridge from './Ridge.astro';
 import Sprig from './Sprig.astro';
 import PhotoSlot from './PhotoSlot.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
 const {
   title,
   intro = '',
   kicker = '',
   image = '',
   image_alt = '',
+  image_position = '',
   label = '',
   sprig = 'fern',
   next = '#fff',
@@ -18,13 +20,14 @@ const withMedia = Boolean(image || label);
 ---
 <section class:list={["page-hero", { "page-hero--plain": !withMedia }]} style={`--next:${next}`}>
   <div class="ph-copy">
+    <Breadcrumbs class="ph-crumbs" />
     {kicker && <p class="ph-kicker">{kicker}</p>}
     <h1>{title}</h1>
     {intro && <p class="ph-intro">{intro}</p>}
     <slot />
   </div>
   {withMedia && <div class="ph-media">
-    <PhotoSlot src={image} alt={image_alt} label={label} tone="green" sprig={sprig} class="ph-slot" eager />
+    <PhotoSlot src={image} alt={image_alt} label={label} tone="green" sprig={sprig} class="ph-slot" eager position={image_position} />
     <Sprig name="flower" class="ph-flower" />
   </div>}
   {!withMedia && <Sprig name="fern" class="ph-fern" />}
@@ -34,6 +37,7 @@ const withMedia = Boolean(image || label);
 <style>
   .page-hero { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); min-height: 480px; background: linear-gradient(var(--forest-deep) calc(100% - 6px), var(--next, #fff) 0); color: #fff; overflow: hidden; }
   .ph-copy { position: relative; z-index: 2; align-self: center; padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem) clamp(5.5rem, 9vw, 8rem) max(1.25rem, calc((100vw - var(--wrap)) / 2)); }
+  .ph-copy :global(.ph-crumbs) { color: #EEF3E4; }
   .ph-kicker { display: inline-block; font-weight: 600; background: var(--gold); color: var(--ink); padding: .2rem .7rem; margin-bottom: 1rem; }
   .page-hero h1 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); max-width: 18ch; margin-bottom: 1.1rem; }
   .ph-intro { font-size: 1.15rem; line-height: 1.65; color: #EEF3E4; max-width: 40rem; }

@@ -3,26 +3,59 @@
   "hero_text": "Join a group of five in your community, save regularly, and borrow when you are ready. No collateral. Your group's trust is your guarantee.",
   "hero_image": "",
   "hero_image_alt": "",
+  "hero_image_position": "",
   "hero_button": "Talk to us",
   "hero_button_form": "Ask us to call you",
   "hero_button_loans": "See loans and savings",
   "for_you_title": "VANWODS is for you if…",
   "for_you": [
-    { "icon": "seedling", "title": "You sell at the market", "text": "and want capital to grow your stall." },
-    { "icon": "child", "title": "You are a parent", "text": "saving for school fees every year." },
-    { "icon": "sun", "title": "You need power at home", "text": "or want to start sewing or cold storage." },
-    { "icon": "briefcase", "title": "You work for a company", "text": "and want an easy credit line." }
+    {
+      "icon": "seedling",
+      "title": "You sell at the market",
+      "text": "and want capital to grow your stall."
+    },
+    {
+      "icon": "child",
+      "title": "You are a parent",
+      "text": "saving for school fees every year."
+    },
+    {
+      "icon": "sun",
+      "title": "You need power at home",
+      "text": "or want to start sewing or cold storage."
+    },
+    {
+      "icon": "briefcase",
+      "title": "You work for a company",
+      "text": "and want an easy credit line."
+    }
   ],
   "steps_title": "Five steps to become a member",
   "steps_text": "",
   "steps_image": "",
   "steps_image_alt": "",
+  "steps_image_position": "",
   "steps": [
-    { "title": "Talk to us", "text": "Visit your nearest branch or contact us." },
-    { "title": "Form a group of five", "text": "Find friends or neighbours who want to save and borrow together." },
-    { "title": "Join the training", "text": "Learn how VANWODS works, how to save and how to manage money." },
-    { "title": "Register", "text": "Fill in the membership form and receive your passbook and member ID." },
-    { "title": "Save, then borrow", "text": "After saving for a while, you can apply for your first loan." }
+    {
+      "title": "Talk to us",
+      "text": "Visit your nearest branch or contact us."
+    },
+    {
+      "title": "Form a group of five",
+      "text": "Find friends or neighbours who want to save and borrow together."
+    },
+    {
+      "title": "Join the training",
+      "text": "Learn how VANWODS works, how to save and how to manage money."
+    },
+    {
+      "title": "Register",
+      "text": "Fill in the membership form and receive your passbook and member ID."
+    },
+    {
+      "title": "Save, then borrow",
+      "text": "After saving for a while, you can apply for your first loan."
+    }
   ],
   "steps_note": "When you join, you open your Pledge Savings and receive your passbook and member ID. Your Field Account Officer explains everything you need during training.",
   "faq_title": "Questions people ask",

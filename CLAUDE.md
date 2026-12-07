@@ -70,6 +70,9 @@ Two audiences, two paths:
 - Staff can add products without code: `products.json` → `loans`, `savings`, and `other` (non-loan, non-savings
   services such as insurance; the section is hidden while empty). Loan columns on the home page adapt to any
   count (one row up to five), so keep layouts count-independent. The `icon` field is no longer rendered.
+- Every photo field `X` has a `X_position` select (CMS "Photo position", shared `photoPositions` options) that sets
+  object-position via `src/lib/photoPosition.ts`. Pass `position` to `PhotoSlot`/`Img` for any new photo.
+- Inner pages show breadcrumbs (`Breadcrumbs.astro`, in `PageHero`); names come from the menu in `src/lib/nav.ts`.
 
 ## Design direction (original)
 Reference: `docs/design-reference-sowilli.png` (owner likes this: plants, waves, earthy greens, cream,

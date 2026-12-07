@@ -4,18 +4,19 @@ import PageHero from '../../components/PageHero.astro';
 import Ridge from '../../components/Ridge.astro';
 import Img from '../../components/Img.astro';
 import { getCollection } from 'astro:content';
+import settings from '../../data/settings.json';
 const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Layout title="News" description="News and announcements from VANWODS Microfinance.">
-  <PageHero title="News" intro="Announcements, events and stories from our centres and branches." />
+<Layout title={settings.news_title || 'News'} description={settings.news_intro}>
+  <PageHero title={settings.news_title || 'News'} intro={settings.news_intro} />
   <section class="band band--paper">
     <div class="wrap">
       {news.length === 0 && <p>No news yet. Check back soon.</p>}
       <ul class="list">
         {news.map((n) => (
           <li class="item">
-            {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} />}
+            {n.data.image && <Img src={n.data.image} alt={n.data.image_alt} position={n.data.image_position} />}
             <div>
               <p class="date"><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time></p>
               <h2><a href={`/news/${n.id}/`}>{n.data.title}</a></h2>

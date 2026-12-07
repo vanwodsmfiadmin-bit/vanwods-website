@@ -17,6 +17,7 @@ const tones = ['green', 'gold', 'red', 'black'];
     intro={join.hero_text}
     image={join.hero_image}
     image_alt={join.hero_image_alt}
+    image_position={join.hero_image_position}
     label="Join › Top photo"
     sprig="flower"
   >
@@ -47,7 +48,7 @@ const tones = ['green', 'gold', 'red', 'black'];
         <h2>{join.steps_title}</h2>
         {join.steps_text && <p class="lead">{join.steps_text}</p>}
         <div class="steps-frame">
-          <PhotoSlot src={join.steps_image} alt={join.steps_image_alt} label="Join › Steps photo (a centre meeting)" tone="green" sprig="cassava" class="steps-photo" />
+          <PhotoSlot src={join.steps_image} position={join.steps_image_position} alt={join.steps_image_alt} label="Join › Steps photo (a centre meeting)" tone="green" sprig="cassava" class="steps-photo" />
           <Sprig name="flower" class="steps-flower" />
         </div>
       </div>

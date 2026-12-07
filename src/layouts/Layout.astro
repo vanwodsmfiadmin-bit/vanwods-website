@@ -2,19 +2,11 @@
 import '../styles/global.css';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
-import food from '../data/food.json';
+import { nav } from '../lib/nav';
 
 const { title = '', description = settings.tagline } = Astro.props;
 const pageTitle = title ? `${title} | ${settings.site_name}` : `${settings.site_name} – ${settings.tagline}`;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [
-  { href: '/about/', label: 'About us' },
-  { href: '/loans-savings/', label: 'Loans & savings' },
-  { href: '/news/', label: 'News' },
-  { href: '/contact/', label: 'Contact' },
-  ...(food.show_in_menu ? [{ href: '/food-processing/', label: food.menu_label || 'Food processing' }] : []),
-  { href: '/support/', label: 'Support us' },
-];
 const isCurrent = (href: string) => path === href.replace(/\/$/, '');
 const branches = branchesData.branches ?? [];
 const year = new Date().getFullYear();

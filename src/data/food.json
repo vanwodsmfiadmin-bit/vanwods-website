@@ -7,6 +7,7 @@
   "intro": "VANWODS is building a clean, well-equipped food processing facility where trained women can turn local crops into products for supermarkets, hotels and cruise ships.",
   "hero_image": "",
   "hero_image_alt": "",
+  "hero_image_position": "",
   "need_title": "Do you make food to sell?",
   "need_text": "If any of these sound like you, the VANWODS food processing facility could help you take the next step.",
   "need_points": [
@@ -22,19 +23,22 @@
       "title": "Women-led food production",
       "text": "Trained women use the facility's clean space and industrial equipment to make and sell their own products.",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "title": "Linking women to bigger buyers",
       "text": "VANWODS handles quality control, orders, delivery and negotiations with supermarkets, hotels and cruise ships.",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "title": "VANWODS-brand products",
       "text": "VANWODS employs women to make high-quality products under its own name, such as dried mango.",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     }
   ],
   "producers_title": "For producers: use the facility",
@@ -83,24 +87,29 @@
   ],
   "buyers_image": "",
   "buyers_image_alt": "",
+  "buyers_image_position": "",
   "buyers_button": "Talk to us about buying",
   "gallery_title": "Made by our members",
   "gallery": [
     {
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     },
     {
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "image_position": ""
     }
   ],
   "contact_title": "Want to use the facility or buy our products?",
@@ -110,5 +119,6 @@
   "home_text": "A place where trained women make jams, chips, flour and more – and sell them to supermarkets, hotels and cruise ships.",
   "home_button": "Learn about the facility",
   "home_image": "",
-  "home_image_alt": ""
+  "home_image_alt": "",
+  "home_image_position": ""
 }

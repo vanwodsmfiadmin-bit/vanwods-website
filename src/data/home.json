@@ -3,6 +3,7 @@
   "hero_title": "Small loans that change lives in Vanuatu.",
   "hero_text": "VANWODS provides accessible financial services and supports people in their daily life and work – our members, their families and their communities. Today more than 4,500 members across Vanuatu are improving their homes and businesses with us.",
   "hero_image": "/uploads/480794878_669872755468802_734121232368838491_n.jpg",
+  "hero_image_position": "",
   "hero_button_join": "Join us",
   "hero_button_support": "Support our work",
   "paths_title": "Get involved to improve our economy",
@@ -10,10 +11,12 @@
   "member_text": "Join thousands of Ni-Vanuatu women building sustainable businesses and supporting their families.",
   "member_button": "Become a member",
   "member_image": "/uploads/476558627_631751306023093_5555151002491300891_n.jpg",
+  "member_image_position": "",
   "partner_title": "Partner with Us to Unlock Potential Across Vanuatu",
   "partner_text": "Join our mission to drive grassroots economic growth and financial inclusion in Vanuatu.",
   "partner_button": "Support our mission",
   "partner_image": "/uploads/2abd66f4-c51b-4d08-bd19-096cce355c0f.jpeg",
+  "partner_image_position": "",
   "why_title": "Microfinance to Improve Your Everyday Life",
   "why_text": "Traditional banks require property or payslips that many hardworking women don't have. At VANWODS, your group of five is your guarantee. You save regularly, learn together, and borrow when you are ready.",
   "why_points": [
@@ -22,6 +25,7 @@
     "Every loan also grows your own savings"
   ],
   "why_image": "/uploads/5c70cbdf-47db-4a70-8647-c06395b05c76.jpeg",
+  "why_image_position": "",
   "loans_title": "Loans and savings made for you",
   "loans_text": "Every loan comes with regular savings, so you build your own money while you repay.",
   "savings_title": "Savings that grow with you",
