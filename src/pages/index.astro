@@ -17,6 +17,9 @@ const stories = await getCollection('stories', ({ data }) => data.consent);
 const story = stories[0];
 const loans = products.loans ?? [];
 const savings = products.savings ?? [];
+const otherServices = products.other ?? [];
+// Loans stay equal in size whatever their number: one row up to five, otherwise two even rows.
+const loanCols = loans.length <= 5 ? Math.max(loans.length, 1) : Math.ceil(loans.length / 2);
 const stats = (settings.stats ?? []).filter((s) => s?.value);
 // The four loans are equals. Each takes one of the four logo colours.
 const loanTones = ['green', 'gold', 'red', 'black'];
@@ -81,7 +84,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       </div>
       <PhotoSlot src={home.loans_image} alt={home.loans_image_alt} label="Home page › Loans photo" tone="mist" sprig="fern" class="loans-photo" />
     </div>
-    <ul class="wrap loan-cols">
+    <ul class={`wrap loan-cols${loans.length % 2 ? ' loan-cols--odd' : ''}`} style={`--cols: ${loanCols}`}>
       {loans.map((l, i) => (
         <li class={`loan loan--${loanTones[i % loanTones.length]}`}>
           <h3>{l.name}</h3>
@@ -94,6 +97,14 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
         {home.savings_title && <h3 class="savings-title">{home.savings_title}</h3>}
         <ul class="savings-list">
           {savings.map((s) => (<li><strong>{s.name}</strong> <span>{s.best_for}</span></li>))}
+        </ul>
+      </div>
+    )}
+    {otherServices.length > 0 && (
+      <div class="wrap savings">
+        {products.other_title && <h3 class="savings-title">{products.other_title}</h3>}
+        <ul class="savings-list">
+          {otherServices.map((s) => (<li><strong>{s.name}</strong> <span>{s.best_for}</span></li>))}
         </ul>
       </div>
     )}
@@ -215,7 +226,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .loans-head h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 14ch; }
   .loans-head .lead { max-width: 36ch; margin: 0; }
   .loans-head :global(.loans-photo) { aspect-ratio: 3 / 2; }
-  .loan-cols { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .loan-cols { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); }
   .loan { padding: 1.75rem 1.5rem 2rem; min-height: 15rem; }
   .loan h3 { font-size: clamp(1.4rem, 2vw, 1.7rem); margin-bottom: .6rem; }
   .loan p { margin: 0; }
@@ -233,6 +244,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   @media (max-width: 960px) {
     .loans-head { grid-template-columns: 1fr; }
     .loan-cols { grid-template-columns: 1fr 1fr; }
+    /* An odd number of loans: the last one spans the full row, so none looks left over */
+    .loan-cols--odd .loan:last-child { grid-column: 1 / -1; }
     .loan { min-height: 0; }
     .savings { grid-template-columns: 1fr; }
   }

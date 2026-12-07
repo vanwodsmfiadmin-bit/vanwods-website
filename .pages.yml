@@ -369,7 +369,8 @@ content:
             type: string
             required: true
           - name: icon
-            label: Picture
+            label: Picture (no longer shown)
+            description: The website no longer shows a picture here. You can leave this as it is.
             type: select
             options:
               values:
@@ -393,14 +394,31 @@ content:
             type: string
             list: true
           - name: image
-            label: Photo (optional, loans only)
+            label: Photo (optional)
             type: image
-            description: Shown at the top of each loan. Not shown for savings.
+            description: Shown at the top of each loan and each other service. Not shown for savings.
           - name: image_alt
             label: Describe the photo
             type: string
       - name: savings
         label: Savings
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields: *productFields
+      - name: other_title
+        label: Other services – title
+        type: string
+        description: For example "Insurance" or "Other services". This part of the page only appears once you add at least one service below.
+      - name: other_text
+        label: Other services – text
+        type: text
+        description: Optional. A short sentence under the title.
+      - name: other
+        label: Other services (for example insurance)
+        description: Add a service here when it is not a loan and not savings. Leave the list empty to hide this part of the page.
         type: object
         list:
           collapsible:
@@ -886,7 +904,8 @@ content:
             summary: "{title}"
         fields:
           - name: icon
-            label: Picture
+            label: Picture (no longer shown)
+            description: The website no longer shows a picture here. You can leave this as it is.
             type: select
             options:
               values:

@@ -8,8 +8,10 @@ import products from '../data/products.json';
 // Loans are equals: one size and layout, each with one of the four logo colours.
 const tones = ['green', 'gold', 'red', 'black'];
 const sprigs = ['cassava', 'fern', 'taro', 'flower'];
+// Other services (for example insurance) appear only when staff add at least one.
+const other = products.other ?? [];
 ---
-<Layout title={products.page_title} description="Micro Credit, Small Micro Enterprise, MicroPEPs and Solar loans, with Pledge, Flexi and Pikinini Kea savings.">
+<Layout title={products.page_title} description={products.page_intro}>
   <PageHero
     title={products.page_title}
     intro={products.page_intro}
@@ -58,6 +60,33 @@ const sprigs = ['cassava', 'fern', 'taro', 'flower'];
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  {other.length > 0 && (
+    <section class="other-band">
+      <div class="wrap">
+        <div class="section-head">
+          {products.other_title && <h2>{products.other_title}</h2>}
+          {products.other_text && <p class="lead">{products.other_text}</p>}
+        </div>
+        <div class="others">
+          {other.map((p, i) => (
+            <article class="other">
+              {p.image && <PhotoSlot src={p.image} alt={p.image_alt} label={`Other services › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="other-photo" />}
+              <h3>{p.name}</h3>
+              {p.best_for && <p class="best"><strong>{products.best_for_label}</strong> {p.best_for}</p>}
+              {p.summary && <p>{p.summary}</p>}
+              {(p.points ?? []).length > 0 && <ul class="ticks">{(p.points ?? []).map((x) => <li>{x}</li>)}</ul>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class={other.length > 0 ? 'closing-band closing-band--white' : 'closing-band'}>
+    <div class="wrap">
       {products.rates_note && <p class="rates">{products.rates_note}</p>}
       <div class="btn-row">
         {products.join_button && <a class="btn btn--forest" href="/join/">{products.join_button}</a>}
@@ -65,7 +94,7 @@ const sprigs = ['cassava', 'fern', 'taro', 'flower'];
       </div>
     </div>
   </section>
-  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--sand)" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={other.length > 0 ? '#fff' : 'var(--sand)'} />
 </Layout>
 
 <style>
@@ -85,16 +114,26 @@ const sprigs = ['cassava', 'fern', 'taro', 'flower'];
   .best { font-size: 1.05rem; }
   .loan p:last-child { margin-bottom: 0; }
 
-  .savings-band { background: var(--sand); padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .savings-band { background: var(--sand); padding: clamp(3rem, 6vw, 5rem) 0 1rem; }
   .section-head :global(.savings-vine) { width: 200px; color: var(--moss); }
   .savings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; }
   .saving { border-top: 3px solid var(--ink); padding-top: 1.1rem; }
   .saving h3 { font-size: 1.4rem; }
-  .rates { margin: 2.25rem 0 1.25rem; font-weight: 600; max-width: 60ch; }
+  .rates { margin: 0 0 1.25rem; font-weight: 600; max-width: 60ch; }
+
+  .other-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0 1rem; }
+  .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+  .other { border-top: 3px solid var(--green); padding-top: 1.1rem; }
+  .other :global(.other-photo) { aspect-ratio: 3 / 2; margin-bottom: 1rem; }
+  .other h3 { font-size: 1.4rem; }
+  .other p:last-child { margin-bottom: 0; }
+
+  .closing-band { background: var(--sand); padding: 2.25rem 0 clamp(3rem, 6vw, 5rem); }
+  .closing-band--white { background: #fff; }
 
   @media (max-width: 900px) {
     .loans { grid-template-columns: 1fr; }
-    .savings { grid-template-columns: 1fr; }
+    .savings, .others { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .loan :global(.loan-photo) { aspect-ratio: 16 / 8; }

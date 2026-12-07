@@ -67,6 +67,9 @@ Two audiences, two paths:
   (lists use a short green dash), no big-number banner. Photos are square-cornered; the arch is the
   only shaped frame.
 - Numbers only where the content is a real sequence (join steps, production day).
+- Staff can add products without code: `products.json` → `loans`, `savings`, and `other` (non-loan, non-savings
+  services such as insurance; the section is hidden while empty). Loan columns on the home page adapt to any
+  count (one row up to five), so keep layouts count-independent. The `icon` field is no longer rendered.
 
 ## Design direction (original)
 Reference: `docs/design-reference-sowilli.png` (owner likes this: plants, waves, earthy greens, cream,
