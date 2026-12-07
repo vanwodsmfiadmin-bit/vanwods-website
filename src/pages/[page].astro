@@ -1,0 +1,71 @@
+---
+// Extra pages that staff build in Pages CMS ("Extra pages"): a page top, then sections
+// of heading, text, photo and button, in the order staff put them.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import Ridge from '../components/Ridge.astro';
+import { getCollection } from 'astro:content';
+import { reserved, slugFromFile } from '../lib/extraPages';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages', ({ data }) => !data.draft);
+  return entries
+    .map((entry) => ({ entry, page: slugFromFile(entry.filePath ?? entry.id) }))
+    .filter(({ page }) => page && !reserved.includes(page))
+    .map(({ entry, page }) => ({ params: { page }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const sections = d.sections.filter((s) => s.heading || s.text || s.image || s.button_label);
+const bgs: Record<string, string> = { white: '#fff', sand: 'var(--sand)', green: 'var(--forest)' };
+const bgOf = (b: string) => (b in bgs ? b : 'white');
+const last = sections.length ? bgOf(sections[sections.length - 1].background) : 'white';
+const paragraphs = (t: string) => t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+<Layout title={d.title} description={d.intro}>
+  <PageHero
+    title={d.title}
+    intro={d.intro}
+    image={d.hero_image}
+    image_alt={d.hero_image_alt}
+    image_position={d.hero_image_position}
+  />
+
+  {sections.map((s) => (
+    <section class:list={['xs', `xs--${bgOf(s.background)}`]}>
+      <div class:list={['wrap', 'xs-inner', { 'xs-inner--photo': s.image, 'xs-inner--left': s.image_side === 'left' }]}>
+        <div class="xs-copy">
+          {s.heading && <h2>{s.heading}</h2>}
+          {paragraphs(s.text).map((p) => <p>{p}</p>)}
+          {s.button_label && s.button_link && (
+            <a class:list={['btn', bgOf(s.background) === 'green' ? 'btn--gold' : 'btn--forest']} href={s.button_link}>{s.button_label}</a>
+          )}
+        </div>
+        {s.image && (
+          <PhotoSlot src={s.image} alt={s.image_alt} position={s.image_position} tone="mist" class="xs-photo" />
+        )}
+      </div>
+    </section>
+  ))}
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={bgs[last]} />
+</Layout>
+
+<style>
+  .xs { padding: clamp(3rem, 6vw, 5rem) 0; }
+  .xs--white { background: #fff; }
+  .xs--sand { background: var(--sand); }
+  .xs--green { background: var(--forest); color: #fff; }
+  .xs--green :global(a:not(.btn)) { color: #fff; }
+  .xs-inner:not(.xs-inner--photo) .xs-copy { max-width: 46rem; }
+  .xs-inner--photo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .xs-inner--left .xs-copy { order: 2; }
+  .xs-copy p { font-size: 1.1rem; line-height: 1.7; max-width: 60ch; }
+  .xs-copy .btn { margin-top: .75rem; }
+  .xs-inner :global(.xs-photo) { aspect-ratio: 4 / 3; }
+  @media (max-width: 760px) {
+    .xs-inner--photo { grid-template-columns: 1fr; }
+    .xs-inner--photo :global(.xs-photo) { order: -1; }
+    .xs-inner--left .xs-copy { order: 0; }
+  }
+</style>

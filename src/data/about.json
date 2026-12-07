@@ -1,7 +1,13 @@
 {
   "intro": "VANWODS is a Grameen-style microfinance institution serving people who have little access to banks, especially women in the informal sector. Today we serve more than 4,500 members across Vanuatu.",
+  "hero_image": "",
+  "hero_image_alt": "",
+  "hero_image_position": "",
   "history_title": "Rooted in Vanuatu's communities",
   "history_text": "VANWODS began in 1996 as a pilot project under the Department of Women's Affairs & Culture, supported by the UNDP/UNOPS Regional Equitable and Sustainable Human Development Project. In 1997 it was integrated into the Department of Women's Affairs, and in 2001 VANWODS was registered as an independent NGO owned by its members. Today we remain dedicated to reducing poverty across Vanuatu by empowering individuals and local businesses.",
+  "history_image": "",
+  "history_image_alt": "",
+  "history_image_position": "",
   "milestones": [
     {
       "year": "1996",
@@ -33,6 +39,9 @@
     }
   ],
   "mission": "To see VANWODS as the respected leader in the provision of accessible financial and business development services for all people to live with dignity and security.",
+  "wide_image": "",
+  "wide_image_alt": "",
+  "wide_image_position": "",
   "principles": [
     "Get up in the morning and work",
     "Save a little each week",

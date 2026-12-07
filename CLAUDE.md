@@ -80,6 +80,11 @@ Two audiences, two paths:
 - Every photo field `X` has a `X_position` select (CMS "Photo position", shared `photoPositions` options) that sets
   object-position via `src/lib/photoPosition.ts`. Pass `position` to `PhotoSlot`/`Img` for any new photo.
 - Inner pages show breadcrumbs (`Breadcrumbs.astro`, in `PageHero`); names come from the menu in `src/lib/nav.ts`.
+- Staff can build extra pages in Pages CMS ("Extra pages", `src/content/pages/*.md`, route `src/pages/[page].astro`):
+  top (title, intro, photo) + sections (heading, text, photo left/right, background white/sand/green, button).
+  Address = file name; built-in addresses are reserved in `src/lib/extraPages.ts`. Optional menu link.
+  Schema fields accept null (CMS saves empty fields as null). `example-page.md` is a hidden draft for reference.
+- Two-column text+photo sections stay two columns down to ~620px; only phones stack them.
 
 ## Design direction (original)
 Reference: `docs/design-reference-sowilli.png` (owner likes this: plants, waves, earthy greens, cream,

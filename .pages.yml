@@ -545,12 +545,36 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+        description: For example members at a centre meeting or staff with members.
+      - name: hero_image_alt
+        label: Describe the photo
+        type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: history_title
         label: History title
         type: string
       - name: history_text
         label: History text
         type: text
+      - name: history_image
+        label: History photo (optional)
+        type: image
+        description: Shown next to the history text. An old photo from the early years works well.
+      - name: history_image_alt
+        label: Describe the photo
+        type: string
+      - name: history_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: milestones
         label: Milestones
         type: object
@@ -568,6 +592,18 @@ content:
       - name: mission
         label: Mission
         type: text
+      - name: wide_image
+        label: Wide photo under the mission (optional)
+        type: image
+        description: A wide landscape photo across the page, for example members together at an event.
+      - name: wide_image_alt
+        label: Describe the photo
+        type: string
+      - name: wide_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
       - name: principles
         label: Four principles
         type: string
@@ -1080,3 +1116,91 @@ content:
       - name: ready_text
         label: Ready to start – text
         type: text
+
+  - name: pages
+    label: Extra pages
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.md"
+    view:
+      fields: [title, show_in_menu, draft]
+      primary: title
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+        description: The web address is made from this title when you first save the page, for example "Insurance" becomes /insurance/. Do not use the name of a page that already exists (About us, Contact, Join, News, Support, Loans and savings, Food processing).
+      - name: intro
+        label: Text under the title
+        type: text
+        description: One or two short sentences.
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+      - name: hero_image_alt
+        label: Describe the photo
+        type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
+        options: *photoPositions
+      - name: sections
+        label: Sections
+        description: The page is built from sections, top to bottom. Each section can have a heading, text, a photo and a button. Keep the text short.
+        type: object
+        list: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: text
+            label: Text
+            type: text
+            description: Leave an empty line between paragraphs.
+          - name: image
+            label: Photo (optional)
+            type: image
+          - name: image_alt
+            label: Describe the photo
+            type: string
+          - name: image_position
+            label: Photo position
+            type: select
+            options: *photoPositions
+          - name: image_side
+            label: Photo on the left or right
+            type: select
+            options:
+              values:
+                - { value: right, label: Right }
+                - { value: left, label: Left }
+          - name: background
+            label: Background colour
+            type: select
+            options:
+              values:
+                - { value: white, label: White }
+                - { value: sand, label: Sand }
+                - { value: green, label: Green }
+          - name: button_label
+            label: Button text (optional)
+            type: string
+          - name: button_link
+            label: Button link (optional)
+            type: string
+            description: A page on this site, for example /join/, or a full web address.
+      - name: show_in_menu
+        label: Show this page in the main menu
+        type: boolean
+        default: false
+      - name: menu_label
+        label: Name in the menu
+        type: string
+        description: Short, for example "Insurance". If empty, the page title is used.
+      - name: draft
+        label: Hide this page (draft)
+        type: boolean
+        default: false
+        description: Turn on while you are still working on the page.

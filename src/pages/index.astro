@@ -204,11 +204,17 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .how-frame :global(.how-flower) { position: absolute; left: -36px; bottom: 16px; width: 96px; color: var(--red); }
   .how-points { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 44ch; }
   .how-points li { padding: .75rem 0; border-top: 1px solid rgba(20, 32, 26, .2); font-weight: 600; }
+  /* Text and photo stay side by side until the screen is phone-sized */
   @media (max-width: 860px) {
+    .how { grid-template-columns: 3fr 2fr; gap: 2rem; }
+    .how-frame :global(.how-flower) { width: 72px; left: -24px; }
+  }
+  @media (max-width: 620px) {
     .how { grid-template-columns: 1fr; }
-    .how-frame { max-width: 260px; justify-self: start; order: -1; }
-    .how-frame :global(.how-photo) { aspect-ratio: 1 / 1; }
-    .how-frame :global(.how-flower) { left: auto; right: -30px; width: 76px; }
+    .how-frame { order: -1; max-width: none; justify-self: stretch; }
+    .how-frame :global(.how-photo) { aspect-ratio: 4 / 3; }
+    .how-frame :global(.how-flower) { left: auto; right: -14px; bottom: -22px; width: 64px; }
+    .how-copy p, .how-points { max-width: none; }
   }
 
   /* ---------- 3. What we offer ---------- */
@@ -225,10 +231,14 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .offer-list h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); margin: 0; }
   .offer-list p { margin: 0; color: var(--ink-soft); }
   @media (max-width: 860px) {
-    .offer { grid-template-columns: 1fr; }
-    .offer :global(.offer-photo) { aspect-ratio: 3 / 2; }
+    .offer { grid-template-columns: 2fr 3fr; gap: 2rem; }
+    .offer :global(.offer-photo) { aspect-ratio: 3 / 4; }
+    .offer-list a { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) { .offer-list a { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) {
+    .offer { grid-template-columns: 1fr; }
+    .offer :global(.offer-photo) { aspect-ratio: 4 / 3; }
+  }
   @media (prefers-reduced-motion: reduce) { .offer-list a::after { transition: none; } }
 
   /* ---------- 4. Two paths ---------- */

@@ -29,4 +29,34 @@ const stories = defineCollection({
   }),
 });
 
-export const collections = { news, stories };
+// Extra pages that staff make in Pages CMS ("Extra pages").
+// Empty fields may be saved as null, so every field falls back to a safe default.
+const text = (fallback = '') => z.string().nullish().transform((v) => v ?? fallback);
+const flag = z.boolean().nullish().transform((v) => v ?? false);
+const section = z.object({
+  heading: text(),
+  text: text(),
+  image: text(),
+  image_alt: text(),
+  image_position: text(),
+  image_side: text('right'),
+  background: text('white'),
+  button_label: text(),
+  button_link: text(),
+});
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    intro: text(),
+    hero_image: text(),
+    hero_image_alt: text(),
+    hero_image_position: text(),
+    sections: z.array(section).nullish().transform((v) => v ?? []),
+    show_in_menu: flag,
+    menu_label: text(),
+    draft: flag,
+  }),
+});
+
+export const collections = { news, stories, pages };

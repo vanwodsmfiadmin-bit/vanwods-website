@@ -2,18 +2,28 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Ridge from '../components/Ridge.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 import about from '../data/about.json';
 import trusteesData from '../data/trustees.json';
 const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.trim());
 ---
 <Layout title="About us" description={about.intro}>
-  <PageHero title={about.page_title || 'About VANWODS'} intro={about.intro} />
+  <PageHero
+    title={about.page_title || 'About VANWODS'}
+    intro={about.intro}
+    image={about.hero_image}
+    image_alt={about.hero_image_alt}
+    image_position={about.hero_image_position}
+    label="About us › Top photo"
+    sprig="taro"
+  />
 
   <section class="sec">
     <div class="wrap two history">
       <div>
         <h2>{about.history_title}</h2>
         <p>{about.history_text}</p>
+        <PhotoSlot src={about.history_image} position={about.history_image_position} alt={about.history_image_alt} label="About us › History photo" tone="mist" sprig="fern" class="history-photo" />
       </div>
       <ol class="timeline" aria-label="Milestones">
         {(about.milestones ?? []).map((m) => (
@@ -29,6 +39,8 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
       <p class="mission">{about.mission}</p>
     </div>
   </section>
+
+  <PhotoSlot src={about.wide_image} position={about.wide_image_position} alt={about.wide_image_alt} label="About us › Wide photo under the mission" tone="green" sprig="cassava" class="wide-photo" />
 
   <section class="sec">
     <div class="wrap two">
@@ -72,6 +84,9 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
   .sec--sand { background: var(--sand); }
   .sec--gold { background: var(--gold); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .history :global(.history-photo) { aspect-ratio: 3 / 2; margin-top: 1.75rem; }
+  :global(.wide-photo) { aspect-ratio: 21 / 8; max-height: 520px; width: 100%; }
+  @media (max-width: 620px) { :global(.wide-photo) { aspect-ratio: 4 / 3; } }
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); }
   .year { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 650; font-size: 1.25rem; color: var(--green); }
