@@ -1,4 +1,5 @@
 ---
+import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
@@ -29,20 +30,20 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
   <!-- Numbers on the sea -->
   <section class="horizon" aria-label="VANWODS in numbers">
     <ul class="wrap facts">
-      {(settings.stats ?? []).filter((s) => s?.value).map((s) => (<li><span class="f-val">{s.value}</span><span class="f-label">{s.label}</span></li>))}
-      {support.waiting_figure && <li class="f-alert"><span class="f-val">{support.waiting_figure}</span><span class="f-label">{support.waiting_label}</span></li>}
+      {(settings.stats ?? []).filter((s) => s?.value).map((s) => (<li>{s.value && <span class="f-val">{s.value}</span>}{s.label && <span class="f-label">{s.label}</span>}</li>))}
+      {support.waiting_figure && <li class="f-alert">{support.waiting_figure && <span class="f-val">{support.waiting_figure}</span>}{support.waiting_label && <span class="f-label">{support.waiting_label}</span>}</li>}
     </ul>
   </section>
 
   <!-- Why now -->
   <section class="why-band">
     <div class="wrap">
-      <h2 class="why-title">{support.why_title}</h2>
+      {support.why_title && <h2 class="why-title">{support.why_title}</h2>}
       <div class="why">
-        {(support.why ?? []).map((w, i) => (
+        {(support.why ?? []).filter(filled).map((w, i) => (
           <article class:list={['why-item', { 'why-item--key': i === 1 }]}>
-            <h3>{w.title}</h3>
-            <p>{w.text}</p>
+            {w.title && <h3>{w.title}</h3>}
+            {w.text && <p>{w.text}</p>}
           </article>
         ))}
       </div>
@@ -66,12 +67,12 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
   <!-- Compared with a bank -->
   <section class="diff-band">
     <div class="wrap">
-      <h2 class="diff-title">{support.differences_title}</h2>
+      {support.differences_title && <h2 class="diff-title">{support.differences_title}</h2>}
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col" class="us">{support.differences_vanwods_label}</th><th scope="col">{support.differences_bank_label}</th></tr></thead>
           <tbody>
-            {(support.differences ?? []).map((d) => (<tr><th scope="row">{d.topic}</th><td class="us">{d.vanwods}</td><td>{d.bank}</td></tr>))}
+            {(support.differences ?? []).filter(filled).map((d) => (<tr><th scope="row">{d.topic}</th><td class="us">{d.vanwods}</td><td>{d.bank}</td></tr>))}
           </tbody>
         </table>
       </div>
@@ -81,12 +82,12 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
   <!-- Ways to help -->
   <section class="ways-band" id="ways">
     <div class="wrap">
-      <h2>{support.ways_title}</h2>
+      {support.ways_title && <h2>{support.ways_title}</h2>}
       <ul class="ways">
-        {(support.ways ?? []).map((w, i) => (
+        {(support.ways ?? []).filter(filled).map((w, i) => (
           <li class={`way way--${tones[i % tones.length]}`}>
-            <h3>{w.title}</h3>
-            <p>{w.text}</p>
+            {w.title && <h3>{w.title}</h3>}
+            {w.text && <p>{w.text}</p>}
           </li>
         ))}
       </ul>
@@ -100,8 +101,8 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
       <div class="wrap cta">
         <PhotoSlot src={support.cta_image} position={support.cta_image_position} alt={support.cta_image_alt} label="Support › Closing photo" tone="lagoon" sprig="taro" class="cta-photo" />
         <div>
-          <h2>{support.cta_title}</h2>
-          <p>{support.cta_text}</p>
+          {support.cta_title && <h2>{support.cta_title}</h2>}
+          {support.cta_text && <p>{support.cta_text}</p>}
           <div class="btn-row">
             {support.cta_button && <a class="btn btn--gold" href={contactHref}>{support.cta_button}</a>}
             {support.cta_button_history && <a class="btn btn--ghost" href="/about/">{support.cta_button_history}</a>}

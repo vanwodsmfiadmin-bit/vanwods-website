@@ -1,4 +1,5 @@
 ---
+import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
@@ -24,18 +25,18 @@ const other = products.other ?? [];
   <section class="loans-band" id="loans">
     <div class="wrap">
       <div class="section-head">
-        <h2>{products.loans_title}</h2>
-        <p class="lead">{products.loans_text}</p>
+        {products.loans_title && <h2>{products.loans_title}</h2>}
+        {products.loans_text && <p class="lead">{products.loans_text}</p>}
       </div>
       <div class="loans">
-        {(products.loans ?? []).map((p, i) => (
+        {(products.loans ?? []).filter(filled).map((p, i) => (
           <article class="loan">
             <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Loans › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="loan-photo" />
-            <h3 class="loan-name">{p.name}</h3>
+            {p.name && <h3 class="loan-name">{p.name}</h3>}
             <div class="loan-body">
-              <p class="best"><strong>{products.best_for_label}</strong> {p.best_for}</p>
-              <p>{p.summary}</p>
-              {(p.points ?? []).length > 0 && <ul class="ticks">{(p.points ?? []).map((x) => <li>{x}</li>)}</ul>}
+              {p.best_for && <p class="best">{products.best_for_label && <strong>{products.best_for_label}</strong>} {p.best_for}</p>}
+              {p.summary && <p>{p.summary}</p>}
+              {(p.points ?? []).filter(filled).length > 0 && <ul class="ticks">{(p.points ?? []).filter(filled).map((x) => <li>{x}</li>)}</ul>}
             </div>
           </article>
         ))}
@@ -46,17 +47,17 @@ const other = products.other ?? [];
   <section class="savings-band" id="savings">
     <div class="wrap">
       <div class="section-head">
-        <h2>{products.savings_title}</h2>
-        <p class="lead">{products.savings_text}</p>
+        {products.savings_title && <h2>{products.savings_title}</h2>}
+        {products.savings_text && <p class="lead">{products.savings_text}</p>}
         <Sprig name="vine" class="savings-vine" />
       </div>
       <div class="savings">
-        {(products.savings ?? []).map((p) => (
+        {(products.savings ?? []).filter(filled).map((p) => (
           <article class="saving">
-            <h3>{p.name}</h3>
-            <p class="best"><strong>{products.best_for_label}</strong> {p.best_for}</p>
-            <p>{p.summary}</p>
-            {(p.points ?? []).length > 0 && <ul class="ticks">{(p.points ?? []).map((x) => <li>{x}</li>)}</ul>}
+            {p.name && <h3>{p.name}</h3>}
+            {p.best_for && <p class="best">{products.best_for_label && <strong>{products.best_for_label}</strong>} {p.best_for}</p>}
+            {p.summary && <p>{p.summary}</p>}
+            {(p.points ?? []).filter(filled).length > 0 && <ul class="ticks">{(p.points ?? []).filter(filled).map((x) => <li>{x}</li>)}</ul>}
           </article>
         ))}
       </div>
@@ -74,10 +75,10 @@ const other = products.other ?? [];
           {other.map((p, i) => (
             <article class="other">
               {p.image && <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Other services › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="other-photo" />}
-              <h3>{p.name}</h3>
-              {p.best_for && <p class="best"><strong>{products.best_for_label}</strong> {p.best_for}</p>}
+              {p.name && <h3>{p.name}</h3>}
+              {p.best_for && <p class="best">{products.best_for_label && <strong>{products.best_for_label}</strong>} {p.best_for}</p>}
               {p.summary && <p>{p.summary}</p>}
-              {(p.points ?? []).length > 0 && <ul class="ticks">{(p.points ?? []).map((x) => <li>{x}</li>)}</ul>}
+              {(p.points ?? []).filter(filled).length > 0 && <ul class="ticks">{(p.points ?? []).filter(filled).map((x) => <li>{x}</li>)}</ul>}
             </article>
           ))}
         </div>

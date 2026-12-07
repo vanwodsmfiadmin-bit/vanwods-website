@@ -1,4 +1,5 @@
 ---
+import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Ridge from '../components/Ridge.astro';
@@ -21,13 +22,13 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
   <section class="sec">
     <div class="wrap two history">
       <div>
-        <h2>{about.history_title}</h2>
-        <p>{about.history_text}</p>
+        {about.history_title && <h2>{about.history_title}</h2>}
+        {about.history_text && <p>{about.history_text}</p>}
         <PhotoSlot src={about.history_image} position={about.history_image_position} alt={about.history_image_alt} label="About us › History photo" tone="mist" sprig="fern" class="history-photo" />
       </div>
       <ol class="timeline" aria-label="Milestones">
-        {(about.milestones ?? []).map((m) => (
-          <li><span class="year">{m.year}</span><span>{m.text}</span></li>
+        {(about.milestones ?? []).filter(filled).map((m) => (
+          <li>{m.year && <span class="year">{m.year}</span>}{m.text && <span>{m.text}</span>}</li>
         ))}
       </ol>
     </div>
@@ -36,7 +37,7 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
   <section class="sec sec--sand">
     <div class="wrap mission-wrap">
       {about.mission_title && <h2>{about.mission_title}</h2>}
-      <p class="mission">{about.mission}</p>
+      {about.mission && <p class="mission">{about.mission}</p>}
     </div>
   </section>
 
@@ -47,12 +48,12 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
       <div>
         {about.principles_title && <h2>{about.principles_title}</h2>}
         {about.principles_text && <p>{about.principles_text}</p>}
-        <ol class="principles">{(about.principles ?? []).map((p) => <li>{p}</li>)}</ol>
+        <ol class="principles">{(about.principles ?? []).filter(filled).map((p) => <li>{p}</li>)}</ol>
       </div>
       <div>
         {about.values_title && <h2>{about.values_title}</h2>}
         <dl class="values">
-          {(about.values ?? []).map((v) => (<div><dt>{v.name}</dt><dd>{v.text}</dd></div>))}
+          {(about.values ?? []).filter(filled).map((v) => (<div>{v.name && <dt>{v.name}</dt>}{v.text && <dd>{v.text}</dd>}</div>))}
         </dl>
       </div>
     </div>
@@ -62,14 +63,14 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
     <div class="wrap">
       <div class="narrow">
         {about.governance_title && <h2>{about.governance_title}</h2>}
-        <p>{about.governance}</p>
+        {about.governance && <p>{about.governance}</p>}
       </div>
       {trustees.length > 0 && (
         <>
           {about.board_title && <h3 class="board-title">{about.board_title}</h3>}
           <ul class="board">
             {trustees.map((t) => (
-              <li><p class="t-name">{t.name}</p><p class="t-role">{t.role}</p>{t.expertise && <p class="t-exp">{t.expertise}</p>}</li>
+              <li>{t.name && <p class="t-name">{t.name}</p>}{t.role && <p class="t-role">{t.role}</p>}{t.expertise && <p class="t-exp">{t.expertise}</p>}</li>
             ))}
           </ul>
         </>

@@ -1,4 +1,5 @@
 ---
+import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
@@ -31,12 +32,12 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
   <section class="need-band">
     <div class="wrap need">
       <div>
-        <h2>{food.need_title}</h2>
-        <p class="lead">{food.need_text}</p>
+        {food.need_title && <h2>{food.need_title}</h2>}
+        {food.need_text && <p class="lead">{food.need_text}</p>}
         {food.need_link && <a class="need-link" href="#producers">{food.need_link} <span aria-hidden="true">↓</span></a>}
       </div>
       <ul class="need-list">
-        {(food.need_points ?? []).map((p) => <li>{p}</li>)}
+        {(food.need_points ?? []).filter(filled).map((p) => <li>{p}</li>)}
       </ul>
     </div>
   </section>
@@ -44,13 +45,13 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
   <!-- Three pillars -->
   <section class="pillars-band">
     <div class="wrap">
-      <h2>{food.pillars_title}</h2>
+      {food.pillars_title && <h2>{food.pillars_title}</h2>}
       <div class="pillars">
-        {(food.pillars ?? []).map((p, i) => (
+        {(food.pillars ?? []).filter(filled).map((p, i) => (
           <article class={`pillar pillar--${pillarTones[i % pillarTones.length]}`}>
             <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Food processing › ${p.title} photo`} tone="mist" sprig={pillarSprigs[i % pillarSprigs.length]} class="pillar-photo" />
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
+            {p.title && <h3>{p.title}</h3>}
+            {p.text && <p>{p.text}</p>}
           </article>
         ))}
       </div>
@@ -61,12 +62,12 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
   <section class="producers-band" id="producers">
     <div class="wrap producers">
       <div class="producers-copy">
-        <h2>{food.producers_title}</h2>
-        <p>{food.producers_text}</p>
+        {food.producers_title && <h2>{food.producers_title}</h2>}
+        {food.producers_text && <p>{food.producers_text}</p>}
         {(food.products ?? []).length > 0 && (
           <>
             {food.products_title && <h3 class="products-title">{food.products_title}</h3>}
-            <ul class="products">{(food.products ?? []).map((p) => <li>{p}</li>)}</ul>
+            <ul class="products">{(food.products ?? []).filter(filled).map((p) => <li>{p}</li>)}</ul>
           </>
         )}
         {food.producers_button && <a class="btn btn--forest" href={contactHref}>{food.producers_button}</a>}
@@ -74,8 +75,8 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
       <div class="steps-wrap">
         {food.steps_title && <h3 class="steps-title">{food.steps_title}</h3>}
         <ol class="steps">
-          {(food.steps ?? []).map((s) => (
-            <li><h4>{s.title}</h4><p>{s.text}</p></li>
+          {(food.steps ?? []).filter(filled).map((s) => (
+            <li>{s.title && <h4>{s.title}</h4>}{s.text && <p>{s.text}</p>}</li>
           ))}
         </ol>
         <Sprig name="fern" class="steps-fern" />
@@ -89,9 +90,9 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
       <div class="wrap buyers">
         <PhotoSlot src={food.buyers_image} position={food.buyers_image_position} alt={food.buyers_image_alt} label="Food processing › Buyers photo" tone="lagoon" sprig="taro" class="buyers-photo" />
         <div>
-          <h2>{food.buyers_title}</h2>
-          <p>{food.buyers_text}</p>
-          <ul class="ticks">{(food.buyers_points ?? []).map((p) => <li>{p}</li>)}</ul>
+          {food.buyers_title && <h2>{food.buyers_title}</h2>}
+          {food.buyers_text && <p>{food.buyers_text}</p>}
+          <ul class="ticks">{(food.buyers_points ?? []).filter(filled).map((p) => <li>{p}</li>)}</ul>
           {food.buyers_button && <a class="btn btn--gold" href={contactHref}>{food.buyers_button}</a>}
         </div>
       </div>
@@ -104,7 +105,7 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
       <div class="wrap">
         {food.gallery_title && <h2>{food.gallery_title}</h2>}
         <ul class="gallery">
-          {(food.gallery ?? []).map((g, i) => (
+          {(food.gallery ?? []).filter(filled).map((g, i) => (
             <li><PhotoSlot src={g.image} position={g.image_position} alt={g.image_alt} label={`Food processing › Product photo ${i + 1}`} tone={i % 2 ? 'sand' : 'mist'} sprig={['flower', 'cassava', 'taro', 'fern'][i % 4]} class="gallery-photo" /></li>
           ))}
         </ul>
@@ -116,8 +117,8 @@ const pillarSprigs = ['cassava', 'vine', 'flower'];
   <section class="contact-band">
     <div class="wrap contact">
       <div>
-        <h2>{food.contact_title}</h2>
-        <p>{food.contact_text}</p>
+        {food.contact_title && <h2>{food.contact_title}</h2>}
+        {food.contact_text && <p>{food.contact_text}</p>}
       </div>
       {food.contact_button && <a class="btn btn--forest" href={contactHref}>{food.contact_button}</a>}
     </div>

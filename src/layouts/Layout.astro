@@ -1,4 +1,5 @@
 ---
+import { filled } from '../lib/filled';
 import '../styles/global.css';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
@@ -8,7 +9,7 @@ const { title = '', description = settings.tagline } = Astro.props;
 const pageTitle = title ? `${title} | ${settings.site_name}` : `${settings.site_name} – ${settings.tagline}`;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href.replace(/\/$/, '');
-const branches = branchesData.branches ?? [];
+const branches = (branchesData.branches ?? []).filter(filled);
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -37,7 +38,7 @@ const year = new Date().getFullYear();
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
-        <a class="btn btn--gold" href="/join/">Become a member</a>
+        {settings.join_button_label && <a class="btn btn--gold" href="/join/">{settings.join_button_label}</a>}
       </nav>
       <details class="menu">
         <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
@@ -45,7 +46,7 @@ const year = new Date().getFullYear();
           <ul>
             {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
           </ul>
-          <a class="btn btn--gold" href="/join/">Become a member</a>
+          {settings.join_button_label && <a class="btn btn--gold" href="/join/">{settings.join_button_label}</a>}
         </nav>
       </details>
     </div>
@@ -57,27 +58,27 @@ const year = new Date().getFullYear();
     <div class="wrap">
       <div class="foot-top">
         <div>
-          <p class="foot-name">{settings.site_name}</p>
-          <p class="foot-tag">{settings.tagline}</p>
+          {settings.site_name && <p class="foot-name">{settings.site_name}</p>}
+          {settings.tagline && <p class="foot-tag">{settings.tagline}</p>}
           {settings.cashier_hours && <p class="foot-small">{settings.cashier_hours}</p>}
         </div>
         <div class="btn-row">
-          <a class="btn btn--gold" href="/join/">Become a member</a>
-          <a class="btn btn--ghost" href="/support/">Support or partner</a>
+          {settings.join_button_label && <a class="btn btn--gold" href="/join/">{settings.join_button_label}</a>}
+          {settings.footer_support_button && <a class="btn btn--ghost" href="/support/">{settings.footer_support_button}</a>}
         </div>
       </div>
       <ul class="foot-branches">
         {branches.map((b) => (
           <li>
-            <p class="b-name">{b.name}</p>
+            {b.name && <p class="b-name">{b.name}</p>}
             {b.address && <p>{b.address}</p>}
             {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
             {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
-            {!b.address && !b.phone && !b.email && <p class="foot-small">{b.island}</p>}
+            {!b.address && !b.phone && !b.email && b.island && <p class="foot-small">{b.island}</p>}
           </li>
         ))}
       </ul>
-      <p class="foot-small">© {year} VANWODS Microfinance Inc. A registered charitable organisation in Vanuatu.</p>
+      <p class="foot-small">© {year} {settings.footer_legal}</p>
     </div>
   </footer>
 </body>

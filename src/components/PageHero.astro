@@ -22,7 +22,7 @@ const withMedia = Boolean(image || label);
   <div class="ph-copy">
     <Breadcrumbs class="ph-crumbs" />
     {kicker && <p class="ph-kicker">{kicker}</p>}
-    <h1>{title}</h1>
+    {title && <h1>{title}</h1>}
     {intro && <p class="ph-intro">{intro}</p>}
     <slot />
   </div>

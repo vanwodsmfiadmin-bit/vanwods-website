@@ -1,4 +1,5 @@
 ---
+import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
@@ -8,7 +9,7 @@ import join from '../data/join.json';
 import faq from '../data/faq.json';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
-const branches = branchesData.branches ?? [];
+const branches = (branchesData.branches ?? []).filter(filled);
 const tones = ['green', 'gold', 'red', 'black'];
 ---
 <Layout title="Join VANWODS" description={join.hero_text}>
@@ -23,19 +24,19 @@ const tones = ['green', 'gold', 'red', 'black'];
   >
     <div class="btn-row">
       {settings.member_form_url
-        ? <a class="btn btn--gold" href={settings.member_form_url}>{join.hero_button_form}</a>
-        : <a class="btn btn--gold" href="#talk">{join.hero_button}</a>}
+        ? join.hero_button_form && <a class="btn btn--gold" href={settings.member_form_url}>{join.hero_button_form}</a>
+        : join.hero_button && <a class="btn btn--gold" href="#talk">{join.hero_button}</a>}
       {join.hero_button_loans && <a class="btn btn--ghost" href="/loans-savings/">{join.hero_button_loans}</a>}
     </div>
   </PageHero>
 
   <section class="foryou-band">
     <div class="wrap foryou">
-      <h2>{join.for_you_title}</h2>
+      {join.for_you_title && <h2>{join.for_you_title}</h2>}
       <ul class="foryou-list">
-        {(join.for_you ?? []).map((f, i) => (
+        {(join.for_you ?? []).filter(filled).map((f, i) => (
           <li class={`fy fy--${tones[i % tones.length]}`}>
-            <p><strong>{f.title}</strong> {f.text}</p>
+            <p>{f.title && <strong>{f.title}</strong>} {f.text}</p>
           </li>
         ))}
       </ul>
@@ -45,7 +46,7 @@ const tones = ['green', 'gold', 'red', 'black'];
   <section class="steps-band">
     <div class="wrap steps-grid">
       <div class="steps-intro">
-        <h2>{join.steps_title}</h2>
+        {join.steps_title && <h2>{join.steps_title}</h2>}
         {join.steps_text && <p class="lead">{join.steps_text}</p>}
         <div class="steps-frame">
           <PhotoSlot src={join.steps_image} position={join.steps_image_position} alt={join.steps_image_alt} label="Join › Steps photo (a centre meeting)" tone="green" sprig="cassava" class="steps-photo" />
@@ -54,7 +55,7 @@ const tones = ['green', 'gold', 'red', 'black'];
       </div>
       <div>
         <ol class="steps">
-          {(join.steps ?? []).map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+          {(join.steps ?? []).filter(filled).map((s) => (<li>{s.title && <h3>{s.title}</h3>}{s.text && <p>{s.text}</p>}</li>))}
         </ol>
         {join.steps_note && <p class="note">{join.steps_note}</p>}
       </div>
@@ -62,10 +63,10 @@ const tones = ['green', 'gold', 'red', 'black'];
   </section>
   <section class="faq-band">
     <div class="wrap faq-wrap">
-      <h2>{join.faq_title}</h2>
+      {join.faq_title && <h2>{join.faq_title}</h2>}
       <div class="faq">
-        {(faq.questions ?? []).map((q) => (
-          <details><summary>{q.question}</summary><p>{q.answer}</p></details>
+        {(faq.questions ?? []).filter((q) => q?.question).map((q) => (
+          <details><summary>{q.question}</summary>{q.answer && <p>{q.answer}</p>}</details>
         ))}
       </div>
     </div>
@@ -74,16 +75,16 @@ const tones = ['green', 'gold', 'red', 'black'];
   <section class="talk-band" id="talk">
     <div class="wrap talk">
       <div>
-        <h2>{join.ready_title}</h2>
-        <p>{join.ready_text}</p>
+        {join.ready_title && <h2>{join.ready_title}</h2>}
+        {join.ready_text && <p>{join.ready_text}</p>}
         {settings.cashier_hours && <p class="hours">{settings.cashier_hours}</p>}
         {settings.member_form_url && <a class="btn btn--forest" href={settings.member_form_url}>{join.hero_button_form}</a>}
       </div>
       <ul class="branch-list">
         {branches.map((b) => (
           <li>
-            <p class="b-name">{b.name}</p>
-            <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>
+            {b.name && <p class="b-name">{b.name}</p>}
+            {(b.phone || b.island) && <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>}
           </li>
         ))}
       </ul>

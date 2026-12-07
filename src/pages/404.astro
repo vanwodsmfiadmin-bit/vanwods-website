@@ -4,7 +4,7 @@ import settings from '../data/settings.json';
 ---
 <Layout title={settings.not_found_title || 'Page not found'}>
   <section class="wrap nf">
-    <h1>{settings.not_found_title}</h1>
+    {settings.not_found_title && <h1>{settings.not_found_title}</h1>}
     {settings.not_found_text && <p>{settings.not_found_text}</p>}
     <div class="btn-row">
       {settings.not_found_home_button && <a class="btn btn--gold" href="/">{settings.not_found_home_button}</a>}

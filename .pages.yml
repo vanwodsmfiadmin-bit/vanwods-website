@@ -119,6 +119,17 @@ content:
       - name: facebook_url
         label: Facebook page link (optional)
         type: string
+      - name: join_button_label
+        label: Menu and footer – "Become a member" button
+        type: string
+        description: The yellow button at the top of every page and in the footer.
+      - name: footer_support_button
+        label: Footer – support button
+        type: string
+      - name: footer_legal
+        label: Footer – line at the very bottom
+        type: string
+        description: Shown after the © year.
       - name: news_title
         label: News page – title
         type: string

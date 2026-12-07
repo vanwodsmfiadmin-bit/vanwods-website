@@ -22,7 +22,11 @@ Two audiences, two paths:
   Never hard-code that copy into `.astro` files. If you add a new editable field,
   add it to BOTH the JSON file and `.pages.yml` (with a plain-English `label` and `description`).
 - Do not rename or remove existing JSON keys (staff content depends on them).
-- Every `.map()` over CMS data must be guarded: `(data.list ?? []).map(...)`.
+- Every `.map()` over CMS data must be guarded: `(data.list ?? []).filter(filled).map(...)` (`src/lib/filled.ts`
+  drops items staff emptied).
+- Every text field must disappear cleanly when staff empty it: render `{x && <p>{x}</p>}`, never a bare
+  `<p>{x}</p>` or a label without its value. Test: blank every string in `src/data/*.json`, build, and grep
+  `dist` for empty tags (0 expected; the menu icon's spans are fine).
 - Content decisions by the owner:
   - Mission text follows the Constitution — do not rewrite it.
   - **Interest rates and fees exist, but the site never mentions them** – not the amounts and not

@@ -1,10 +1,11 @@
 ---
+import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Ridge from '../components/Ridge.astro';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
-const branches = branchesData.branches ?? [];
+const branches = (branchesData.branches ?? []).filter(filled);
 ---
 <Layout title="Contact" description="Find a VANWODS branch in Vanuatu.">
   <PageHero title={settings.contact_title || 'Contact'} intro={settings.cashier_hours} />
@@ -13,8 +14,8 @@ const branches = branchesData.branches ?? [];
       <ul class="branches">
         {branches.map((b) => (
           <li>
-            <h2>{b.name}</h2>
-            <p class="island">{b.island}</p>
+            {b.name && <h2>{b.name}</h2>}
+            {b.island && <p class="island">{b.island}</p>}
             {b.address && <p>{b.address}</p>}
             {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
             {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
