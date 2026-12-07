@@ -64,8 +64,10 @@ Two audiences, two paths:
   (join "for you", support "ways", branches).
 - Home page (owner, 2026-12-07): no product names on the home page – only the kinds of service
   (loans, savings, other services) with one short line each, linking to `/loans-savings/`.
-  Order: top → how microfinance works (short text + step diagram `how_steps`) → what we offer →
+  Order: top → how microfinance works (short text + short points + photo) → what we offer →
   two paths → story → news. Keep copy short; people do not read long text.
+- No step diagram / join steps on the home page (owner, 2026-12-07): it suggests people form a group
+  on their own. Joining steps stay on `/join/` only.
 - Ridgeline only twice per page: under the page top and above the footer. Sections in between
   change colour with a straight edge.
 - No cards with rounded/leaf corners, no icon badges, no small labels above headings, no check marks

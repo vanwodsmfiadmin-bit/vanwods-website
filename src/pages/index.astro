@@ -16,7 +16,7 @@ const news = (await getCollection('news', ({ data }) => !data.draft))
 const stories = await getCollection('stories', ({ data }) => data.consent);
 const story = stories[0];
 const stats = (settings.stats ?? []).filter((s) => s?.value);
-const steps = (home.how_steps ?? []).filter((s) => s?.title);
+const points = (home.why_points ?? []).filter(Boolean);
 // What we offer: the kinds of service only. Product names live on the Loans and savings page.
 const offers = [
   { title: products.loans_title, text: products.loans_text, href: '/loans-savings/#loans', show: (products.loans ?? []).length > 0 },
@@ -52,29 +52,19 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     </section>
   )}
 
-  <!-- 2. How microfinance works: short text, photo, and a small diagram -->
+  <!-- 2. How microfinance works: short text, a few points and a photo -->
   <section class="how-band" aria-labelledby="how-title">
     <div class="wrap how">
       <div class="how-copy">
         <h2 id="how-title">{home.why_title}</h2>
         {home.why_text && <p>{home.why_text}</p>}
+        {points.length > 0 && <ul class="how-points">{points.map((pt) => <li>{pt}</li>)}</ul>}
       </div>
       <div class="how-frame">
         <PhotoSlot src={home.why_image} position={home.why_image_position} alt={home.why_image_alt} label="Home page › Microfinance photo" tone="green" sprig="cassava" class="how-photo" />
         <Sprig name="flower" class="how-flower" />
       </div>
     </div>
-    {steps.length > 0 && (
-      <ol class="wrap flow" style={`--n: ${steps.length}`}>
-        {steps.map((st) => (
-          <li>
-            <span class="flow-dot" aria-hidden="true"></span>
-            <h3>{st.title}</h3>
-            {st.text && <p>{st.text}</p>}
-          </li>
-        ))}
-      </ol>
-    )}
   </section>
 
   <!-- 3. What we offer: kinds of service, one line each -->
@@ -206,32 +196,19 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
   /* ---------- 2. How microfinance works ---------- */
   .how-band { background: var(--sand); padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .how { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .how { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .how-copy h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 15ch; }
   .how-copy p { font-size: 1.15rem; line-height: 1.65; max-width: 44ch; margin: 0; }
   .how-frame { position: relative; max-width: 340px; width: 100%; justify-self: end; }
   .how-frame :global(.how-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
   .how-frame :global(.how-flower) { position: absolute; left: -36px; bottom: 16px; width: 96px; color: var(--red); }
-  /* The diagram: a path with one dot per step, drawn left to right */
-  .flow { list-style: none; margin-block: clamp(2.5rem, 5vw, 3.5rem) 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 1.5rem; position: relative; }
-  .flow::before { content: ""; position: absolute; left: 11px; right: 0; top: 10px; border-top: 2px dashed var(--forest); }
-  .flow::after { content: ""; position: absolute; right: -2px; top: 4px; width: 12px; height: 12px; border-top: 2px solid var(--forest); border-right: 2px solid var(--forest); transform: rotate(45deg); }
-  .flow li { position: relative; padding-top: 2.4rem; padding-right: 1rem; }
-  .flow-dot { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px var(--sand); }
-  .flow li:first-child .flow-dot { background: var(--gold); box-shadow: 0 0 0 5px var(--sand), inset 0 0 0 2px var(--forest); }
-  .flow h3 { font-size: clamp(1.25rem, 1.8vw, 1.45rem); margin-bottom: .3rem; }
-  .flow p { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; max-width: 24ch; }
+  .how-points { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 44ch; }
+  .how-points li { padding: .75rem 0; border-top: 1px solid rgba(20, 32, 26, .2); font-weight: 600; }
   @media (max-width: 860px) {
     .how { grid-template-columns: 1fr; }
     .how-frame { max-width: 260px; justify-self: start; order: -1; }
     .how-frame :global(.how-photo) { aspect-ratio: 1 / 1; }
     .how-frame :global(.how-flower) { left: auto; right: -30px; width: 76px; }
-    /* On a phone the path runs down the left side */
-    .flow { grid-template-columns: 1fr; gap: 1.6rem; }
-    .flow::before { left: 10px; right: auto; top: 11px; bottom: 6px; border-top: 0; border-left: 2px dashed var(--forest); }
-    .flow::after { right: auto; left: 5px; top: auto; bottom: 0; transform: rotate(135deg); }
-    .flow li { padding: 0 0 0 2.6rem; }
-    .flow p { max-width: none; }
   }
 
   /* ---------- 3. What we offer ---------- */

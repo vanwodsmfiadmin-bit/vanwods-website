@@ -283,22 +283,8 @@ content:
       - name: why_text
         label: Microfinance section – text
         type: text
-      - name: how_steps
-        label: Microfinance section – diagram steps
-        description: The small diagram that shows how VANWODS works, in order. Keep each step short (a few words, plus one short line).
-        type: object
-        list:
-          min: 2
-          max: 5
-        fields:
-          - name: title
-            label: Step
-            type: string
-          - name: text
-            label: Short line under the step
-            type: string
       - name: why_points
-        label: Second section ticks (not shown on the website)
+        label: Microfinance section – short points
         type: string
         list:
           max: 5
