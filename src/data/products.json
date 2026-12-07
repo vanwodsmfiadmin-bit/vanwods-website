@@ -1,13 +1,11 @@
 {
   "page_title": "Loans and savings",
   "page_intro": "VANWODS is a group savings scheme that follows the Grameen model. Whether you want to save for your family's future or need capital to grow your business, we are here to help.",
-  "hero_image": "",
-  "hero_image_alt": "",
-  "hero_image_position": "",
+  "hero_image": "/uploads/f83a3971-1ee3-4f61-a727-e02d02209326.jpeg",
   "loans_title": "Loans",
   "loans_text": "Every loan comes with regular savings, so you build your own money while you repay. It is always your money.",
   "savings_title": "Savings",
-  "savings_text": "Save a little at a time. Your savings grow with you, and they are always yours.",
+  "savings_text": "Save a little at a time. Your savings grow with you.",
   "best_for_label": "Best for:",
   "join_button": "How to join",
   "branch_button": "Find a branch",
@@ -18,15 +16,12 @@
       "best_for": "Starting or growing a small business, or covering urgent family needs.",
       "summary": "Members in your group support and trust each other, so you can borrow without collateral. As your savings grow, you can borrow more.",
       "points": [
-        "Business, housing, household, education or family needs",
-        "Approved with the support of your group"
+        "Business, housing, household, education or family needs"
       ],
-      "image": "",
-      "image_alt": "",
-      "image_position": ""
+      "image": "/uploads/479183838_631751272689763_1410519048133226765_n.jpg"
     },
     {
-      "name": "Small Micro Enterprise (SME)",
+      "name": "Small Micro Enterprise",
       "icon": "sapling",
       "best_for": "Experienced Micro Credit members ready to scale up.",
       "summary": "A bigger loan to take your enterprise to the next level.",
@@ -34,9 +29,7 @@
         "For members with a proven track record",
         "An existing business is required"
       ],
-      "image": "",
-      "image_alt": "",
-      "image_position": ""
+      "image": "/uploads/469620861_620161677106577_898400617695891297_n.jpg"
     },
     {
       "name": "MicroPEPs",
@@ -47,9 +40,8 @@
         "Bring your recent payslips",
         "Employers: an established business with regular staff and a payroll officer"
       ],
-      "image": "",
-      "image_alt": "",
-      "image_position": ""
+      "image": "/uploads/2f1b0eab-0947-4fe6-bb7e-00c197ed2738.jpeg",
+      "image_position": "right"
     },
     {
       "name": "Solar",
@@ -60,25 +52,19 @@
         "Solar PV systems and lights",
         "Sewing machines and deep freezers"
       ],
-      "image": "",
-      "image_alt": "",
-      "image_position": ""
+      "image": "/uploads/d0952fd8-7800-4c16-91b6-1a3ba4582957.jpeg"
     }
   ],
   "savings": [
     {
       "name": "Pledge Savings",
       "icon": "seed",
-      "best_for": "Building a lump sum for your future.",
-      "summary": "Regular savings that every member builds up. Your Pledge Savings also help decide how much you can borrow.",
-      "points": []
+      "summary": "Regular savings that every member builds up. Your Pledge Savings also help decide how much you can borrow."
     },
     {
       "name": "Flexi Savings",
       "icon": "leaf",
-      "best_for": "Everyday needs and personal projects.",
-      "summary": "Save any amount and take it out when you need it – for family emergencies or something special, like materials for your house.",
-      "points": []
+      "summary": "Save any amount and take it out when you need it – for family emergencies or something special, like materials for your house."
     },
     {
       "name": "Pikinini Kea",
@@ -91,7 +77,5 @@
     }
   ],
   "other_title": "Other services",
-  "other_text": "",
-  "other": [],
   "rates_note": "For more about any loan or savings account, ask your Field Account Officer or visit your nearest branch."
 }

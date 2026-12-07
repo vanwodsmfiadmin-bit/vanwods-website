@@ -1,37 +1,28 @@
 {
   "trustees": [
     {
-      "name": "",
+      "name": "Rotina Noka",
       "role": "Chairperson",
-      "expertise": ""
+      "expertise": "Director of the Department of Women's Affairs"
     },
     {
-      "name": "",
-      "role": "Vice-Chairperson",
-      "expertise": ""
+      "role": "Vice-Chairperson"
     },
     {
-      "name": "",
       "role": "Corporate Secretary",
       "expertise": "Law"
     },
     {
-      "name": "",
       "role": "Treasurer",
       "expertise": "Accountancy and Audit"
     },
     {
-      "name": "",
-      "role": "Trustee",
-      "expertise": ""
+      "role": "Trustee"
     },
     {
-      "name": "",
-      "role": "Trustee",
-      "expertise": ""
+      "role": "Trustee"
     },
     {
-      "name": "",
       "role": "Trustee",
       "expertise": "Office of the Prime Minister"
     }
