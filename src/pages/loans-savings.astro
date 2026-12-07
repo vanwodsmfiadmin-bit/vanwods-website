@@ -5,8 +5,7 @@ import PhotoSlot from '../components/PhotoSlot.astro';
 import Ridge from '../components/Ridge.astro';
 import Sprig from '../components/Sprig.astro';
 import products from '../data/products.json';
-// Loans are equals: one size and layout, each with one of the four logo colours.
-const tones = ['green', 'gold', 'red', 'black'];
+// Loans are equals: one size and one layout, whatever their number.
 const sprigs = ['cassava', 'fern', 'taro', 'flower'];
 // Other services (for example insurance) appear only when staff add at least one.
 const other = products.other ?? [];
@@ -22,7 +21,7 @@ const other = products.other ?? [];
     sprig="cassava"
   />
 
-  <section class="loans-band">
+  <section class="loans-band" id="loans">
     <div class="wrap">
       <div class="section-head">
         <h2>{products.loans_title}</h2>
@@ -30,7 +29,7 @@ const other = products.other ?? [];
       </div>
       <div class="loans">
         {(products.loans ?? []).map((p, i) => (
-          <article class={`loan loan--${tones[i % tones.length]}`}>
+          <article class="loan">
             <PhotoSlot src={p.image} position={p.image_position} alt={p.image_alt} label={`Loans › ${p.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="loan-photo" />
             <h3 class="loan-name">{p.name}</h3>
             <div class="loan-body">
@@ -44,7 +43,7 @@ const other = products.other ?? [];
     </div>
   </section>
 
-  <section class="savings-band">
+  <section class="savings-band" id="savings">
     <div class="wrap">
       <div class="section-head">
         <h2>{products.savings_title}</h2>
@@ -65,7 +64,7 @@ const other = products.other ?? [];
   </section>
 
   {other.length > 0 && (
-    <section class="other-band">
+    <section class="other-band" id="other">
       <div class="wrap">
         <div class="section-head">
           {products.other_title && <h2>{products.other_title}</h2>}
@@ -106,12 +105,8 @@ const other = products.other ?? [];
   .loans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
   .loan { display: flex; flex-direction: column; }
   .loan :global(.loan-photo) { aspect-ratio: 16 / 9; }
-  .loan-name { margin: 0; padding: 1rem 1.25rem; font-size: clamp(1.4rem, 2.2vw, 1.7rem); background: var(--tone); color: var(--on); }
-  .loan--green { --tone: var(--green); --on: #fff; }
-  .loan--gold { --tone: var(--gold); --on: var(--ink); }
-  .loan--red { --tone: var(--red); --on: #fff; }
-  .loan--black { --tone: #000; --on: #fff; }
-  .loan-body { padding: 1.25rem 0 0; }
+  .loan-name { margin: 0; padding: 1.1rem 0 .7rem; font-size: clamp(1.5rem, 2.4vw, 1.9rem); border-bottom: 3px solid var(--green); }
+  .loan-body { padding: 1rem 0 0; }
   .best { font-size: 1.05rem; }
   .loan p:last-child { margin-bottom: 0; }
 

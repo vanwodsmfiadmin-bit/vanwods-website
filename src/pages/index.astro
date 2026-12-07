@@ -15,14 +15,14 @@ const news = (await getCollection('news', ({ data }) => !data.draft))
   .slice(0, 3);
 const stories = await getCollection('stories', ({ data }) => data.consent);
 const story = stories[0];
-const loans = products.loans ?? [];
-const savings = products.savings ?? [];
-const otherServices = products.other ?? [];
-// Loans stay equal in size whatever their number: one row up to five, otherwise two even rows.
-const loanCols = loans.length <= 5 ? Math.max(loans.length, 1) : Math.ceil(loans.length / 2);
 const stats = (settings.stats ?? []).filter((s) => s?.value);
-// The four loans are equals. Each takes one of the four logo colours.
-const loanTones = ['green', 'gold', 'red', 'black'];
+const steps = (home.how_steps ?? []).filter((s) => s?.title);
+// What we offer: the kinds of service only. Product names live on the Loans and savings page.
+const offers = [
+  { title: products.loans_title, text: products.loans_text, href: '/loans-savings/#loans', show: (products.loans ?? []).length > 0 },
+  { title: products.savings_title, text: products.savings_text, href: '/loans-savings/#savings', show: (products.savings ?? []).length > 0 },
+  { title: products.other_title, text: products.other_text, href: '/loans-savings/#other', show: (products.other ?? []).length > 0 },
+].filter((o) => o.show && o.title);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Layout>
@@ -52,7 +52,56 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     </section>
   )}
 
-  <!-- 2. Two paths: members and supporters, side by side across the page -->
+  <!-- 2. How microfinance works: short text, photo, and a small diagram -->
+  <section class="how-band" aria-labelledby="how-title">
+    <div class="wrap how">
+      <div class="how-copy">
+        <h2 id="how-title">{home.why_title}</h2>
+        {home.why_text && <p>{home.why_text}</p>}
+      </div>
+      <div class="how-frame">
+        <PhotoSlot src={home.why_image} position={home.why_image_position} alt={home.why_image_alt} label="Home page › Microfinance photo" tone="green" sprig="cassava" class="how-photo" />
+        <Sprig name="flower" class="how-flower" />
+      </div>
+    </div>
+    {steps.length > 0 && (
+      <ol class="wrap flow" style={`--n: ${steps.length}`}>
+        {steps.map((st) => (
+          <li>
+            <span class="flow-dot" aria-hidden="true"></span>
+            <h3>{st.title}</h3>
+            {st.text && <p>{st.text}</p>}
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <!-- 3. What we offer: kinds of service, one line each -->
+  {offers.length > 0 && (
+    <section class="offer-band" aria-labelledby="offer-title">
+      <div class="wrap offer">
+        <PhotoSlot src={home.loans_image} position={home.loans_image_position} alt={home.loans_image_alt} label="Home page › Loans and savings photo" tone="mist" sprig="fern" class="offer-photo" />
+        <div class="offer-copy">
+          <h2 id="offer-title">{home.loans_title}</h2>
+          {home.loans_text && <p class="lead">{home.loans_text}</p>}
+          <ul class="offer-list">
+            {offers.map((o) => (
+              <li>
+                <a href={o.href}>
+                  <h3>{o.title}</h3>
+                  {o.text && <p>{o.text}</p>}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {home.loans_button && <a class="btn btn--forest" href="/loans-savings/">{home.loans_button}</a>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 4. Two paths: members and supporters, side by side across the page -->
   <section class="paths" aria-labelledby="paths-title">
     <h2 id="paths-title" class="wrap paths-title">{home.paths_title}</h2>
     <div class="doors">
@@ -72,57 +121,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
           <span class="btn btn--gold">{home.partner_button}</span>
         </div>
       </a>
-    </div>
-  </section>
-
-  <!-- 3. Loans – the main offer. Four equal columns in the four logo colours. -->
-  <section class="loans-band">
-    <div class="wrap loans-head">
-      <div>
-        <h2>{home.loans_title}</h2>
-        <p class="lead">{home.loans_text}</p>
-      </div>
-      <PhotoSlot src={home.loans_image} position={home.loans_image_position} alt={home.loans_image_alt} label="Home page › Loans photo" tone="mist" sprig="fern" class="loans-photo" />
-    </div>
-    <ul class={`wrap loan-cols${loans.length % 2 ? ' loan-cols--odd' : ''}`} style={`--cols: ${loanCols}`}>
-      {loans.map((l, i) => (
-        <li class={`loan loan--${loanTones[i % loanTones.length]}`}>
-          <h3>{l.name}</h3>
-          <p>{l.best_for}</p>
-        </li>
-      ))}
-    </ul>
-    {savings.length > 0 && (
-      <div class="wrap savings">
-        {home.savings_title && <h3 class="savings-title">{home.savings_title}</h3>}
-        <ul class="savings-list">
-          {savings.map((s) => (<li><strong>{s.name}</strong> <span>{s.best_for}</span></li>))}
-        </ul>
-      </div>
-    )}
-    {otherServices.length > 0 && (
-      <div class="wrap savings">
-        {products.other_title && <h3 class="savings-title">{products.other_title}</h3>}
-        <ul class="savings-list">
-          {otherServices.map((s) => (<li><strong>{s.name}</strong> <span>{s.best_for}</span></li>))}
-        </ul>
-      </div>
-    )}
-    {home.loans_button && <p class="wrap loans-more"><a class="btn btn--forest" href="/loans-savings/">{home.loans_button}</a></p>}
-  </section>
-
-  <!-- 4. Why VANWODS -->
-  <section class="why-band">
-    <div class="wrap why">
-      <div class="why-frame">
-        <PhotoSlot src={home.why_image} position={home.why_image_position} alt={home.why_image_alt} label="Home page › Second section photo" tone="green" sprig="cassava" class="why-photo" />
-        <Sprig name="flower" class="why-flower" />
-      </div>
-      <div class="why-copy">
-        <h2>{home.why_title}</h2>
-        <p>{home.why_text}</p>
-        <ul class="why-points">{(home.why_points ?? []).map((p) => <li>{p}</li>)}</ul>
-      </div>
     </div>
   </section>
 
@@ -178,7 +176,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
 <style>
   /* ---------- 1. Top ---------- */
-  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(80vh, 700px); background: linear-gradient(var(--forest-deep) calc(100% - 6px), #fff 0); color: #fff; }
+  .hero { position: relative; overflow-x: clip; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(80vh, 700px); background: linear-gradient(var(--forest-deep) calc(100% - 6px), #fff 0); color: #fff; }
   .hero-copy { align-self: center; padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 3rem) clamp(6rem, 10vw, 8.5rem) max(1.25rem, calc((100vw - var(--wrap)) / 2)); }
   .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.9rem); margin-bottom: 1.4rem; }
   .h1-line { display: block; }
@@ -206,8 +204,58 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .fact-value { font-family: var(--head); font-weight: 650; font-variation-settings: 'SOFT' 100; font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1; color: var(--green); }
   .fact-label { color: var(--ink-soft); }
 
-  /* ---------- 2. Two paths ---------- */
-  .paths { background: #fff; padding-top: clamp(3rem, 6vw, 5rem); }
+  /* ---------- 2. How microfinance works ---------- */
+  .how-band { background: var(--sand); padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .how { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .how-copy h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 15ch; }
+  .how-copy p { font-size: 1.15rem; line-height: 1.65; max-width: 44ch; margin: 0; }
+  .how-frame { position: relative; max-width: 340px; width: 100%; justify-self: end; }
+  .how-frame :global(.how-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+  .how-frame :global(.how-flower) { position: absolute; left: -36px; bottom: 16px; width: 96px; color: var(--red); }
+  /* The diagram: a path with one dot per step, drawn left to right */
+  .flow { list-style: none; margin-block: clamp(2.5rem, 5vw, 3.5rem) 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 1.5rem; position: relative; }
+  .flow::before { content: ""; position: absolute; left: 11px; right: 0; top: 10px; border-top: 2px dashed var(--forest); }
+  .flow::after { content: ""; position: absolute; right: -2px; top: 4px; width: 12px; height: 12px; border-top: 2px solid var(--forest); border-right: 2px solid var(--forest); transform: rotate(45deg); }
+  .flow li { position: relative; padding-top: 2.4rem; padding-right: 1rem; }
+  .flow-dot { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px var(--sand); }
+  .flow li:first-child .flow-dot { background: var(--gold); box-shadow: 0 0 0 5px var(--sand), inset 0 0 0 2px var(--forest); }
+  .flow h3 { font-size: clamp(1.25rem, 1.8vw, 1.45rem); margin-bottom: .3rem; }
+  .flow p { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; max-width: 24ch; }
+  @media (max-width: 860px) {
+    .how { grid-template-columns: 1fr; }
+    .how-frame { max-width: 260px; justify-self: start; order: -1; }
+    .how-frame :global(.how-photo) { aspect-ratio: 1 / 1; }
+    .how-frame :global(.how-flower) { left: auto; right: -30px; width: 76px; }
+    /* On a phone the path runs down the left side */
+    .flow { grid-template-columns: 1fr; gap: 1.6rem; }
+    .flow::before { left: 10px; right: auto; top: 11px; bottom: 6px; border-top: 0; border-left: 2px dashed var(--forest); }
+    .flow::after { right: auto; left: 5px; top: auto; bottom: 0; transform: rotate(135deg); }
+    .flow li { padding: 0 0 0 2.6rem; }
+    .flow p { max-width: none; }
+  }
+
+  /* ---------- 3. What we offer ---------- */
+  .offer-band { background: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0 0; }
+  .offer { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .offer :global(.offer-photo) { aspect-ratio: 1 / 1; }
+  .offer-copy h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 14ch; }
+  .offer-copy .lead { max-width: 36ch; }
+  .offer-list { list-style: none; margin: 1.75rem 0 2rem; padding: 0; border-bottom: 1px solid var(--line); }
+  .offer-list a { display: grid; grid-template-columns: minmax(7rem, 2fr) 5fr; gap: .25rem 1.5rem; align-items: baseline; padding: 1.1rem 2rem 1.1rem 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; position: relative; }
+  .offer-list a::after { content: "›"; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); font-size: 1.6rem; color: var(--green); transition: transform .2s; }
+  .offer-list a:hover h3, .offer-list a:focus-visible h3 { text-decoration: underline; text-underline-offset: 5px; }
+  .offer-list a:hover::after { transform: translate(4px, -50%); }
+  .offer-list h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); margin: 0; }
+  .offer-list p { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 860px) {
+    .offer { grid-template-columns: 1fr; }
+    .offer :global(.offer-photo) { aspect-ratio: 3 / 2; }
+  }
+  @media (max-width: 560px) { .offer-list a { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .offer-list a::after { transition: none; } }
+
+  /* ---------- 4. Two paths ---------- */
+  .paths { background: #fff; padding-top: clamp(3.5rem, 7vw, 6rem); }
   .paths-title { margin-bottom: 1.5rem; }
   .doors { display: grid; grid-template-columns: 1fr 1fr; }
   .door { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); }
@@ -219,58 +267,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .door--partner { background: var(--forest); color: #fff; }
   .door:hover h3, .door:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   @media (max-width: 760px) { .doors { grid-template-columns: 1fr; } }
-
-  /* ---------- 3. Loans ---------- */
-  .loans-band { background: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
-  .loans-head { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-bottom: 2rem; }
-  .loans-head h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 14ch; }
-  .loans-head .lead { max-width: 36ch; margin: 0; }
-  .loans-head :global(.loans-photo) { aspect-ratio: 3 / 2; }
-  .loan-cols { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); }
-  .loan { padding: 1.75rem 1.5rem 2rem; min-height: 15rem; }
-  .loan h3 { font-size: clamp(1.4rem, 2vw, 1.7rem); margin-bottom: .6rem; }
-  .loan p { margin: 0; }
-  .loan--green { background: var(--green); color: #fff; }
-  .loan--gold { background: var(--gold); color: var(--ink); }
-  .loan--red { background: var(--red); color: #fff; }
-  .loan--black { background: #000; color: #fff; }
-  .savings { display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem; align-items: start; margin-top: 2.5rem; }
-  .savings-title { font-size: 1.3rem; margin: 0; }
-  .savings-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; }
-  .savings-list li { display: flex; flex-direction: column; gap: .15rem; }
-  .savings-list strong { font-family: var(--head); font-weight: 600; font-size: 1.15rem; font-variation-settings: 'SOFT' 100; }
-  .savings-list span { color: var(--ink-soft); font-size: .98rem; line-height: 1.5; }
-  .loans-more { margin-top: 2.25rem; margin-bottom: 0; }
-  @media (max-width: 960px) {
-    .loans-head { grid-template-columns: 1fr; }
-    .loan-cols { grid-template-columns: 1fr 1fr; }
-    /* An odd number of loans: the last one spans the full row, so none looks left over */
-    .loan-cols--odd .loan:last-child { grid-column: 1 / -1; }
-    .loan { min-height: 0; }
-    .savings { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .loan-cols { grid-template-columns: 1fr; }
-    .loan { padding: 1.25rem 1.25rem 1.4rem; }
-    .savings-list { grid-template-columns: 1fr; }
-  }
-
-  /* ---------- 4. Why VANWODS ---------- */
-  .why-band { background: var(--sand); padding: clamp(3.5rem, 7vw, 6rem) 0; }
-  .why { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .why-frame { position: relative; max-width: 440px; width: 100%; }
-  .why-frame :global(.why-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
-  .why-frame :global(.why-flower) { position: absolute; right: -34px; bottom: 18px; width: 110px; color: var(--red); }
-  .why-copy h2 { max-width: 16ch; }
-  .why-copy p { max-width: 52ch; }
-  .why-points { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 52ch; }
-  .why-points li { padding: .8rem 0; border-top: 1px solid rgba(20, 32, 26, .2); font-weight: 600; }
-  @media (max-width: 860px) {
-    .why { grid-template-columns: 1fr; }
-    .why-frame { max-width: 320px; }
-    .why-frame :global(.why-photo) { aspect-ratio: 1 / 1; }
-    .why-frame :global(.why-flower) { width: 84px; right: -18px; }
-  }
 
   /* ---------- 5. Food facility ---------- */
   .food-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }

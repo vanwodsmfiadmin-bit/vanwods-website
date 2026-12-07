@@ -1,7 +1,7 @@
 {
   "hero_eyebrow": "Member-owned microfinance in Vanuatu since 1996",
   "hero_title": "Small loans that change lives in Vanuatu.",
-  "hero_text": "VANWODS provides accessible financial services and supports people in their daily life and work – our members, their families and their communities. Today more than 4,500 members across Vanuatu are improving their homes and businesses with us.",
+  "hero_text": "Loans, savings and support for people in their daily life and work. More than 4,500 members across Vanuatu save and borrow with us.",
   "hero_image": "/uploads/480794878_669872755468802_734121232368838491_n.jpg",
   "hero_image_position": "",
   "hero_button_join": "Join us",
@@ -24,10 +24,28 @@
     "Friendly support from our staff, from your first loan onwards",
     "Every loan also grows your own savings"
   ],
+  "how_steps": [
+    {
+      "title": "Join a group of five",
+      "text": "Neighbours or friends who trust each other."
+    },
+    {
+      "title": "Save regularly",
+      "text": "Your savings are always yours."
+    },
+    {
+      "title": "Borrow when you are ready",
+      "text": "For your business, home or family."
+    },
+    {
+      "title": "Repay and keep saving",
+      "text": "Your group and our staff support you."
+    }
+  ],
   "why_image": "/uploads/5c70cbdf-47db-4a70-8647-c06395b05c76.jpeg",
   "why_image_position": "",
   "loans_title": "Loans and savings made for you",
-  "loans_text": "Every loan comes with regular savings, so you build your own money while you repay.",
+  "loans_text": "Simple services for your business, your home and your family.",
   "savings_title": "Savings that grow with you",
   "loans_button": "See all loans and savings",
   "news_title": "Latest news",

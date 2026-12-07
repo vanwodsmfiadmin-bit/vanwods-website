@@ -59,8 +59,13 @@ Two audiences, two paths:
 ## Design pass "less AI-made" (2026-12-05)
 - Base is white (`--paper` = #FFF), not cream. Warmth comes from solid logo-colour fields
   (yellow `--gold`, green) and sand bands, not from a cream page.
-- The four logo colours (green, yellow, red, black #000) mark the four loans – one colour each,
-  equal size. Reuse that set for other equal lists (join "for you", support "ways", branches).
+- Loans are NOT colour-coded (owner, 2026-12-07: staff could not tell which colour a new loan gets).
+  Every loan uses the same neutral layout. The four logo colours may still mark short fixed lists
+  (join "for you", support "ways", branches).
+- Home page (owner, 2026-12-07): no product names on the home page – only the kinds of service
+  (loans, savings, other services) with one short line each, linking to `/loans-savings/`.
+  Order: top → how microfinance works (short text + step diagram `how_steps`) → what we offer →
+  two paths → story → news. Keep copy short; people do not read long text.
 - Ridgeline only twice per page: under the page top and above the footer. Sections in between
   change colour with a straight edge.
 - No cards with rounded/leaf corners, no icon badges, no small labels above headings, no check marks

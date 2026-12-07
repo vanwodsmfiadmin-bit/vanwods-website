@@ -278,18 +278,32 @@ content:
         description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
         options: *photoPositions
       - name: why_title
-        label: Second section title
+        label: Microfinance section – title
         type: string
       - name: why_text
-        label: Second section text
+        label: Microfinance section – text
         type: text
+      - name: how_steps
+        label: Microfinance section – diagram steps
+        description: The small diagram that shows how VANWODS works, in order. Keep each step short (a few words, plus one short line).
+        type: object
+        list:
+          min: 2
+          max: 5
+        fields:
+          - name: title
+            label: Step
+            type: string
+          - name: text
+            label: Short line under the step
+            type: string
       - name: why_points
-        label: Second section ticks
+        label: Second section ticks (not shown on the website)
         type: string
         list:
           max: 5
       - name: why_image
-        label: Second section photo (optional)
+        label: Microfinance section – photo (optional)
         type: image
         description: For example a group of members at a centre meeting. Leave empty to show a drawing.
       - name: why_image_alt
@@ -319,7 +333,7 @@ content:
         description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
         options: *photoPositions
       - name: savings_title
-        label: Loans section – small title above the savings list
+        label: Loans section – small title above the savings list (not shown on the website)
         type: string
       - name: loans_button
         label: Loans section – button
