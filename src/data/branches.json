@@ -3,34 +3,21 @@
     {
       "name": "Head Office – Port Vila",
       "island": "Efate",
-      "address": "",
-      "phone": "",
-      "email": "",
-      "map_url": ""
+      "address": "Temporary office: Department of Women's Affairs Office",
+      "email": "vanwods.admin@gmail.com",
+      "map_url": "https://maps.app.goo.gl/sQ3CDJVv9QFPCJn16?g_st=ic"
     },
     {
       "name": "Santo Branch",
-      "island": "Espiritu Santo",
-      "address": "",
-      "phone": "",
-      "email": "",
-      "map_url": ""
+      "island": "Espiritu Santo"
     },
     {
       "name": "Malekula Branch",
-      "island": "Malekula",
-      "address": "",
-      "phone": "",
-      "email": "",
-      "map_url": ""
+      "island": "Malekula"
     },
     {
       "name": "Tanna Branch",
-      "island": "Tanna",
-      "address": "",
-      "phone": "",
-      "email": "",
-      "map_url": ""
+      "island": "Tanna"
     }
   ]
 }
