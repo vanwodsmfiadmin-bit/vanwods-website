@@ -196,15 +196,16 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .fact-label { color: var(--ink-soft); }
 
   /* ---------- 2. How microfinance works ---------- */
-  .how-band { background: var(--sand); padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .how-band { background: var(--sand); padding: var(--band-y) 0; margin-top: clamp(2.5rem, 5vw, 4rem); }
   .how { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .how-copy h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 15ch; }
+  .how-copy h2 { max-width: 15ch; }
   .how-copy p { font-size: 1.15rem; line-height: 1.65; max-width: 44ch; margin: 0; }
-  .how-frame { position: relative; max-width: 340px; width: 100%; justify-self: end; }
+  .how-frame { position: relative; max-width: 420px; width: 100%; justify-self: end; }
   .how-frame :global(.how-photo) { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
   .how-frame :global(.how-flower) { position: absolute; left: -36px; bottom: 16px; width: 96px; color: var(--red); }
   .how-points { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 44ch; }
-  .how-points li { padding: .75rem 0; border-top: 1px solid rgba(20, 32, 26, .2); font-weight: 600; }
+  .how-points li { position: relative; padding: .8rem 0 .8rem 1.5rem; border-top: 1px solid rgba(20, 32, 26, .2); font-weight: 600; font-size: 1.08rem; }
+  .how-points li::before { content: ""; position: absolute; left: 0; top: 1.45em; width: .8rem; height: 3px; background: var(--green); }
   /* Text and photo stay side by side until the screen is phone-sized */
   @media (max-width: 860px) {
     .how { grid-template-columns: 3fr 2fr; gap: 2rem; }
@@ -222,14 +223,16 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .offer-band { background: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0 0; }
   .offer { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .offer :global(.offer-photo) { aspect-ratio: 1 / 1; }
-  .offer-copy h2 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); max-width: 14ch; }
+  .offer-copy h2 { max-width: 14ch; }
   .offer-copy .lead { max-width: 36ch; }
   .offer-list { list-style: none; margin: 1.75rem 0 2rem; padding: 0; border-bottom: 1px solid var(--line); }
   .offer-list a { display: grid; grid-template-columns: minmax(7rem, 2fr) 5fr; gap: .25rem 1.5rem; align-items: baseline; padding: 1.1rem 2rem 1.1rem 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; position: relative; }
-  .offer-list a::after { content: "›"; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); font-size: 1.6rem; color: var(--green); transition: transform .2s; }
+  .offer-list a { transition: background-color .18s var(--ease); }
+  .offer-list a:hover { background: linear-gradient(90deg, transparent, var(--mist)); }
+  .offer-list a::after { content: "›"; position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); font-size: 1.6rem; color: var(--green); transition: transform .2s var(--ease); }
   .offer-list a:hover h3, .offer-list a:focus-visible h3 { text-decoration: underline; text-underline-offset: 5px; }
   .offer-list a:hover::after { transform: translate(4px, -50%); }
-  .offer-list h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); margin: 0; }
+  .offer-list h3 { margin: 0; }
   .offer-list p { margin: 0; color: var(--ink-soft); }
   @media (max-width: 860px) {
     .offer { grid-template-columns: 2fr 3fr; gap: 2rem; }
@@ -240,7 +243,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     .offer { grid-template-columns: 1fr; }
     .offer :global(.offer-photo) { aspect-ratio: 4 / 3; }
   }
-  @media (prefers-reduced-motion: reduce) { .offer-list a::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .offer-list a, .offer-list a::after { transition: none; } }
 
   /* ---------- 4. Two paths ---------- */
   .paths { background: #fff; padding-top: clamp(3.5rem, 7vw, 6rem); }
@@ -253,6 +256,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .door h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
   .door--member { background: var(--gold); }
   .door--partner { background: var(--forest); color: #fff; }
+  .door { transition: filter .18s var(--ease); }
+  .door:hover { filter: brightness(1.04); }
   .door:hover h3, .door:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   @media (max-width: 760px) { .doors { grid-template-columns: 1fr; } }
 

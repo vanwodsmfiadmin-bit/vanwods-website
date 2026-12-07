@@ -40,6 +40,7 @@ const year = new Date().getFullYear();
         </ul>
         {settings.join_button_label && <a class="btn btn--gold" href="/join/">{settings.join_button_label}</a>}
       </nav>
+      {settings.join_button_label && <a class="btn btn--gold btn--bar" href="/join/">{settings.join_button_label}</a>}
       <details class="menu">
         <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Main (mobile)">
@@ -86,7 +87,8 @@ const year = new Date().getFullYear();
 
 <style>
   /* The logo has a white background, so the header always stays white. */
-  .site-header { background: #fff; position: relative; z-index: 20; box-shadow: 0 1px 0 var(--line); }
+  /* Stays at the top while scrolling, so menu and join button are always one tap away. */
+  .site-header { background: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 var(--line); }
   .site-header::before { content: ""; display: block; height: 5px; background: linear-gradient(90deg, var(--green) 0 40%, var(--gold) 40% 70%, var(--red) 70% 88%, var(--ink) 88%); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
   .brand-logo { display: inline-flex; }
@@ -101,12 +103,20 @@ const year = new Date().getFullYear();
   .menu summary span { display: block; height: 2.5px; width: 26px; margin-inline: auto; background: currentColor; border-radius: 2px; }
   .menu nav { position: absolute; right: 0; top: 56px; width: min(86vw, 320px); display: flex; flex-direction: column; gap: 1rem; background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 1rem; box-shadow: 0 12px 32px rgba(28,43,32,.18); }
   .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu summary:hover { background: var(--mist); }
   .menu ul a { display: block; color: var(--ink); text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 1.05rem; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
   .menu ul a[aria-current='page'] { color: var(--forest); font-weight: 600; }
+  .btn--bar { display: none; }
   @media (max-width: 960px) {
     .nav-desktop { display: none; }
     .menu { display: block; }
+    .bar { min-height: 64px; gap: .6rem; }
+    .brand { margin-right: auto; }
+    .brand-logo img { height: 40px; }
+    .btn--bar { display: inline-flex; min-height: 44px; padding: .45rem 1rem; font-size: .95rem; }
+    .site-header::before { height: 4px; }
   }
+  @media (max-width: 359px) { .btn--bar { display: none; } }
 
   .site-footer { background: var(--forest-deep); color: #E3E8D6; padding: 3.5rem 0 2rem; }
   .site-footer a { color: #fff; }
@@ -117,5 +127,6 @@ const year = new Date().getFullYear();
   .site-footer .btn--ghost { color: #fff; }
   .foot-branches { list-style: none; padding: 2rem 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); font-size: .95rem; }
   .foot-branches p { margin: 0; }
+  .foot-branches a { display: inline-block; padding: .35rem 0; }
   .b-name { font-family: var(--head); color: #fff; font-size: 1.1rem; }
 </style>

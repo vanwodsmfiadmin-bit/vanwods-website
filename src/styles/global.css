@@ -20,13 +20,20 @@
   --ink-soft: #44524A;
   --line: #D9DCC6;
   --radius: 4px;
+  /* One type scale and one rhythm for every page */
+  --h2: clamp(2rem, 3.8vw, 3rem);
+  --h3: clamp(1.3rem, 2vw, 1.55rem);
+  --band-y: clamp(3.5rem, 7vw, 5.5rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --focus: var(--ink);
   --wrap: 1180px;
   --head: 'Fraunces Variable', Georgia, serif;
   --body: 'Noto Sans', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (max-width: 960px) { html { scroll-padding-top: 76px; } }
 body {
   margin: 0;
   background: var(--paper);
@@ -39,12 +46,14 @@ img { max-width: 100%; height: auto; display: block; }
 /* Fraunces with its SOFT axis turned up: rounded and warm, but still strong at heavy weights. */
 h1, h2, h3, h4 { text-wrap: balance; font-family: var(--head); font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 0; line-height: 1.1; margin: 0 0 .5em; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.04; }
-h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
-h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: 0; }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); font-weight: 600; letter-spacing: 0; }
 p { margin: 0 0 1em; }
 a { color: var(--green); text-underline-offset: 3px; }
 a:hover { color: var(--forest-deep); }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+/* On dark green the focus ring turns yellow; on white and yellow it stays black, so it is always visible. */
+.hero, .page-hero, .site-footer, .band--forest, .door--partner, .card--forest { --focus: var(--gold); }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 .narrow { max-width: 64ch; }
@@ -68,13 +77,18 @@ a:hover { color: var(--forest-deep); }
   min-height: 48px; padding: .7rem 1.5rem; border-radius: 999px;
   font-family: var(--body); font-weight: 600; font-size: 1rem; text-decoration: none;
   border: 2px solid transparent; cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
 }
+.btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 .btn--gold { background: var(--gold); color: var(--ink); }
 .btn--gold:hover { background: #FFD633; color: var(--ink); }
 .btn--forest { background: var(--forest); color: #fff; }
 .btn--forest:hover { background: var(--forest-deep); color: #fff; }
 .btn--ghost { border-color: currentColor; color: inherit; background: transparent; }
-.btn--ghost:hover { background: rgba(255,255,255,.12); }
+.btn--ghost:hover { background: rgba(255,255,255,.14); }
+.band--sand .btn--ghost:hover, .closing-band .btn--ghost:hover { background: rgba(20,32,26,.06); }
 .btn-row { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 /* grid helpers */
