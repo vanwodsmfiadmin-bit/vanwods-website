@@ -89,6 +89,7 @@ const other = products.other ?? [];
   <section class={other.length > 0 ? 'closing-band closing-band--white' : 'closing-band'}>
     <div class="wrap">
       {products.rates_note && <p class="rates">{products.rates_note}</p>}
+      <Sprig name="hibiscus" class="closing-flower" />
       <div class="btn-row">
         {products.join_button && <a class="btn btn--forest" href="/join/">{products.join_button}</a>}
         {products.branch_button && <a class="btn btn--ghost" href="/contact/">{products.branch_button}</a>}
@@ -125,6 +126,9 @@ const other = products.other ?? [];
   .other p:last-child { margin-bottom: 0; }
 
   .closing-band { background: var(--sand); padding: 2.25rem 0 clamp(3rem, 6vw, 5rem); }
+  .closing-band .wrap { position: relative; }
+  .closing-band :global(.closing-flower) { position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(-12deg); width: 130px; color: var(--red); }
+  @media (max-width: 760px) { .closing-band :global(.closing-flower) { display: none; } }
   .closing-band--white { background: #fff; }
 
   @media (max-width: 900px) {

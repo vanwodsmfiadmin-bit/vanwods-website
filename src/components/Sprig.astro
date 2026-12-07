@@ -5,6 +5,8 @@
 //   flower – a frangipani flower
 //   cassava – a cassava (maniok) leaf
 //   vine   – a trailing vine
+//   pandanus – long arching pandanus leaves (the leaves used for mats and baskets)
+//   hibiscus – a hibiscus flower with its long stamen
 // The colour comes from CSS `color`. A small wobble filter makes the line look drawn by hand.
 const { name = 'fern', class: cls = '', weight = 1.8 } = Astro.props;
 const uid = `sp${Math.random().toString(36).slice(2, 8)}`;
@@ -66,6 +68,30 @@ if (name === 'fern') {
     paths.push(`M${c[0]} ${c[1]} L${r(c[0] + Math.cos(a) * len * 0.82)} ${r(c[1] + Math.sin(a) * len * 0.82)}`);
   });
   paths.push('M110 150 C112 190 118 228 128 266');
+} else if (name === 'pandanus') {
+  viewBox = '-30 20 360 280';
+  const bx = 150, by = 292;
+  // long strap leaves that rise and then arch over, like a pandanus clump
+  ([[-1, 168], [-0.6, 214], [-0.22, 244], [0.14, 236], [0.52, 206], [0.9, 172]] as Pt[]).forEach(([h, L], i) => {
+    const s1: Pt = [bx + h * L * 0.22, by - L * 0.82];
+    const s2: Pt = [bx + h * L * 0.86, by - L * 0.8];
+    const tip: Pt = [bx + h * L * 1.0, by - L * (0.8 - 0.62 * Math.abs(h)) + (i % 2 ? 6 : -4)];
+    const w = 5;
+    paths.push(`M${r(bx - w)} ${by} C${r(s1[0] - w)} ${r(s1[1] - w)} ${r(s2[0])} ${r(s2[1] - w)} ${r(tip[0])} ${r(tip[1])} C${r(s2[0])} ${r(s2[1] + w)} ${r(s1[0] + w)} ${r(s1[1] + w)} ${r(bx + w)} ${by}`);
+    paths.push(`M${bx} ${by} C${r(s1[0])} ${r(s1[1])} ${r(s2[0])} ${r(s2[1])} ${r(bx + (tip[0] - bx) * 0.92)} ${r(by + (tip[1] - by) * 0.92)}`);
+  });
+} else if (name === 'hibiscus') {
+  viewBox = '-80 -80 160 160';
+  for (let i = 0; i < 5; i++) {
+    const a = (i * 72 * Math.PI) / 180;
+    const rot = (x: number, y: number) => `${r(x * Math.cos(a) - y * Math.sin(a))} ${r(x * Math.sin(a) + y * Math.cos(a))}`;
+    // broad petal with a soft wavy edge, and one vein
+    paths.push(`M${rot(0, 0)} C${rot(-24, -12)} ${rot(-42, -48)} ${rot(-20, -66)} C${rot(-10, -74)} ${rot(-2, -64)} ${rot(4, -70)} C${rot(14, -78)} ${rot(38, -58)} ${rot(24, -26)} C${rot(18, -12)} ${rot(8, -4)} ${rot(0, 0)}`);
+    paths.push(`M${rot(0, -8)} C${rot(2, -26)} ${rot(2, -42)} ${rot(0, -56)}`);
+  }
+  // the long stamen reaching out of the flower
+  paths.push('M0 0 C12 -14 30 -30 52 -58');
+  [[46, -52], [52, -58], [56, -50], [49, -62]].forEach(([x, y]) => paths.push(`M${x - 2.5} ${y} a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0`));
 } else if (name === 'vine') {
   viewBox = '0 0 420 90';
   const segs: Pt[][] = [

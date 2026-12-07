@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Ridge from '../components/Ridge.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
+import Sprig from '../components/Sprig.astro';
 import about from '../data/about.json';
 import trusteesData from '../data/trustees.json';
 const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.trim());
@@ -34,7 +35,8 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
     </div>
   </section>
 
-  <section class="sec sec--sand">
+  <section class="sec sec--sand mission-sec">
+    <Sprig name="pandanus" class="mission-plant" />
     <div class="wrap mission-wrap">
       {about.mission_title && <h2>{about.mission_title}</h2>}
       {about.mission && <p class="mission">{about.mission}</p>}
@@ -92,6 +94,9 @@ const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.tr
   .timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); }
   .year { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 650; font-size: 1.25rem; color: var(--green); }
   .mission-wrap { max-width: 52rem; }
+  .mission-sec { position: relative; overflow: hidden; }
+  .mission-sec :global(.mission-plant) { position: absolute; right: max(1.25rem, calc((100vw - var(--wrap)) / 2)); bottom: -12px; width: 190px; color: var(--green); }
+  @media (max-width: 1100px) { .mission-sec :global(.mission-plant) { display: none; } }
   .mission { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4; margin: 0; padding-left: 1.25rem; border-left: 6px solid var(--green); }
   .principles { padding-left: 1.6rem; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: 1.3rem; }
   .principles li { margin-bottom: .5rem; padding-left: .3rem; }

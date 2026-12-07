@@ -82,7 +82,10 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
   <!-- Ways to help -->
   <section class="ways-band" id="ways">
     <div class="wrap">
-      {support.ways_title && <h2>{support.ways_title}</h2>}
+      <div class="ways-head">
+        {support.ways_title && <h2>{support.ways_title}</h2>}
+        <Sprig name="vine" class="ways-vine" />
+      </div>
       <ul class="ways">
         {(support.ways ?? []).filter(filled).map((w, i) => (
           <li class={`way way--${tones[i % tones.length]}`}>
@@ -149,6 +152,9 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   .ways-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .ways-head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .ways-head h2 { margin: 0; }
+  .ways-head :global(.ways-vine) { width: min(300px, 32%); color: var(--moss); flex-shrink: 0; }
   .ways { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2.5rem; }
   .way { padding: 1.1rem 0 1.4rem; border-top: 6px solid var(--tone); }
   .way--green { --tone: var(--green); }
@@ -173,6 +179,7 @@ const contactHref = settings.partner_form_url || (settings.email ? `mailto:${set
   }
   @media (max-width: 560px) {
     .ways { grid-template-columns: 1fr; }
+    .ways-head :global(.ways-vine) { display: none; }
     .model-frame :global(.model-flower) { right: -10px; }
     .model-frame { justify-self: start; }
   }

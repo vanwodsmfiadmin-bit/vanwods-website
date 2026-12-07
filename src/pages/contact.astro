@@ -3,6 +3,7 @@ import { filled } from '../lib/filled';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Ridge from '../components/Ridge.astro';
+import Sprig from '../components/Sprig.astro';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
 const branches = (branchesData.branches ?? []).filter(filled);
@@ -32,11 +33,14 @@ const branches = (branchesData.branches ?? []).filter(filled);
         </div>
       )}
     </div>
+    <Sprig name="hibiscus" class="contact-flower" />
   </section>
   <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="#fff" />
 </Layout>
 <style>
-  .sec { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .sec { position: relative; overflow: hidden; background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .sec :global(.contact-flower) { position: absolute; right: max(1.25rem, calc((100vw - var(--wrap)) / 2)); bottom: 1.5rem; width: 150px; color: var(--red); transform: rotate(14deg); }
+  @media (max-width: 620px) { .sec :global(.contact-flower) { width: 86px; bottom: .75rem; } .sec { padding-bottom: 7rem; } }
   .branches { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem; }
   .branches li { padding-top: 1rem; border-top: 6px solid var(--green); }
   .branches li:nth-child(4n+2) { border-color: var(--gold); }

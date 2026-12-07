@@ -63,7 +63,10 @@ const tones = ['green', 'gold', 'red', 'black'];
   </section>
   <section class="faq-band">
     <div class="wrap faq-wrap">
-      {join.faq_title && <h2>{join.faq_title}</h2>}
+      <div>
+        {join.faq_title && <h2>{join.faq_title}</h2>}
+        <Sprig name="pandanus" class="faq-plant" />
+      </div>
       <div class="faq">
         {(faq.questions ?? []).filter((q) => q?.question).map((q) => (
           <details><summary>{q.question}</summary>{q.answer && <p>{q.answer}</p>}</details>
@@ -120,6 +123,7 @@ const tones = ['green', 'gold', 'red', 'black'];
 
   .faq-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
   .faq-wrap { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .faq-wrap :global(.faq-plant) { width: 150px; margin-top: 1.5rem; color: var(--green); }
   .faq details { border-bottom: 1px solid var(--line); padding: .25rem 0; }
   .faq details:first-child { border-top: 1px solid var(--line); }
   .faq summary { cursor: pointer; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.2rem; padding: .9rem 2.25rem .9rem 0; position: relative; list-style: none; }
@@ -140,6 +144,7 @@ const tones = ['green', 'gold', 'red', 'black'];
   @media (max-width: 900px) {
     .foryou, .steps-grid, .faq-wrap, .talk { grid-template-columns: 1fr; }
     .steps-frame { max-width: 280px; }
+    .faq-wrap :global(.faq-plant) { display: none; }
     .steps-frame :global(.steps-photo) { aspect-ratio: 1; }
   }
   @media (max-width: 560px) {

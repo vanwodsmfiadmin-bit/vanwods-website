@@ -51,7 +51,9 @@ Two audiences, two paths:
 - Photos lead; illustration is minimal. The owner adds photos herself. Use `PhotoSlot` for every
   place a photo belongs (empty = calm tinted panel + one line plant; in `npm run dev` it also names
   the CMS field). Do not draw scenes (suns, islands built from shapes) – owner said they look "glued together".
-- Decoration = hand-drawn line plants only (`Sprig`: fern, taro, flower, cassava, vine), used sparingly.
+- Decoration = hand-drawn line plants only (`Sprig`: fern, taro, flower, cassava, vine, pandanus, hibiscus).
+  Owner chose a few more plants (2026-12-07): at most one per section, 2–3 per page, in text-only areas,
+  never over text or faces, line only in logo colours, smaller or hidden on phones.
 - Section joins = layered island ridgelines (`Ridge`). Owner likes sea, ridgelines, garden rows.
 - Type: Fraunces (SOFT axis 100) for headings – soft but strong, for a women's organisation;
   Noto Sans for body, buttons and menu.
@@ -59,6 +61,11 @@ Two audiences, two paths:
 - 1996 = start as a pilot project; 2001 = registered as an independent, member-owned NGO.
 - `/food-processing/` is for the facility opening in 2027 (producers and buyers). Staff turn on the
   menu link / home section in `food.json` (`show_in_menu`, `show_on_home`). Never show facility fees.
+
+## Design pass A (2026-12-07, chosen over a full-bleed 'poster' trial B kept on branch design-b)
+- One type scale (`--h2`, `--h3`, `--band-y` in global.css); do not set h2 sizes per page.
+- Header is sticky; on phones the join button stays beside the menu.
+- Focus ring uses `--focus` (black; yellow on dark green areas) so it is visible on every background.
 
 ## Design pass "less AI-made" (2026-12-05)
 - Base is white (`--paper` = #FFF), not cream. Warmth comes from solid logo-colour fields

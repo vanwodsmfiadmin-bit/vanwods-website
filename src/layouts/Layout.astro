@@ -4,6 +4,7 @@ import '../styles/global.css';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
 import { nav } from '../lib/nav';
+import Sprig from '../components/Sprig.astro';
 
 const { title = '', description = settings.tagline } = Astro.props;
 const pageTitle = title ? `${title} | ${settings.site_name}` : `${settings.site_name} – ${settings.tagline}`;
@@ -79,7 +80,10 @@ const year = new Date().getFullYear();
           </li>
         ))}
       </ul>
-      <p class="foot-small">© {year} {settings.footer_legal}</p>
+      <div class="foot-bottom">
+        <p class="foot-small">© {year} {settings.footer_legal}</p>
+        <Sprig name="vine" class="foot-vine" />
+      </div>
     </div>
   </footer>
 </body>
@@ -121,6 +125,9 @@ const year = new Date().getFullYear();
   .site-footer { background: var(--forest-deep); color: #E3E8D6; padding: 3.5rem 0 2rem; }
   .site-footer a { color: #fff; }
   .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: center; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .foot-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  .foot-bottom :global(.foot-vine) { width: 260px; color: var(--moss); flex-shrink: 0; }
+  @media (max-width: 620px) { .foot-bottom { flex-direction: column; align-items: flex-start; gap: 1rem; } .foot-bottom :global(.foot-vine) { width: 200px; } }
   .foot-name { font-family: var(--head); font-size: 1.5rem; color: #fff; margin: 0; }
   .foot-tag { margin: 0; }
   .foot-small { font-size: .9rem; opacity: .85; margin: .25rem 0 0; }
