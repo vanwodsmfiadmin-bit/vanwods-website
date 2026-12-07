@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
 export default defineConfig({
-  site: 'https://vanwods.vanwodsmfi-admin.workers.dev',
+  site: 'https://vanwods.vanwodsmfi.workers.dev',
   trailingSlash: 'always',
 });

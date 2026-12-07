@@ -100,6 +100,6 @@ critique them against this file, and fix before reporting back.
 `npm run build` must pass before you finish.
 
 ## Launch status
-- Live (not launched) at https://vanwods.vanwodsmfi-admin.workers.dev (Cloudflare Workers, `wrangler.jsonc`).
+- Live (not launched) at https://vanwods.vanwodsmfi.workers.dev (Cloudflare Workers, `wrangler.jsonc`).
 - `settings.json` → `hide_from_search: true` adds `noindex` to every page until launch. Owner turns it off on launch day.
 - Owner pushes with GitHub Desktop ("Push origin"). Before editing, `git pull` to pick up Pages CMS edits.
