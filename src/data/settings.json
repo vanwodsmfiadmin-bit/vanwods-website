@@ -3,7 +3,7 @@
   "site_name": "VANWODS Microfinance",
   "tagline": "Small loans that change lives in Vanuatu.",
   "notice_show": false,
-  "notice_text": "Our branches are closed for the Christmas holidays from 20 December to 6 January.",
+  "notice_text": "Our branches are closed for the Christmas holidays from 21 December to 3 January.",
   "stats": [
     {
       "value": "1996",
@@ -18,12 +18,12 @@
       "label": "In loans released to members"
     }
   ],
-  "email": "",
+  "email": "vanwods.admin@gmail.com",
   "phone": "",
   "cashier_hours": "Cashier services: Monday to Friday, 8:00 am – 12:00 pm",
   "member_form_url": "",
   "partner_form_url": "",
-  "facebook_url": "",
+  "facebook_url": "https://www.facebook.com/vanwodsmfi",
   "not_found_title": "We can't find that page",
   "not_found_text": "The link may be old or mistyped.",
   "not_found_home_button": "Go to the home page",
