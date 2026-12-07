@@ -1,9 +1,8 @@
 {
   "hero_title": "Start or grow your business with VANWODS",
   "hero_text": "Join a group of five in your community, save regularly, and borrow when you are ready. No collateral. Your group's trust is your guarantee.",
-  "hero_image": "",
-  "hero_image_alt": "",
-  "hero_image_position": "",
+  "hero_image": "/uploads/5c70cbdf-47db-4a70-8647-c06395b05c76.jpeg",
+  "hero_image_position": "left",
   "hero_button": "Talk to us",
   "hero_button_form": "Ask us to call you",
   "hero_button_loans": "See loans and savings",
@@ -31,10 +30,7 @@
     }
   ],
   "steps_title": "Five steps to become a member",
-  "steps_text": "",
-  "steps_image": "",
-  "steps_image_alt": "",
-  "steps_image_position": "",
+  "steps_image": "/uploads/dababa39-887a-46a9-9b62-4e73eb1f1ae0.jpeg",
   "steps": [
     {
       "title": "Talk to us",
