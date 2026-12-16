@@ -150,6 +150,10 @@ content:
       - name: contact_coming_soon
         label: Contact page – text when a branch has no details yet
         type: string
+      - name: branch_closed_label
+        label: Branches – note for a closed office
+        type: string
+        description: Shown next to an office that is switched to closed in "Branches", for example "Office closed for now".
       - name: contact_directions
         label: Contact page – directions button
         type: string
@@ -210,6 +214,11 @@ content:
           - name: map_url
             label: Google Maps link (optional)
             type: string
+          - name: closed
+            label: This office is closed for now
+            type: boolean
+            default: false
+            description: Turn ON while the office is closed. It is then shown in grey with the "closed" note (set the note in "Notice, numbers and contact"). Turn OFF when it opens again.
 
   # ---------- Pages ----------
   - name: home
@@ -560,6 +569,26 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: definition_title
+        label: What VANWODS means – heading
+        type: string
+      - name: definition
+        label: What VANWODS means – text
+        type: text
+        description: What the name VANWODS stands for, in one or two short sentences. Leave empty to hide this part.
+      - name: section_order
+        label: Order of the parts on the page
+        type: select
+        list: true
+        description: Drag the parts into the order you want, from top to bottom. A part you remove from this list is still shown, at the end. A part with no text is hidden.
+        options:
+          values:
+            - { value: definition, label: What VANWODS means }
+            - { value: values, label: Principles and values }
+            - { value: history, label: History and milestones }
+            - { value: mission, label: Mission }
+            - { value: wide_photo, label: Wide photo }
+            - { value: governance, label: Governance and Board of Trustees }
       - name: hero_image
         label: Top photo (optional)
         type: image
@@ -608,7 +637,7 @@ content:
         label: Mission
         type: text
       - name: wide_image
-        label: Wide photo under the mission (optional)
+        label: Wide photo (optional)
         type: image
         description: A wide landscape photo across the page, for example members together at an event.
       - name: wide_image_alt

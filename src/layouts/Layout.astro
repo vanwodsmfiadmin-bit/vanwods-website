@@ -73,12 +73,21 @@ const logo = settings.logo?.trim() || '/vanwods-logo.png';
       </div>
       <ul class="foot-branches">
         {branches.map((b) => (
-          <li>
+          <li class:list={[{ 'is-closed': b.closed }]}>
             {b.name && <p class="b-name">{b.name}</p>}
-            {b.address && <p>{b.address}</p>}
-            {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
-            {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
-            {!b.address && !b.phone && !b.email && b.island && <p class="foot-small">{b.island}</p>}
+            {b.closed ? (
+              <>
+                {b.island && <p>{b.island}</p>}
+                {settings.branch_closed_label && <p class="closed-note">{settings.branch_closed_label}</p>}
+              </>
+            ) : (
+              <>
+                {b.address && <p>{b.address}</p>}
+                {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
+                {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
+                {!b.address && !b.phone && !b.email && b.island && <p class="foot-small">{b.island}</p>}
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -137,5 +146,8 @@ const logo = settings.logo?.trim() || '/vanwods-logo.png';
   .foot-branches { list-style: none; padding: 2rem 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); font-size: .95rem; }
   .foot-branches p { margin: 0; }
   .foot-branches a { display: inline-block; padding: .35rem 0; }
+  /* A closed office is greyed out, with its note */
+  .foot-branches .is-closed, .foot-branches .is-closed .b-name { color: #A6B5AB; }
+  .closed-note { font-style: italic; }
   .b-name { font-family: var(--head); color: #fff; font-size: 1.1rem; }
 </style>

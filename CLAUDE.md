@@ -91,6 +91,11 @@ Two audiences, two paths:
   count (one row up to five), so keep layouts count-independent. The `icon` field is no longer rendered.
 - Every photo field `X` has a `X_position` select (CMS "Photo position", shared `photoPositions` options) that sets
   object-position via `src/lib/photoPosition.ts`. Pass `position` to `PhotoSlot`/`Img` for any new photo.
+- About page parts are ordered by staff (`about.json` → `section_order`, CMS "Order of the parts on the page");
+  parts missing from the list are appended, empty parts are skipped, white/sand alternate automatically.
+  "What VANWODS means" (`definition`) explains the name.
+- Branches have a `closed` switch: the office is greyed out with `settings.branch_closed_label` (footer, join, contact)
+  and its contact details are hidden.
 - Inner pages show breadcrumbs (`Breadcrumbs.astro`, in `PageHero`); names come from the menu in `src/lib/nav.ts`.
 - Staff can build extra pages in Pages CMS ("Extra pages", `src/content/pages/*.md`, route `src/pages/[page].astro`):
   top (title, intro, photo) + sections (heading, text, photo left/right, background white/sand/green, button).

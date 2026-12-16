@@ -85,9 +85,11 @@ const tones = ['green', 'gold', 'red', 'black'];
       </div>
       <ul class="branch-list">
         {branches.map((b) => (
-          <li>
+          <li class:list={[{ 'is-closed': b.closed }]}>
             {b.name && <p class="b-name">{b.name}</p>}
-            {(b.phone || b.island) && <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>}
+            {b.closed
+              ? settings.branch_closed_label && <p class="closed-note">{settings.branch_closed_label}</p>
+              : (b.phone || b.island) && <p>{b.phone ? <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> : b.island}</p>}
           </li>
         ))}
       </ul>
@@ -139,6 +141,8 @@ const tones = ['green', 'gold', 'red', 'black'];
   .branch-list li { padding: .9rem 0; border-top: 2px solid var(--ink); }
   .branch-list p { margin: 0; }
   .branch-list a { color: var(--ink); }
+  .branch-list .is-closed { color: #4A4835; border-top-style: dashed; border-top-color: #4A4835; }
+  .closed-note { font-style: italic; }
   .b-name { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.15rem; }
 
   @media (max-width: 900px) {

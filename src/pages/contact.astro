@@ -14,14 +14,20 @@ const branches = (branchesData.branches ?? []).filter(filled);
     <div class="wrap">
       <ul class="branches">
         {branches.map((b) => (
-          <li>
+          <li class:list={[{ 'is-closed': b.closed }]}>
             {b.name && <h2>{b.name}</h2>}
             {b.island && <p class="island">{b.island}</p>}
-            {b.address && <p>{b.address}</p>}
-            {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
-            {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
-            {!b.address && !b.phone && !b.email && settings.contact_coming_soon && <p class="soon">{settings.contact_coming_soon}</p>}
-            {b.map_url && settings.contact_directions && <a class="btn btn--forest" href={b.map_url}>{settings.contact_directions}</a>}
+            {b.closed ? (
+              settings.branch_closed_label && <p class="closed-note">{settings.branch_closed_label}</p>
+            ) : (
+              <>
+                {b.address && <p>{b.address}</p>}
+                {b.phone && <p><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>}
+                {b.email && <p><a href={`mailto:${b.email}`}>{b.email}</a></p>}
+                {!b.address && !b.phone && !b.email && settings.contact_coming_soon && <p class="soon">{settings.contact_coming_soon}</p>}
+                {b.map_url && settings.contact_directions && <a class="btn btn--forest" href={b.map_url}>{settings.contact_directions}</a>}
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -51,5 +57,8 @@ const branches = (branchesData.branches ?? []).filter(filled);
   .island { font-weight: 600; }
   .soon { color: var(--ink-soft); }
   .branches .btn { margin-top: .75rem; }
+  /* A closed office is greyed out (its colour bar too), with its note */
+  .branches li.is-closed { border-top-color: #C9CEC8; color: #5F6A63; }
+  .closed-note { font-style: italic; margin-top: .25rem !important; }
   .general { margin-top: 3rem; }
 </style>
