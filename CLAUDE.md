@@ -41,6 +41,7 @@ Two audiences, two paths:
     say where/how repayments are made. Keep copy general; ask the owner when unsure.
   - Member count "4,500+". Trustee names / branch contacts are filled in by staff later; empty fields must render gracefully (hide, not "undefined").
 - **The logo (`public/vanwods-logo.png`) has a white background → the header/logo area must stay white.**
+  Staff can replace it in Pages CMS (`settings.json` → `logo`, "Notice, numbers and contact"); empty = the standard file.
 - Accessibility: WCAG AA contrast, visible keyboard focus, `prefers-reduced-motion` respected,
   works at 360px wide, body text ≥ 16px.
 - Keep `public/_headers` (security headers / CSP). No third-party scripts or CDNs; fonts are self-hosted via @fontsource.

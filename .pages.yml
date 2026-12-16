@@ -77,6 +77,10 @@ content:
         label: Hide the website from Google and other search engines
         type: boolean
         description: Keep this ON while the website is being prepared. People with the link can still open it. Turn it OFF on launch day so people can find VANWODS on Google.
+      - name: logo
+        label: Logo (top left of every page)
+        type: image
+        description: Upload a new logo here to replace the VANWODS logo. Leave empty to use the standard VANWODS logo. Use a PNG or JPG that is wider than it is tall, with a white or see-through background (the top bar is always white). It is shown about 46 pixels high, so a picture about 400 pixels wide is enough.
       - name: notice_show
         label: Show a notice at the top of every page
         type: boolean

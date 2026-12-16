@@ -12,6 +12,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href.replace(/\/$/, '');
 const branches = (branchesData.branches ?? []).filter(filled);
 const year = new Date().getFullYear();
+// Staff can upload a new logo in the CMS; empty means the standard VANWODS logo.
+const logo = settings.logo?.trim() || '/vanwods-logo.png';
 ---
 <!doctype html>
 <html lang="en">
@@ -33,7 +35,7 @@ const year = new Date().getFullYear();
   <header class="site-header">
     <div class="wrap bar">
       <a href="/" class="brand" aria-label={`${settings.site_name} home`}>
-        <span class="brand-logo"><img src="/vanwods-logo.png" alt="" width="120" height="52" /></span>
+        <span class="brand-logo"><img src={logo} alt="" width="120" height="52" /></span>
       </a>
       <nav class="nav-desktop" aria-label="Main">
         <ul>
