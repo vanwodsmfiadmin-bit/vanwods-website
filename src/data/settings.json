@@ -1,8 +1,6 @@
 {
   "hide_from_search": true,
-  "logo": "",
-  "site_name": "VANWODS Microfinance",
-  "tagline": "Small loans that change lives in Vanuatu.",
+  "logo": "/uploads/vanwods logo-Photoroomのコピー - 編集済み.png",
   "notice_show": false,
   "notice_text": "Our branches are closed for the Christmas holidays from 21 December to 3 January.",
   "stats": [
@@ -15,20 +13,12 @@
       "label": "Members today"
     },
     {
-      "value": "",
       "label": "In loans released to members"
     }
   ],
-  "email": "vanwods.admin@gmail.com",
-  "phone": "",
   "cashier_hours": "Cashier services: Monday to Friday, 8:00 am – 12:00 pm",
-  "member_form_url": "",
-  "partner_form_url": "",
+  "email": "vanwods.admin@gmail.com",
   "facebook_url": "https://www.facebook.com/vanwodsmfi",
-  "not_found_title": "We can't find that page",
-  "not_found_text": "The link may be old or mistyped.",
-  "not_found_home_button": "Go to the home page",
-  "not_found_contact_button": "Contact us",
   "join_button_label": "Become a member",
   "footer_support_button": "Support or partner",
   "footer_legal": "VANWODS Microfinance Inc. A registered charitable organisation in Vanuatu.",
@@ -39,5 +29,11 @@
   "contact_coming_soon": "Contact details coming soon.",
   "branch_closed_label": "Office closed for now",
   "contact_directions": "Get directions",
-  "contact_general_title": "General enquiries"
+  "contact_general_title": "General enquiries",
+  "not_found_title": "We can't find that page",
+  "not_found_text": "The link may be old or mistyped.",
+  "not_found_home_button": "Go to the home page",
+  "not_found_contact_button": "Contact us",
+  "site_name": "VANWODS Microfinance",
+  "tagline": "Small loans that change lives in Vanuatu."
 }
