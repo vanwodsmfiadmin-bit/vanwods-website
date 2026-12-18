@@ -68,6 +68,70 @@ content:
         label: Full story
         type: rich-text
 
+  # ---------- Menu ----------
+  - name: menu
+    label: Menu
+    type: file
+    path: src/data/menu.json
+    fields:
+      - name: items
+        label: Menu items
+        description: The menu, from left to right (top to bottom on phones). Drag a row to move it. A row set to "In the dropdown of the main item above" is listed under the nearest main item above it, so to move a page to another dropdown, drag it below that main item. Add a row with the + button. The "Become a member" button always comes last and is not in this list.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label} ({level})"
+        fields:
+          - name: label
+            label: Name in the menu
+            type: string
+            description: Short, for example "Savings". For a main item with a dropdown, this is the word people click to open it. If empty, the name of the page is used.
+          - name: level
+            label: Where it goes
+            type: select
+            default: main
+            options:
+              values:
+                - { value: main, label: Main menu item }
+                - { value: under, label: In the dropdown of the main item above }
+          - name: page
+            label: Page
+            type: select
+            description: Choose a page of the website. For a main item that only opens a dropdown, you can leave this empty. "Every project" adds each project by itself, so new projects appear without changing the menu. Pages that are not ready yet (Other services without any services, the food processing facility while it is switched off) are left out automatically.
+            options:
+              values:
+                - { value: /about/, label: About us (Who we are) }
+                - { value: /about/new-chapter/, label: Our new chapter }
+                - { value: /about/partners/, label: Our partners }
+                - { value: /products/savings/, label: Savings }
+                - { value: /products/loans/, label: Loans }
+                - { value: /products/other-services/, label: Other services }
+                - { value: /projects/, label: All projects }
+                - { value: "auto:projects", label: Every project (automatic list) }
+                - { value: /projects/food-processing/, label: Food processing facility }
+                - { value: /news/, label: News }
+                - { value: /contact/, label: Contact }
+                - { value: /support/, label: Support us }
+                - { value: /join/, label: Become a member (join) }
+          - name: extra_page
+            label: Or one of your extra pages
+            type: reference
+            description: For a page you made under "Extra pages". Leave "Page" empty when you use this.
+            options:
+              collection: pages
+              label: "{title}"
+              search: title
+          - name: address
+            label: Or a web address
+            type: string
+            description: Only if the page is not in the lists above, for example /projects/solar-project/ or a full address starting with https://
+          - name: hidden
+            label: Hide for now
+            type: boolean
+            default: false
+            description: Turn on to take the item out of the menu without deleting it. Hiding a main item also hides everything in its dropdown.
+
   - name: settings
     label: Notice, numbers and contact
     type: file
@@ -140,56 +204,6 @@ content:
       - name: news_intro
         label: News page – text under the title
         type: text
-      - name: menu_order
-        label: Menu – order of the items
-        type: select
-        list: true
-        description: Drag the items into the order you want, from left to right (top to bottom on phones). An item you remove from this list is still shown, at the end. The "Become a member" button always comes last.
-        options:
-          values:
-            - { value: about, label: About us }
-            - { value: products, label: Products }
-            - { value: projects, label: Projects }
-            - { value: news, label: News }
-            - { value: contact, label: Contact }
-            - { value: extra, label: Extra pages shown on their own }
-            - { value: support, label: Support us }
-      - name: menu_about_order
-        label: Menu – order of the pages under "About us"
-        type: select
-        list: true
-        description: Drag into the order you want. Extra pages put under About us come after these. The order of projects is set on each project ("Position in the list").
-        options:
-          values:
-            - { value: main, label: Who we are }
-            - { value: chapter, label: Our new chapter }
-            - { value: partners, label: Our partners }
-      - name: menu_about
-        label: Menu – "About us"
-        type: string
-        description: Name of the menu item that opens Who we are, Our new chapter and Our partners.
-      - name: menu_about_main
-        label: Menu – first page under "About us"
-        type: string
-        description: For example "Who we are". It opens the main About us page.
-      - name: menu_projects
-        label: Menu – "Projects"
-        type: string
-        description: Name of the menu item that opens the list of projects.
-      - name: menu_projects_all
-        label: Menu – first page under "Projects"
-        type: string
-        description: For example "All projects". It opens the page with every project.
-      - name: menu_news
-        label: Menu – "News"
-        type: string
-      - name: menu_contact
-        label: Menu – "Contact"
-        type: string
-      - name: menu_support
-        label: Menu – "Support us"
-        type: string
-        description: The names of Loans, Savings, Our new chapter, Our partners and each project are set on their own pages.
       - name: breadcrumb_home
         label: Breadcrumbs – word for the home page
         type: string
@@ -451,25 +465,25 @@ content:
     path: src/data/products.json
     fields:
       - name: page_title
-        label: Menu name for this group
+        label: Name of this group
         type: string
-        description: For example "Products". In the menu it opens Loans, Savings and (when you add any) Other services. Each has its own page.
+        description: For example "Products". The menu itself is arranged under "Menu".
       - name: page_intro
         label: Short description for Google
         type: text
         description: Used by search engines when a page below has no text of its own. Not shown on the page.
       - name: order
-        label: Order of Savings, Loans and Other services
+        label: Order of Savings, Loans and Other services on the home page
         type: select
         list: true
-        description: Drag into the order you want. Used in the menu under Products and in "What we offer" on the home page. An item you remove from this list is still shown, at the end.
+        description: Drag into the order you want for "What we offer" on the home page. An item you remove from this list is still shown, at the end. The order in the menu is set under "Menu".
         options:
           values:
             - { value: savings, label: Savings }
             - { value: loans, label: Loans }
             - { value: other, label: Other services }
       - name: loans_title
-        label: Loans page – title (and name in the menu)
+        label: Loans page – title
         type: string
       - name: loans_text
         label: Loans page – text under the title
@@ -492,7 +506,7 @@ content:
         type: string
         description: Small link at the bottom of the Loans page, for example "See our savings".
       - name: savings_title
-        label: Savings page – title (and name in the menu)
+        label: Savings page – title
         type: string
       - name: savings_text
         label: Savings page – text under the title
@@ -580,9 +594,9 @@ content:
             summary: "{name}"
         fields: *productFields
       - name: other_title
-        label: Other services page – title (and name in the menu)
+        label: Other services page – title
         type: string
-        description: For example "Insurance" or "Other services". The page and its menu link only appear once you add at least one service below.
+        description: For example "Insurance" or "Other services". The page (and its menu link) only appear once you add at least one service below.
       - name: other_text
         label: Other services page – text under the title
         type: text
@@ -953,9 +967,9 @@ content:
     path: src/data/food.json
     fields:
       - name: show_in_menu
-        label: Show the page under "Projects" (menu and projects page)
+        label: Show the facility on the website (menu and projects page)
         type: boolean
-        description: Turn on when you are ready to show the facility. The page always exists at /projects/food-processing/.
+        description: Turn on when you are ready to show the facility. While off, it is left out of the menu and the projects page. Where it sits in the menu is set under "Menu".
       - name: show_on_home
         label: Show a short section about the facility on the home page
         type: boolean
@@ -1259,7 +1273,7 @@ content:
     path: src/content/pages
     filename: "{primary}.md"
     view:
-      fields: [title, show_in_menu, draft]
+      fields: [title, draft]
       primary: title
     fields:
       - name: title
@@ -1327,24 +1341,10 @@ content:
             label: Button link (optional)
             type: string
             description: A page on this site, for example /join/, or a full web address.
-      - name: show_in_menu
-        label: Show this page in the main menu
-        type: boolean
-        default: false
-      - name: menu_group
-        label: Where in the menu
-        type: select
-        description: Put the page on its own in the main menu, or under About us, Products or Projects.
-        options:
-          values:
-            - { value: top, label: On its own }
-            - { value: about, label: Under About us }
-            - { value: products, label: Under Products }
-            - { value: projects, label: Under Projects }
       - name: menu_label
-        label: Name in the menu
+        label: Short name (optional)
         type: string
-        description: Short, for example "Insurance". If empty, the page title is used.
+        description: Short, for example "Insurance". Used in breadcrumbs, and in the menu when the menu item has no name. If empty, the page title is used. To put the page in the menu, add it under "Menu".
       - name: draft
         label: Hide this page (draft)
         type: boolean
@@ -1358,9 +1358,9 @@ content:
     path: src/data/chapter.json
     fields:
       - name: menu_label
-        label: Name in the menu (under About us)
+        label: Short name of the page
         type: string
-        description: For example "Our new chapter". The page is at /about/new-chapter/.
+        description: For example "Our new chapter". Used in breadcrumbs, and in the menu when the menu item has no name. The page is at /about/new-chapter/.
       - name: page_title
         label: Page title
         type: string
@@ -1456,9 +1456,9 @@ content:
     path: src/data/partners.json
     fields:
       - name: menu_label
-        label: Name in the menu (under About us)
+        label: Short name of the page
         type: string
-        description: For example "Our partners". The page is at /about/partners/. Add and edit the partners themselves under "Partners".
+        description: For example "Our partners". Used in breadcrumbs, and in the menu when the menu item has no name. The page is at /about/partners/. Add and edit the partners themselves under "Partners".
       - name: page_title
         label: Page title
         type: string
@@ -1588,9 +1588,9 @@ content:
         required: true
         description: The web address is made from this name when you first save, for example "Solar Project" becomes /projects/solar-project/. The food processing facility has its own page (see "Projects – Food processing facility").
       - name: menu_label
-        label: Name in the menu (optional)
+        label: Short name (optional)
         type: string
-        description: Short. If empty, the project name is used.
+        description: Used in the menu ("Every project") and in breadcrumbs. If empty, the project name is used.
       - name: status
         label: Status (small yellow label, optional)
         type: string

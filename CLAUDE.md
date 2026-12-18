@@ -142,8 +142,15 @@ critique them against this file, and fix before reporting back.
     One template: `src/pages/products/[kind].astro`. `products.page_title` = the menu name "Products".
   - **Projects ▾** All projects `/projects/` (`projects.json`) · each project (collection `src/content/projects`) · Food processing
     `/projects/food-processing/` (when `food.show_in_menu`).
-  - News, Contact, Support us. Menu names in `settings.json` (`menu_*`). Order of top-level items `settings.menu_order`,
-    pages under About `settings.menu_about_order`, products `products.order` (draggable lists; missing keys go last, `src/lib/order.ts`). Extra pages choose `menu_group` (top/about/products/projects).
+  - News, Contact, Support us.
+  - **The whole menu is one staff-arranged list** (owner, 2026-12-18): `src/data/menu.json` → `items`, CMS "Menu". Each row:
+    `label`, `level` (`main` / `under` = in the dropdown of the main item above, so dragging moves pages between dropdowns),
+    `page` (built-in page select, or `auto:projects` = every project), `extra_page` (reference to Extra pages), `address`, `hidden`.
+    Links to pages that are not ready drop out automatically (Other services without items, food while `food.show_in_menu` is off,
+    draft extra pages). Never hard-code menu items or their order in `nav.ts`; a new built-in page needs a `builtIn` entry in
+    `nav.ts` and a `page` option in `.pages.yml`. Pages not in the menu get breadcrumbs from the page one level up.
+    `products.order` now only orders home "What we offer". Old keys `settings.menu_*`, `menu_order`, `menu_about_order`
+    and the extra-page `show_in_menu` / `menu_group` are no longer used (kept in the data, removed from the CMS).
 - Old addresses redirect (astro.config `redirects`): `/loans-savings/`, `/products/`, `/food-processing/`.
 - **Recovery is not a top-level menu item** (would read as a crisis to members). The rebuilding story is "Our new chapter" under About,
   forward-looking; details of buildings/projects live on project pages (story there, details here – avoid duplication).
