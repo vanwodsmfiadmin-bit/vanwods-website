@@ -32,7 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 108px; }
 @media (max-width: 960px) { html { scroll-padding-top: 76px; } }
 body {
   margin: 0;

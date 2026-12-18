@@ -80,7 +80,7 @@ content:
       - name: logo
         label: Logo (top left of every page)
         type: image
-        description: Upload a new logo here to replace the VANWODS logo. Leave empty to use the standard VANWODS logo. Use a PNG or JPG that is wider than it is tall, with a white or see-through background (the top bar is always white). It is shown about 46 pixels high, so a picture about 400 pixels wide is enough.
+        description: Upload a new logo here to replace the VANWODS logo. Leave empty to use the standard VANWODS logo. Use a PNG or JPG that is wider than it is tall, with a white or see-through background (the top bar is always white). Name the file with plain English letters and no spaces before uploading (for example vanwods-logo.png). It is shown about 66 pixels high on computers, so use a picture at least 140 pixels tall (about 400–600 pixels wide) so it stays sharp.
       - name: notice_show
         label: Show a notice at the top of every page
         type: boolean
