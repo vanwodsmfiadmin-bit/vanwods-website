@@ -86,5 +86,10 @@
   "other_hero_image_alt": "",
   "other_hero_image_position": "",
   "loans_other_link": "See our savings",
-  "savings_other_link": "See our loans"
+  "savings_other_link": "See our loans",
+  "order": [
+    "savings",
+    "loans",
+    "other"
+  ]
 }

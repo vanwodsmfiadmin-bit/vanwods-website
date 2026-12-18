@@ -6,6 +6,7 @@ import partners from '../data/partners.json';
 import projects from '../data/projects.json';
 import { extraPages } from './extraPages';
 import { projectList } from './projects';
+import { inOrder } from './order';
 
 // Main menu. Some items open a small list of pages underneath (About us, Products, Projects).
 // The breadcrumbs reuse these names so both always match. All names are edited in Pages CMS.
@@ -23,32 +24,39 @@ const group = (label: string, href: string | undefined, children: Link[]): NavIt
   return label && c.length ? [{ label, href, children: c }] : [];
 };
 
-export const nav: NavItem[] = [
-  ...group(settings.menu_about || 'About us', '/about/', [
-    { href: '/about/', label: settings.menu_about_main || settings.menu_about || 'About us' },
-    { href: '/about/new-chapter/', label: chapter.menu_label },
-    { href: '/about/partners/', label: partners.menu_label },
+// The order of the menu items, of the pages under About us, and of Products is chosen in Pages CMS.
+const parts = (list: { key: string; items: () => any[] }[], chosen: unknown) => inOrder(list, chosen).flatMap((p) => p.items());
+const st: any = settings;
+const pr: any = products;
+
+export const nav: NavItem[] = parts([
+  { key: 'about', items: () => group(settings.menu_about || 'About us', '/about/', [
+    ...parts([
+      { key: 'main', items: () => [{ href: '/about/', label: settings.menu_about_main || settings.menu_about || 'About us' }] },
+      { key: 'chapter', items: () => [{ href: '/about/new-chapter/', label: chapter.menu_label }] },
+      { key: 'partners', items: () => [{ href: '/about/partners/', label: partners.menu_label }] },
+    ], st.menu_about_order),
     ...extraIn('about'),
-  ]),
-  ...group(products.page_title || 'Products', undefined, [
-    { href: '/products/loans/', label: (products.loans ?? []).length ? products.loans_title : '' },
-    { href: '/products/savings/', label: (products.savings ?? []).length ? products.savings_title : '' },
-    { href: '/products/other-services/', label: hasOther ? products.other_title : '' },
+  ]) },
+  { key: 'products', items: () => group(products.page_title || 'Products', undefined, [
+    ...parts([
+      { key: 'loans', items: () => [{ href: '/products/loans/', label: (products.loans ?? []).length ? products.loans_title : '' }] },
+      { key: 'savings', items: () => [{ href: '/products/savings/', label: (products.savings ?? []).length ? products.savings_title : '' }] },
+      { key: 'other', items: () => [{ href: '/products/other-services/', label: hasOther ? products.other_title : '' }] },
+    ], pr.order),
     ...extraIn('products'),
-  ]),
-  ...group(settings.menu_projects || 'Projects', '/projects/', [
+  ]) },
+  { key: 'projects', items: () => group(settings.menu_projects || 'Projects', '/projects/', [
     { href: '/projects/', label: settings.menu_projects_all || projects.page_title },
     ...projectList.map((p) => ({ href: `/projects/${p.slug}/`, label: p.menu_label || p.title! })),
     ...(food.show_in_menu ? [{ href: '/projects/food-processing/', label: food.menu_label || 'Food processing' }] : []),
     ...extraIn('projects'),
-  ]),
-  ...keep([
-    { href: '/news/', label: settings.menu_news || 'News' },
-    { href: '/contact/', label: settings.menu_contact || 'Contact' },
-    ...extraIn('top'),
-    { href: '/support/', label: settings.menu_support || 'Support us' },
-  ]),
-];
+  ]) },
+  { key: 'news', items: () => keep([{ href: '/news/', label: settings.menu_news || 'News' }]) },
+  { key: 'contact', items: () => keep([{ href: '/contact/', label: settings.menu_contact || 'Contact' }]) },
+  { key: 'extra', items: () => extraIn('top') },
+  { key: 'support', items: () => keep([{ href: '/support/', label: settings.menu_support || 'Support us' }]) },
+], st.menu_order);
 
 // Pages that are not in the menu but still need a name in the breadcrumbs.
 const extra: Record<string, { label: string; parent?: NavItem }> = {

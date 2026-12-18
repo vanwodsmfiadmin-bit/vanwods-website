@@ -140,6 +140,30 @@ content:
       - name: news_intro
         label: News page – text under the title
         type: text
+      - name: menu_order
+        label: Menu – order of the items
+        type: select
+        list: true
+        description: Drag the items into the order you want, from left to right (top to bottom on phones). An item you remove from this list is still shown, at the end. The "Become a member" button always comes last.
+        options:
+          values:
+            - { value: about, label: About us }
+            - { value: products, label: Products }
+            - { value: projects, label: Projects }
+            - { value: news, label: News }
+            - { value: contact, label: Contact }
+            - { value: extra, label: Extra pages shown on their own }
+            - { value: support, label: Support us }
+      - name: menu_about_order
+        label: Menu – order of the pages under "About us"
+        type: select
+        list: true
+        description: Drag into the order you want. Extra pages put under About us come after these. The order of projects is set on each project ("Position in the list").
+        options:
+          values:
+            - { value: main, label: Who we are }
+            - { value: chapter, label: Our new chapter }
+            - { value: partners, label: Our partners }
       - name: menu_about
         label: Menu – "About us"
         type: string
@@ -434,6 +458,16 @@ content:
         label: Short description for Google
         type: text
         description: Used by search engines when a page below has no text of its own. Not shown on the page.
+      - name: order
+        label: Order of Savings, Loans and Other services
+        type: select
+        list: true
+        description: Drag into the order you want. Used in the menu under Products and in "What we offer" on the home page. An item you remove from this list is still shown, at the end.
+        options:
+          values:
+            - { value: savings, label: Savings }
+            - { value: loans, label: Loans }
+            - { value: other, label: Other services }
       - name: loans_title
         label: Loans page – title (and name in the menu)
         type: string

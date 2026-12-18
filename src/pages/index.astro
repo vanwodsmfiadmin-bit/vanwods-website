@@ -11,6 +11,7 @@ import settings from '../data/settings.json';
 import products from '../data/products.json';
 import food from '../data/food.json';
 import { getCollection } from 'astro:content';
+import { inOrder } from '../lib/order';
 
 const news = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -19,12 +20,12 @@ const stories = await getCollection('stories', ({ data }) => data.consent);
 const story = stories[0];
 const stats = (settings.stats ?? []).filter((s) => s?.value);
 const points = (home.why_points ?? []).filter(Boolean);
-// What we offer: the kinds of service only. Product names live on the Loans and savings page.
-const offers = [
-  { title: products.loans_title, text: products.loans_text, href: '/products/loans/', show: (products.loans ?? []).length > 0 },
-  { title: products.savings_title, text: products.savings_text, href: '/products/savings/', show: (products.savings ?? []).length > 0 },
-  { title: products.other_title, text: products.other_text, href: '/products/other-services/', show: (products.other ?? []).length > 0 },
-].filter((o) => o.show && o.title);
+// What we offer: the kinds of service only, in the order chosen in the CMS (Products › Order). Product names live on the product pages.
+const offers = inOrder([
+  { key: 'loans', title: products.loans_title, text: products.loans_text, href: '/products/loans/', show: (products.loans ?? []).length > 0 },
+  { key: 'savings', title: products.savings_title, text: products.savings_text, href: '/products/savings/', show: (products.savings ?? []).length > 0 },
+  { key: 'other', title: products.other_title, text: products.other_text, href: '/products/other-services/', show: (products.other ?? []).length > 0 },
+], (products as any).order).filter((o) => o.show && o.title);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Layout>

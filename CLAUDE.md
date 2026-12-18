@@ -58,7 +58,8 @@ Two audiences, two paths:
 - Section joins = layered island ridgelines (`Ridge`). Owner likes sea, ridgelines, garden rows.
 - Type: Fraunces (SOFT axis 100) for headings – soft but strong, for a women's organisation;
   Noto Sans for body, buttons and menu.
-- Loans are the main offer; savings come second.
+- Savings come first, then loans (owner, 2026-12-18). The order is staff-chosen: `products.order` (menu under Products and
+  home "What we offer"). Never hard-code the order.
 - 1996 = start as a pilot project; 2001 = registered as an independent, member-owned NGO.
 - `/food-processing/` is for the facility opening in 2027 (producers and buyers). Staff turn on the
   menu link / home section in `food.json` (`show_in_menu`, `show_on_home`). Never show facility fees.
@@ -141,7 +142,8 @@ critique them against this file, and fix before reporting back.
     One template: `src/pages/products/[kind].astro`. `products.page_title` = the menu name "Products".
   - **Projects ▾** All projects `/projects/` (`projects.json`) · each project (collection `src/content/projects`) · Food processing
     `/projects/food-processing/` (when `food.show_in_menu`).
-  - News, Contact, Support us. Menu names in `settings.json` (`menu_*`). Extra pages choose `menu_group` (top/about/products/projects).
+  - News, Contact, Support us. Menu names in `settings.json` (`menu_*`). Order of top-level items `settings.menu_order`,
+    pages under About `settings.menu_about_order`, products `products.order` (draggable lists; missing keys go last, `src/lib/order.ts`). Extra pages choose `menu_group` (top/about/products/projects).
 - Old addresses redirect (astro.config `redirects`): `/loans-savings/`, `/products/`, `/food-processing/`.
 - **Recovery is not a top-level menu item** (would read as a crisis to members). The rebuilding story is "Our new chapter" under About,
   forward-looking; details of buildings/projects live on project pages (story there, details here – avoid duplication).

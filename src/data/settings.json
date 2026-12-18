@@ -42,5 +42,19 @@
   "menu_projects_all": "All projects",
   "menu_news": "News",
   "menu_contact": "Contact",
-  "menu_support": "Support us"
+  "menu_support": "Support us",
+  "menu_order": [
+    "about",
+    "products",
+    "projects",
+    "news",
+    "contact",
+    "extra",
+    "support"
+  ],
+  "menu_about_order": [
+    "main",
+    "chapter",
+    "partners"
+  ]
 }
