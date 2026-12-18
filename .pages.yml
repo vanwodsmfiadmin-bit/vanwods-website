@@ -320,6 +320,11 @@ content:
         label: Top button for supporters
         type: string
         description: Short, for example "Support our work".
+      - name: logo_show
+        label: Show the logo under the big top photo
+        type: boolean
+        default: true
+        description: Shows the VANWODS logo on white just under the top of the home page, beside the numbers. The logo itself is changed under "Notice, numbers and contact".
       - name: paths_title
         label: Title above the two choices
         type: string

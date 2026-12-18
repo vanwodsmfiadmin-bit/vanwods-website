@@ -1,10 +1,10 @@
 ---
-import fs from 'node:fs';
 import { filled } from '../lib/filled';
 import '../styles/global.css';
 import settings from '../data/settings.json';
 import branchesData from '../data/branches.json';
 import { nav } from '../lib/nav';
+import { logoSrc } from '../lib/logo';
 import Sprig from '../components/Sprig.astro';
 
 const { title = '', description = settings.tagline } = Astro.props;
@@ -14,11 +14,7 @@ const isCurrent = (href: string) => path === href.replace(/\/$/, '');
 const branches = (branchesData.branches ?? []).filter(filled);
 const year = new Date().getFullYear();
 
-// Staff can upload a new logo in the CMS; empty means the standard VANWODS logo.
-// If the uploaded file cannot be found (for example a name with special characters), fall back to the standard logo.
-const uploaded = settings.logo?.trim() ?? '';
-const logo = uploaded && [uploaded, uploaded.normalize('NFC'), uploaded.normalize('NFD')].some((u) => fs.existsSync('public' + u))
-  ? uploaded : '/vanwods-logo.png';
+const logo = logoSrc;
 ---
 <!doctype html>
 <html lang="en">

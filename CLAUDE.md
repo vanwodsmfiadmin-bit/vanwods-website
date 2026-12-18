@@ -42,6 +42,8 @@ Two audiences, two paths:
   - Member count "4,500+". Trustee names / branch contacts are filled in by staff later; empty fields must render gracefully (hide, not "undefined").
 - **The logo (`public/vanwods-logo.png`) has a white background → the header/logo area must stay white.**
   Staff can replace it in Pages CMS (`settings.json` → `logo`, "Notice, numbers and contact"); empty = the standard file.
+  Use `logoSrc` from `src/lib/logo.ts`. Never put the logo on green/photos (white box). Home shows it on white under the top
+  (`home.logo_show`, beside the numbers, with a hibiscus). Owner wants a Pacific/Vanuatu feel (tropical flowers) and no "VANWODS" text in the tab icon.
 - Accessibility: WCAG AA contrast, visible keyboard focus, `prefers-reduced-motion` respected,
   works at 360px wide, body text ≥ 16px.
 - Keep `public/_headers` (security headers / CSP). No third-party scripts or CDNs; fonts are self-hosted via @fontsource.

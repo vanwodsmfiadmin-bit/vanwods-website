@@ -12,6 +12,7 @@ import products from '../data/products.json';
 import food from '../data/food.json';
 import { getCollection } from 'astro:content';
 import { inOrder } from '../lib/order';
+import { logoSrc } from '../lib/logo';
 
 const news = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -47,11 +48,22 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     <Ridge class="hero-ridge" to="#fff" back="var(--moss)" mid="var(--green)" />
   </section>
 
-  {stats.length > 0 && (
-    <section class="facts" aria-label="VANWODS in numbers">
-      <ul class="wrap facts-list">
-        {stats.map((s) => (<li>{s.label && <span class="fact-label">{s.label}</span>} {s.value && <span class="fact-value">{s.value}</span>}</li>))}
-      </ul>
+  <!-- Under the top: the VANWODS logo on white (it has a white background), then the numbers -->
+  {(home.logo_show || stats.length > 0) && (
+    <section class="facts" aria-label={settings.site_name || 'VANWODS'}>
+      <div class="wrap facts-row">
+        {home.logo_show && (
+          <div class="home-logo">
+            <Sprig name="hibiscus" class="logo-flower" />
+            <img src={logoSrc} alt={settings.site_name || 'VANWODS Microfinance'} width="255" height="97" />
+          </div>
+        )}
+        {stats.length > 0 && (
+          <ul class="facts-list">
+            {stats.map((s) => (<li>{s.label && <span class="fact-label">{s.label}</span>} {s.value && <span class="fact-value">{s.value}</span>}</li>))}
+          </ul>
+        )}
+      </div>
     </section>
   )}
 
@@ -190,11 +202,18 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     .hero-media :global(.hero-taro) { left: auto; right: 12px; top: auto; bottom: -26px; width: 78px; transform: rotate(16deg); }
     .hero-copy { padding: 2.5rem 1.25rem calc(56px + 2.5rem); }
     .hero h1 { font-size: clamp(2.3rem, 10vw, 3rem); }
+    .home-logo { padding-left: 46px; }
+    .home-logo img { height: 66px; }
+    .home-logo :global(.logo-flower) { width: 48px; left: -4px; }
     .hero-text { font-size: 1.05rem; }
   }
 
   /* Numbers: one quiet line, not a banner */
   .facts { background: #fff; }
+  .facts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem clamp(2.5rem, 6vw, 5rem); }
+  .home-logo { position: relative; padding-left: 58px; }
+  .home-logo img { display: block; height: 92px; width: auto; }
+  .home-logo :global(.logo-flower) { position: absolute; left: -6px; top: 50%; width: 62px; transform: translateY(-50%) rotate(-12deg); color: var(--green); }
   .facts-list { list-style: none; margin-block: 0; padding: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem 3rem; }
   .facts-list li { display: flex; flex-direction: column; gap: .3rem; }
   .fact-value { font-family: var(--head); font-weight: 650; font-variation-settings: 'SOFT' 100; font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1; color: var(--green); }
