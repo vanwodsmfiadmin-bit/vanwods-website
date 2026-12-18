@@ -1,0 +1,64 @@
+---
+// Our partners: every partner from Pages CMS ("Partners"), with the projects they work on with us.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PartnerList from '../../components/PartnerList.astro';
+import Ridge from '../../components/Ridge.astro';
+import Sprig from '../../components/Sprig.astro';
+import pd from '../../data/partners.json';
+import { getPartners, pickPartners } from '../../lib/partners';
+import { getCollection } from 'astro:content';
+import { slugFromFile, reservedProjects } from '../../lib/projects';
+const all = await getPartners();
+// The projects each partner works on with VANWODS (chosen on each project in Pages CMS).
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .map((e) => ({ slug: slugFromFile(e.filePath ?? e.id), ...e.data }))
+  .filter((e) => !reservedProjects.includes(e.slug));
+const partners = all.map((p) => ({
+  ...p,
+  projects: projects
+    .filter((pr) => pickPartners(all, pr.partners).includes(p))
+    .map((pr) => ({ href: `/projects/${pr.slug}/`, label: pr.menu_label || pr.title })),
+}));
+---
+<Layout title={pd.page_title} description={pd.intro}>
+  <PageHero
+    title={pd.page_title}
+    intro={pd.intro}
+    image={pd.hero_image}
+    image_alt={pd.hero_image_alt}
+    image_position={pd.hero_image_position}
+    label="Our partners › Top photo"
+    sprig="fern"
+  />
+  {partners.length > 0 && (
+    <section class="list-band">
+      <div class="wrap">
+        {pd.list_title && <h2>{pd.list_title}</h2>}
+        <PartnerList partners={partners} visit={pd.visit_link} projectsLabel={pd.projects_label} />
+      </div>
+    </section>
+  )}
+  {(pd.closing_title || pd.closing_text) && (
+    <section class="closing-band">
+      <div class="wrap closing">
+        {pd.closing_title && <h2>{pd.closing_title}</h2>}
+        {pd.closing_text && <p>{pd.closing_text}</p>}
+        {pd.closing_button && <a class="btn btn--forest" href="/support/#ways">{pd.closing_button}</a>}
+        <Sprig name="hibiscus" class="closing-plant" />
+      </div>
+    </section>
+  )}
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={pd.closing_title || pd.closing_text ? 'var(--sand)' : '#fff'} />
+</Layout>
+
+<style>
+  .list-band { background: #fff; padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem); }
+  .list-band h2 { margin-bottom: 2rem; }
+  .closing-band { background: var(--sand); padding: clamp(2.5rem, 5vw, 4rem) 0; }
+  .closing { position: relative; }
+  .closing h2 { font-size: var(--h3); max-width: 24ch; }
+  .closing p { max-width: 52ch; font-size: 1.08rem; }
+  .closing :global(.closing-plant) { position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(-10deg); width: 120px; color: var(--red); }
+  @media (max-width: 760px) { .closing :global(.closing-plant) { display: none; } }
+</style>

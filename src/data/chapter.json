@@ -1,0 +1,58 @@
+{
+  "menu_label": "Our new chapter",
+  "page_title": "A new chapter for VANWODS",
+  "intro": "Fire, cyclones and an earthquake hit our offices and our members hard. We are rebuilding VANWODS as a stronger, better-run institution that members and partners can count on.",
+  "hero_image": "",
+  "hero_image_alt": "",
+  "hero_image_position": "",
+  "story_title": "Where we are now",
+  "story_text": "Like many families in Vanuatu, VANWODS has been through hard years. Offices were damaged, records were lost and many members had to rebuild their homes and businesses.\n\nWe did not stop. With the support of our partners we are renewing how VANWODS is run, from planning and finance to the buildings we work in.",
+  "steps_title": "How we are rebuilding",
+  "steps": [
+    {
+      "title": "Hard years",
+      "text": "A fire, cyclones and an earthquake damaged our offices and set back many of our members.",
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "link_label": "",
+      "link": ""
+    },
+    {
+      "title": "A clear plan",
+      "text": "With support from the Asian Development Bank (ADB), VANWODS has made a new Strategic Plan for how we are run and how we serve members.",
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "link_label": "",
+      "link": ""
+    },
+    {
+      "title": "New buildings",
+      "text": "With a GGP grant from the Government of Japan, VANWODS is building a new office and a food processing facility.",
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "link_label": "About the food processing facility",
+      "link": "/projects/food-processing/"
+    },
+    {
+      "title": "What comes next",
+      "text": "Stronger services for members, and projects that open new ways for women to earn an income.",
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "link_label": "See our projects",
+      "link": "/projects/"
+    }
+  ],
+  "closing_title": "Be part of the new VANWODS",
+  "closing_text": "Join as a member, or talk to us about working together.",
+  "closing_button_join": "Become a member",
+  "closing_button_support": "Support or partner",
+  "short_title": "A new chapter for VANWODS",
+  "short_text": "After fire, cyclones and an earthquake, we are rebuilding VANWODS as a stronger institution, with a new Strategic Plan and new buildings.",
+  "short_button": "Read our story",
+  "show_on_home": true,
+  "show_on_support": true
+}

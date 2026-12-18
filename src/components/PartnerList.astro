@@ -1,0 +1,48 @@
+---
+// Partner organisations: logo (or the name in type when there is no logo), short text and link.
+// `compact` shows only the logos/names in a row (Support page).
+import Img from './Img.astro';
+const { partners = [], compact = false, visit = '', projectsLabel = '', class: cls = '' } = Astro.props;
+const ext = (href: string) => /^https?:/.test(href);
+---
+{partners.length > 0 && (
+  <ul class:list={['partners', { 'partners--compact': compact }, cls]}>
+    {partners.map((p: any) => (
+      <li class="partner">
+        <div class="p-mark">
+          {p.logo ? <Img src={p.logo} alt={p.name} class="p-logo" /> : <span class="p-name-mark">{p.name}</span>}
+        </div>
+        {!compact && (
+          <div class="p-body">
+            {p.logo && <h3 class="p-name">{p.name}</h3>}
+            {p.text && <p>{p.text}</p>}
+            {(p.projects ?? []).length > 0 && (
+              <p class="p-projects">
+                {projectsLabel && <strong>{projectsLabel} </strong>}
+                {p.projects.map((pr: any, i: number) => <>{i > 0 && ', '}<a href={pr.href}>{pr.label}</a></>)}
+              </p>
+            )}
+            {p.link && visit && (
+              <p class="p-link"><a href={p.link} {...(ext(p.link) ? { rel: 'noopener', target: '_blank' } : {})}>{visit}<span class="sr-only"> – {p.name}</span></a></p>
+            )}
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem 2.5rem; }
+  .partner { border-top: 3px solid var(--green); padding-top: 1.1rem; }
+  .p-mark { min-height: 72px; display: flex; align-items: center; }
+  .p-mark :global(.p-logo) { max-height: 72px; max-width: 220px; width: auto; height: auto; object-fit: contain; }
+  .p-name-mark { font-family: var(--head); font-size: 1.35rem; line-height: 1.25; }
+  .p-name { font-size: 1.2rem; margin: .9rem 0 .3rem; }
+  .p-body p { margin: .5rem 0 0; }
+  .p-projects a { color: var(--forest); text-underline-offset: 3px; }
+  .p-link a { color: var(--forest); font-weight: 600; text-underline-offset: 4px; }
+  .partners--compact { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem 2rem; align-items: center; }
+  .partners--compact .partner { border-top: 0; padding: 0; }
+  .partners--compact .p-name-mark { font-size: 1.15rem; }
+</style>

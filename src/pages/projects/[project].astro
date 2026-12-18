@@ -1,0 +1,54 @@
+---
+// One project page, built by staff in Pages CMS ("Projects"): top, sections, then its partners.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Sections from '../../components/Sections.astro';
+import PartnerList from '../../components/PartnerList.astro';
+import Ridge from '../../components/Ridge.astro';
+import projectsData from '../../data/projects.json';
+import partnersData from '../../data/partners.json';
+import { getCollection } from 'astro:content';
+import { slugFromFile, reservedProjects } from '../../lib/projects';
+import { getPartners, pickPartners } from '../../lib/partners';
+import { usedSections, lastBg } from '../../lib/sections';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => !data.draft);
+  return entries
+    .map((entry) => ({ entry, project: slugFromFile(entry.filePath ?? entry.id) }))
+    .filter(({ project }) => project && !reservedProjects.includes(project))
+    .map(({ entry, project }) => ({ params: { project }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const sections = usedSections(d.sections);
+const partners = pickPartners(await getPartners(), d.partners);
+const end = partners.length ? '#fff' : lastBg(sections);
+---
+<Layout title={d.menu_label || d.title} description={d.summary || d.intro}>
+  <PageHero
+    title={d.title}
+    intro={d.intro}
+    kicker={d.status}
+    image={d.hero_image}
+    image_alt={d.hero_image_alt}
+    image_position={d.hero_image_position}
+    label={`Projects › ${d.title} › Top photo`}
+    sprig="taro"
+  />
+  <Sections sections={sections} />
+  {partners.length > 0 && (
+    <section class="partners-band">
+      <div class="wrap">
+        {projectsData.partners_title && <h2>{projectsData.partners_title}</h2>}
+        <PartnerList partners={partners} visit={partnersData.visit_link} />
+      </div>
+    </section>
+  )}
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={end} />
+</Layout>
+
+<style>
+  .partners-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .partners-band h2 { font-size: var(--h3); margin-bottom: 1.75rem; }
+</style>

@@ -35,5 +35,12 @@
   "not_found_home_button": "Go to the home page",
   "not_found_contact_button": "Contact us",
   "site_name": "VANWODS Microfinance",
-  "tagline": "Small loans that change lives in Vanuatu."
+  "tagline": "Small loans that change lives in Vanuatu.",
+  "menu_about": "About us",
+  "menu_about_main": "Who we are",
+  "menu_projects": "Projects",
+  "menu_projects_all": "All projects",
+  "menu_news": "News",
+  "menu_contact": "Contact",
+  "menu_support": "Support us"
 }

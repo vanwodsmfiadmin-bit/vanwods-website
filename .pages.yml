@@ -140,6 +140,32 @@ content:
       - name: news_intro
         label: News page – text under the title
         type: text
+      - name: menu_about
+        label: Menu – "About us"
+        type: string
+        description: Name of the menu item that opens Who we are, Our new chapter and Our partners.
+      - name: menu_about_main
+        label: Menu – first page under "About us"
+        type: string
+        description: For example "Who we are". It opens the main About us page.
+      - name: menu_projects
+        label: Menu – "Projects"
+        type: string
+        description: Name of the menu item that opens the list of projects.
+      - name: menu_projects_all
+        label: Menu – first page under "Projects"
+        type: string
+        description: For example "All projects". It opens the page with every project.
+      - name: menu_news
+        label: Menu – "News"
+        type: string
+      - name: menu_contact
+        label: Menu – "Contact"
+        type: string
+      - name: menu_support
+        label: Menu – "Support us"
+        type: string
+        description: The names of Loans, Savings, Our new chapter, Our partners and each project are set on their own pages.
       - name: breadcrumb_home
         label: Breadcrumbs – word for the home page
         type: string
@@ -396,40 +422,62 @@ content:
         description: The story is only shown when this is turned on.
 
   - name: products
-    label: Loans and savings
+    label: Products (Loans, Savings, Other services)
     type: file
     path: src/data/products.json
     fields:
       - name: page_title
-        label: Page title
+        label: Menu name for this group
         type: string
+        description: For example "Products". In the menu it opens Loans, Savings and (when you add any) Other services. Each has its own page.
       - name: page_intro
-        label: Text under the title
+        label: Short description for Google
         type: text
+        description: Used by search engines when a page below has no text of its own. Not shown on the page.
+      - name: loans_title
+        label: Loans page – title (and name in the menu)
+        type: string
+      - name: loans_text
+        label: Loans page – text under the title
+        type: text
+        description: Also shown on the home page under "What we offer".
       - name: hero_image
-        label: Top photo (optional)
+        label: Loans page – top photo (optional)
         type: image
         description: For example a member with the goods she bought with her loan.
       - name: hero_image_alt
-        label: Describe the top photo
+        label: Loans page – describe the top photo
         type: string
       - name: hero_image_position
         label: Photo position
         type: select
         description: If the frame cuts off an important part of the photo, choose which part to keep in view. Most photos can stay on Centre.
         options: *photoPositions
-      - name: loans_title
-        label: Loans – title
+      - name: loans_other_link
+        label: Loans page – link to the Savings page
         type: string
-      - name: loans_text
-        label: Loans – text
-        type: text
+        description: Small link at the bottom of the Loans page, for example "See our savings".
       - name: savings_title
-        label: Savings – title
+        label: Savings page – title (and name in the menu)
         type: string
       - name: savings_text
-        label: Savings – text
+        label: Savings page – text under the title
         type: text
+        description: Also shown on the home page under "What we offer".
+      - name: savings_hero_image
+        label: Savings page – top photo (optional)
+        type: image
+      - name: savings_hero_image_alt
+        label: Savings page – describe the top photo
+        type: string
+      - name: savings_hero_image_position
+        label: Photo position
+        type: select
+        options: *photoPositions
+      - name: savings_other_link
+        label: Savings page – link to the Loans page
+        type: string
+        description: Small link at the bottom of the Savings page, for example "See our loans".
       - name: best_for_label
         label: Words before "Best for"
         type: string
@@ -498,13 +546,23 @@ content:
             summary: "{name}"
         fields: *productFields
       - name: other_title
-        label: Other services – title
+        label: Other services page – title (and name in the menu)
         type: string
-        description: For example "Insurance" or "Other services". This part of the page only appears once you add at least one service below.
+        description: For example "Insurance" or "Other services". The page and its menu link only appear once you add at least one service below.
       - name: other_text
-        label: Other services – text
+        label: Other services page – text under the title
         type: text
         description: Optional. A short sentence under the title.
+      - name: other_hero_image
+        label: Other services page – top photo (optional)
+        type: image
+      - name: other_hero_image_alt
+        label: Other services page – describe the top photo
+        type: string
+      - name: other_hero_image_position
+        label: Photo position
+        type: select
+        options: *photoPositions
       - name: other
         label: Other services (for example insurance)
         description: Add a service here when it is not a loan and not savings. Leave the list empty to hide this part of the page.
@@ -515,7 +573,7 @@ content:
             summary: "{name}"
         fields: *productFields
       - name: rates_note
-        label: Note under the savings
+        label: Note at the bottom of the Loans, Savings and Other services pages
         type: text
         description: Do not mention interest rates or fees on the website.
 
@@ -856,14 +914,14 @@ content:
 
   # ---------- Food processing facility ----------
   - name: food
-    label: Food processing facility
+    label: "Projects – Food processing facility"
     type: file
     path: src/data/food.json
     fields:
       - name: show_in_menu
-        label: Show the page in the main menu
+        label: Show the page under "Projects" (menu and projects page)
         type: boolean
-        description: Turn on when the facility opens. The page always exists at /food-processing/.
+        description: Turn on when you are ready to show the facility. The page always exists at /projects/food-processing/.
       - name: show_on_home
         label: Show a short section about the facility on the home page
         type: boolean
@@ -1174,7 +1232,7 @@ content:
         label: Page title
         type: string
         required: true
-        description: The web address is made from this title when you first save the page, for example "Insurance" becomes /insurance/. Do not use the name of a page that already exists (About us, Contact, Join, News, Support, Loans and savings, Food processing).
+        description: The web address is made from this title when you first save the page, for example "Insurance" becomes /insurance/. Do not use the name of a page that already exists (About, Contact, Join, News, Support, Products, Projects). For a new project, use "Projects" instead.
       - name: intro
         label: Text under the title
         type: text
@@ -1195,7 +1253,7 @@ content:
         description: The page is built from sections, top to bottom. Each section can have a heading, text, a photo and a button. Keep the text short.
         type: object
         list: true
-        fields:
+        fields: &sectionFields
           - name: heading
             label: Heading
             type: string
@@ -1239,6 +1297,16 @@ content:
         label: Show this page in the main menu
         type: boolean
         default: false
+      - name: menu_group
+        label: Where in the menu
+        type: select
+        description: Put the page on its own in the main menu, or under About us, Products or Projects.
+        options:
+          values:
+            - { value: top, label: On its own }
+            - { value: about, label: Under About us }
+            - { value: products, label: Under Products }
+            - { value: projects, label: Under Projects }
       - name: menu_label
         label: Name in the menu
         type: string
@@ -1248,3 +1316,288 @@ content:
         type: boolean
         default: false
         description: Turn on while you are still working on the page.
+
+  # ---------- Menu: About us › Our new chapter, Our partners; Projects ----------
+  - name: chapter
+    label: "About us – Our new chapter (rebuilding story)"
+    type: file
+    path: src/data/chapter.json
+    fields:
+      - name: menu_label
+        label: Name in the menu (under About us)
+        type: string
+        description: For example "Our new chapter". The page is at /about/new-chapter/.
+      - name: page_title
+        label: Page title
+        type: string
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+        description: For example the new office being built, or staff and members today.
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        options: *photoPositions
+      - name: story_title
+        label: Story – heading
+        type: string
+      - name: story_text
+        label: Story – text
+        type: text
+        description: Leave an empty line between paragraphs. Keep it short and look forward.
+      - name: steps_title
+        label: Steps – heading
+        type: string
+      - name: steps
+        label: Steps, in order
+        description: The road from the hard years to today and what comes next. Drag to change the order. The numbers are added automatically. For the details of a building or project, link to its project page.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Step title
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: image
+            label: Photo (optional)
+            type: image
+          - name: image_alt
+            label: Describe the photo
+            type: string
+          - name: image_position
+            label: Photo position
+            type: select
+            options: *photoPositions
+          - name: link_label
+            label: Link text (optional)
+            type: string
+            description: For example "About the food processing facility".
+          - name: link
+            label: Link (optional)
+            type: string
+            description: A page on this site, for example /projects/food-processing/, or a full web address.
+      - name: closing_title
+        label: Closing – heading
+        type: string
+      - name: closing_text
+        label: Closing – text
+        type: text
+      - name: closing_button_join
+        label: Closing – button to the Join page
+        type: string
+      - name: closing_button_support
+        label: Closing – button to the Support page
+        type: string
+      - name: short_title
+        label: Short version – heading
+        type: string
+        description: The short version is a small band on the home page and the Support page that links to this page.
+      - name: short_text
+        label: Short version – text
+        type: text
+      - name: short_button
+        label: Short version – button
+        type: string
+      - name: show_on_home
+        label: Show the short version on the home page
+        type: boolean
+      - name: show_on_support
+        label: Show the short version on the Support page
+        type: boolean
+
+  - name: partners_page
+    label: "About us – Our partners page"
+    type: file
+    path: src/data/partners.json
+    fields:
+      - name: menu_label
+        label: Name in the menu (under About us)
+        type: string
+        description: For example "Our partners". The page is at /about/partners/. Add and edit the partners themselves under "Partners".
+      - name: page_title
+        label: Page title
+        type: string
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        options: *photoPositions
+      - name: list_title
+        label: Heading above the partners
+        type: string
+      - name: visit_link
+        label: Words for the link to a partner's website
+        type: string
+        description: For example "Visit website".
+      - name: projects_label
+        label: Words before a partner's projects
+        type: string
+        description: For example "Projects together:". The projects are the ones where you chose this partner.
+      - name: closing_title
+        label: Closing – heading
+        type: string
+      - name: closing_text
+        label: Closing – text
+        type: text
+      - name: closing_button
+        label: Closing – button to "Ways to work with us"
+        type: string
+      - name: support_strip_title
+        label: Heading of the partner row on the Support page
+        type: string
+      - name: show_on_support
+        label: Show the partners in a row on the Support page
+        type: boolean
+
+  - name: partners
+    label: Partners
+    type: collection
+    path: src/content/partners
+    filename: "{primary}.md"
+    view:
+      fields: [name, order, hidden]
+      primary: name
+    fields:
+      - name: name
+        label: Name of the organisation
+        type: string
+        required: true
+        description: For example "Asian Development Bank (ADB)".
+      - name: logo
+        label: Logo (optional)
+        type: image
+        description: Only with the partner's permission. Name the file with plain English letters and no spaces. Without a logo, the name is shown instead.
+      - name: text
+        label: What we do together
+        type: text
+        description: One short sentence.
+      - name: link
+        label: Website (optional)
+        type: string
+        description: The full address, for example https://www.adb.org
+      - name: order
+        label: Position in the list
+        type: number
+        description: 1 is shown first, then 2, and so on.
+      - name: hidden
+        label: Hide this partner
+        type: boolean
+        default: false
+
+  - name: projects_page
+    label: "Projects – page with all projects"
+    type: file
+    path: src/data/projects.json
+    fields:
+      - name: page_title
+        label: Page title
+        type: string
+        description: The page is at /projects/. Add and edit the projects themselves under "Projects".
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+      - name: hero_image_alt
+        label: Describe the top photo
+        type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        options: *photoPositions
+      - name: read_more
+        label: Button on each project
+        type: string
+        description: For example "Read more".
+      - name: partners_title
+        label: Heading above the partners on a project page
+        type: string
+      - name: closing_title
+        label: Closing – heading
+        type: string
+      - name: closing_button
+        label: Closing – button to "Ways to work with us"
+        type: string
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, order, draft]
+      primary: title
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+        description: The web address is made from this name when you first save, for example "Solar Project" becomes /projects/solar-project/. The food processing facility has its own page (see "Projects – Food processing facility").
+      - name: menu_label
+        label: Name in the menu (optional)
+        type: string
+        description: Short. If empty, the project name is used.
+      - name: status
+        label: Status (small yellow label, optional)
+        type: string
+        description: For example "Under way". Do not put amounts or dates that may change.
+      - name: summary
+        label: Short description
+        type: text
+        description: One or two sentences for the list of all projects.
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: hero_image
+        label: Top photo (optional)
+        type: image
+      - name: hero_image_alt
+        label: Describe the photo
+        type: string
+      - name: hero_image_position
+        label: Photo position
+        type: select
+        options: *photoPositions
+      - name: sections
+        label: Sections
+        description: The page is built from sections, top to bottom. Each section can have a heading, text, a photo and a button. Keep the text short.
+        type: object
+        list: true
+        fields: *sectionFields
+      - name: partners
+        label: Partners in this project
+        type: reference
+        description: Choose from the list under "Partners". Add a new partner there first.
+        options:
+          collection: partners
+          multiple: true
+          search: name
+      - name: order
+        label: Position in the list
+        type: number
+        description: 1 is shown first, then 2, and so on.
+      - name: draft
+        label: Hide this project (draft)
+        type: boolean
+        default: false
+        description: Turn on while you are still working on the project.

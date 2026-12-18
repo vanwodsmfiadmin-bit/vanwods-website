@@ -1,0 +1,110 @@
+---
+// Products: one page each for Loans, Savings and (when staff add any) Other services.
+// Loans are equals: one size and one layout, whatever their number.
+import { filled } from '../../lib/filled';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import Ridge from '../../components/Ridge.astro';
+import Sprig from '../../components/Sprig.astro';
+import products from '../../data/products.json';
+
+export function getStaticPaths() {
+  const has = (l: unknown[] | undefined) => (l ?? []).some(filled);
+  return [
+    { params: { kind: 'loans' } },
+    { params: { kind: 'savings' } },
+    ...(has(products.other) ? [{ params: { kind: 'other-services' } }] : []),
+  ];
+}
+const { kind } = Astro.params;
+const p: any = products;
+const page = {
+  loans: {
+    title: p.loans_title, intro: p.loans_text, list: p.loans,
+    image: p.hero_image, alt: p.hero_image_alt, position: p.hero_image_position, label: 'Products › Loans top photo',
+    other: { label: p.loans_other_link, href: '/products/savings/' },
+  },
+  savings: {
+    title: p.savings_title, intro: p.savings_text, list: p.savings,
+    image: p.savings_hero_image, alt: p.savings_hero_image_alt, position: p.savings_hero_image_position, label: 'Products › Savings top photo',
+    other: { label: p.savings_other_link, href: '/products/loans/' },
+  },
+  'other-services': {
+    title: p.other_title, intro: p.other_text, list: p.other,
+    image: p.other_hero_image, alt: p.other_hero_image_alt, position: p.other_hero_image_position, label: 'Products › Other services top photo',
+    other: { label: p.savings_other_link, href: '/products/loans/' },
+  },
+}[kind as 'loans' | 'savings' | 'other-services'];
+const items = (page.list ?? []).filter(filled);
+const sprigs = ['cassava', 'fern', 'taro', 'flower'];
+const withPhotos = kind !== 'savings';
+---
+<Layout title={page.title} description={page.intro || p.page_intro}>
+  <PageHero
+    title={page.title}
+    intro={page.intro}
+    image={page.image}
+    image_alt={page.alt}
+    image_position={page.position}
+    label={page.label}
+    sprig="cassava"
+  />
+
+  <section class="list-band">
+    <div class="wrap">
+      <div class:list={['items', `items--${kind}`]}>
+        {items.map((x: any, i: number) => (
+          <article class="item">
+            {withPhotos && (kind === 'loans' || x.image) && (
+              <PhotoSlot src={x.image} position={x.image_position} alt={x.image_alt} label={`${page.title} › ${x.name} photo`} tone="mist" sprig={sprigs[i % sprigs.length]} class="item-photo" />
+            )}
+            {x.name && <h2 class="item-name">{x.name}</h2>}
+            <div class="item-body">
+              {x.best_for && <p class="best">{p.best_for_label && <strong>{p.best_for_label}</strong>} {x.best_for}</p>}
+              {x.summary && <p>{x.summary}</p>}
+              {(x.points ?? []).filter(filled).length > 0 && <ul class="ticks">{(x.points ?? []).filter(filled).map((t: string) => <li>{t}</li>)}</ul>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-band">
+    <div class="wrap">
+      {p.rates_note && <p class="rates">{p.rates_note}</p>}
+      <Sprig name="hibiscus" class="closing-flower" />
+      <div class="btn-row">
+        {p.join_button && <a class="btn btn--forest" href="/join/">{p.join_button}</a>}
+        {p.branch_button && <a class="btn btn--ghost" href="/contact/">{p.branch_button}</a>}
+      </div>
+      {page.other.label && <p class="other-link"><a href={page.other.href}>{page.other.label}</a></p>}
+    </div>
+  </section>
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--sand)" />
+</Layout>
+
+<style>
+  .list-band { background: #fff; padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem); }
+  .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
+  .items--savings, .items--other-services { grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+  .item { display: flex; flex-direction: column; }
+  .item :global(.item-photo) { aspect-ratio: 16 / 9; }
+  .item-name { margin: 0; padding: 1.1rem 0 .7rem; font-size: clamp(1.45rem, 2.4vw, 1.8rem); border-bottom: 3px solid var(--green); }
+  .items--savings .item-name { padding-top: 0; border-bottom: 0; border-top: 3px solid var(--ink); padding: 1.1rem 0 .4rem; font-size: 1.45rem; }
+  .item-body { padding: 1rem 0 0; }
+  .items--savings .item-body { padding-top: .2rem; }
+  .best { font-size: 1.05rem; }
+  .item p:last-child { margin-bottom: 0; }
+
+  .closing-band { background: var(--sand); padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .closing-band .wrap { position: relative; }
+  .closing-band :global(.closing-flower) { position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(-12deg); width: 130px; color: var(--red); }
+  .rates { margin: 0 0 1.25rem; font-weight: 600; max-width: 60ch; }
+  .other-link { margin: 1.5rem 0 0; font-weight: 600; }
+  .other-link a { color: var(--forest); text-underline-offset: 4px; }
+  @media (max-width: 760px) { .closing-band :global(.closing-flower) { display: none; } }
+  @media (max-width: 900px) { .items, .items--savings, .items--other-services { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .item :global(.item-photo) { aspect-ratio: 16 / 8; } }
+</style>

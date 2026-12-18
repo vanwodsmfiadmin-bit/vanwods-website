@@ -1,0 +1,45 @@
+---
+// Sections that staff build in Pages CMS (Extra pages, Projects): heading, text, photo, button,
+// on a white, sand or green background, in the order staff put them.
+import PhotoSlot from './PhotoSlot.astro';
+type S = { heading: string; text: string; image: string; image_alt: string; image_position: string; image_side: string; background: string; button_label: string; button_link: string };
+const { sections = [] } = Astro.props as { sections: S[] };
+const bgs = ['white', 'sand', 'green'];
+const bgOf = (b: string) => (bgs.includes(b) ? b : 'white');
+const paragraphs = (t: string) => (t ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+{sections.map((s) => (
+  <section class:list={['xs', `xs--${bgOf(s.background)}`]}>
+    <div class:list={['wrap', 'xs-inner', { 'xs-inner--photo': s.image, 'xs-inner--left': s.image_side === 'left' }]}>
+      <div class="xs-copy">
+        {s.heading && <h2>{s.heading}</h2>}
+        {paragraphs(s.text).map((p) => <p>{p}</p>)}
+        {s.button_label && s.button_link && (
+          <a class:list={['btn', bgOf(s.background) === 'green' ? 'btn--gold' : 'btn--forest']} href={s.button_link}>{s.button_label}</a>
+        )}
+      </div>
+      {s.image && (
+        <PhotoSlot src={s.image} alt={s.image_alt} position={s.image_position} tone="mist" class="xs-photo" />
+      )}
+    </div>
+  </section>
+))}
+
+<style>
+  .xs { padding: clamp(3rem, 6vw, 5rem) 0; }
+  .xs--white { background: #fff; }
+  .xs--sand { background: var(--sand); }
+  .xs--green { background: var(--forest); color: #fff; --focus: var(--gold); }
+  .xs--green :global(a:not(.btn)) { color: #fff; }
+  .xs-inner:not(.xs-inner--photo) .xs-copy { max-width: 46rem; }
+  .xs-inner--photo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .xs-inner--left .xs-copy { order: 2; }
+  .xs-copy p { font-size: 1.1rem; line-height: 1.7; max-width: 60ch; }
+  .xs-copy .btn { margin-top: .75rem; }
+  .xs-inner :global(.xs-photo) { aspect-ratio: 4 / 3; }
+  @media (max-width: 620px) {
+    .xs-inner--photo { grid-template-columns: 1fr; }
+    .xs-inner--photo :global(.xs-photo) { order: -1; }
+    .xs-inner--left .xs-copy { order: 0; }
+  }
+</style>

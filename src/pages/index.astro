@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Ridge from '../components/Ridge.astro';
 import Sprig from '../components/Sprig.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
+import ChapterBand from '../components/ChapterBand.astro';
 import Img from '../components/Img.astro';
 import home from '../data/home.json';
 import settings from '../data/settings.json';
@@ -20,9 +21,9 @@ const stats = (settings.stats ?? []).filter((s) => s?.value);
 const points = (home.why_points ?? []).filter(Boolean);
 // What we offer: the kinds of service only. Product names live on the Loans and savings page.
 const offers = [
-  { title: products.loans_title, text: products.loans_text, href: '/loans-savings/#loans', show: (products.loans ?? []).length > 0 },
-  { title: products.savings_title, text: products.savings_text, href: '/loans-savings/#savings', show: (products.savings ?? []).length > 0 },
-  { title: products.other_title, text: products.other_text, href: '/loans-savings/#other', show: (products.other ?? []).length > 0 },
+  { title: products.loans_title, text: products.loans_text, href: '/products/loans/', show: (products.loans ?? []).length > 0 },
+  { title: products.savings_title, text: products.savings_text, href: '/products/savings/', show: (products.savings ?? []).length > 0 },
+  { title: products.other_title, text: products.other_text, href: '/products/other-services/', show: (products.other ?? []).length > 0 },
 ].filter((o) => o.show && o.title);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
@@ -86,7 +87,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
               </li>
             ))}
           </ul>
-          {home.loans_button && <a class="btn btn--forest" href="/loans-savings/">{home.loans_button}</a>}
+          {home.loans_button && <a class="btn btn--forest" href="/products/loans/">{home.loans_button}</a>}
         </div>
       </div>
     </section>
@@ -115,6 +116,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     </div>
   </section>
 
+  <!-- A new chapter: short link to the rebuilding story (staff switch this on/off) -->
+  <ChapterBand where="home" />
+
   <!-- 5. Food processing facility (staff switch this on/off) -->
   {food.show_on_home && food.home_title && (
     <section class="food-band">
@@ -124,7 +128,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
           {food.status && <p class="food-status">{food.status}</p>}
           {food.home_title && <h2>{food.home_title}</h2>}
           {food.home_text && <p>{food.home_text}</p>}
-          {food.home_button && <a class="btn btn--forest" href="/food-processing/">{food.home_button}</a>}
+          {food.home_button && <a class="btn btn--forest" href="/projects/food-processing/">{food.home_button}</a>}
         </div>
       </div>
     </section>

@@ -123,3 +123,6 @@ a:hover { color: var(--forest-deep); }
   .sprout-grow { transform-origin: 50% 100%; animation: grow 1.6s cubic-bezier(.2,.7,.2,1) .2s both; }
   @keyframes grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
 }
+
+/* Text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

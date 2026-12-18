@@ -1,5 +1,5 @@
 {
-  "page_title": "Loans and savings",
+  "page_title": "Products",
   "page_intro": "VANWODS is a group savings scheme that follows the Grameen model. Whether you want to save for your family's future or need capital to grow your business, we are here to help.",
   "hero_image": "/uploads/f83a3971-1ee3-4f61-a727-e02d02209326.jpeg",
   "loans_title": "Loans",
@@ -77,5 +77,14 @@
     }
   ],
   "other_title": "Other services",
-  "rates_note": "For more about any loan or savings account, ask your Field Account Officer or visit your nearest branch."
+  "rates_note": "For more about any loan or savings account, ask your Field Account Officer or visit your nearest branch.",
+  "savings_hero_image": "",
+  "savings_hero_image_alt": "",
+  "savings_hero_image_position": "",
+  "other_text": "",
+  "other_hero_image": "",
+  "other_hero_image_alt": "",
+  "other_hero_image_position": "",
+  "loans_other_link": "See our savings",
+  "savings_other_link": "See our loans"
 }

@@ -13,6 +13,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href.replace(/\/$/, '');
 const branches = (branchesData.branches ?? []).filter(filled);
 const year = new Date().getFullYear();
+
 // Staff can upload a new logo in the CMS; empty means the standard VANWODS logo.
 // If the uploaded file cannot be found (for example a name with special characters), fall back to the standard logo.
 const uploaded = settings.logo?.trim() ?? '';
@@ -31,6 +32,7 @@ const logo = uploaded && [uploaded, uploaded.normalize('NFC'), uploaded.normaliz
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline src="/nav.js" defer></script>
   <meta name="theme-color" content="#0F5A32" />
 </head>
 <body>
@@ -43,7 +45,19 @@ const logo = uploaded && [uploaded, uploaded.normalize('NFC'), uploaded.normaliz
       </a>
       <nav class="nav-desktop" aria-label="Main">
         <ul>
-          {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          {/* Items with pages underneath open a small list (same markup on phones below). */}
+          {nav.map((n) => n.children ? (
+            <li class="has-sub">
+              <details class="sub">
+                <summary class:list={[{ 'is-current': n.children.some((c) => isCurrent(c.href)) }]}>{n.label}</summary>
+                <ul class="sub-list">
+                  {n.children.map((c) => <li><a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>{c.label}</a></li>)}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li><a href={n.href} aria-current={isCurrent(n.href!) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
         </ul>
         {settings.join_button_label && <a class="btn btn--gold" href="/join/">{settings.join_button_label}</a>}
       </nav>
@@ -52,7 +66,18 @@ const logo = uploaded && [uploaded, uploaded.normalize('NFC'), uploaded.normaliz
         <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Main (mobile)">
           <ul>
-            {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+            {nav.map((n) => n.children ? (
+              <li class="has-sub">
+                <details class="sub">
+                  <summary class:list={[{ 'is-current': n.children.some((c) => isCurrent(c.href)) }]}>{n.label}</summary>
+                  <ul class="sub-list">
+                    {n.children.map((c) => <li><a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>{c.label}</a></li>)}
+                  </ul>
+                </details>
+              </li>
+            ) : (
+              <li><a href={n.href} aria-current={isCurrent(n.href!) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
           </ul>
           {settings.join_button_label && <a class="btn btn--gold" href="/join/">{settings.join_button_label}</a>}
         </nav>
@@ -115,18 +140,38 @@ const logo = uploaded && [uploaded, uploaded.normalize('NFC'), uploaded.normaliz
   .brand-logo img { height: 66px; width: auto; }
   @media (max-width: 1100px) { .brand-logo img { height: 54px; } }
   .nav-desktop { display: flex; align-items: center; gap: 1.5rem; }
-  .nav-desktop ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+  .nav-desktop ul { list-style: none; display: flex; align-items: center; gap: 1.4rem; margin: 0; padding: 0; }
+  .nav-desktop ul > li > a { display: inline-block; }
   .nav-desktop ul a { color: inherit; text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 1rem; padding: .4rem 0; border-bottom: 2px solid transparent; }
   .nav-desktop ul a:hover, .nav-desktop ul a[aria-current='page'] { border-bottom-color: var(--gold); }
+  /* Menu items with pages underneath (works without JavaScript; /nav.js closes the others and handles Esc) */
+  .sub summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .45rem; font-family: var(--body); font-weight: 500; font-size: 1rem; }
+  .sub summary::-webkit-details-marker { display: none; }
+  .sub summary::after { content: ""; width: .45em; height: .45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform .2s var(--ease); }
+  .sub[open] summary::after { transform: translateY(15%) rotate(-135deg); }
+  .nav-desktop .sub { position: relative; }
+  .nav-desktop .sub summary { padding: .4rem 0; border-bottom: 2px solid transparent; }
+  .nav-desktop .sub summary:hover, .nav-desktop .sub summary.is-current { border-bottom-color: var(--gold); }
+  .nav-desktop .sub-list { display: block; position: absolute; top: calc(100% + 18px); left: -1.1rem; min-width: 240px; background: #fff; border-top: 4px solid var(--green); box-shadow: 0 14px 34px rgba(28,43,32,.16); padding: .4rem 0; z-index: 30; }
+  .nav-desktop .sub-list a { display: block; padding: .7rem 1.1rem; border-bottom: 0; white-space: nowrap; }
+  .nav-desktop .sub-list a:hover { background: var(--mist); }
+  .nav-desktop .sub-list a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--gold); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .sub summary::after { transition: none; } }
   .menu { display: none; position: relative; }
-  .menu summary { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; cursor: pointer; list-style: none; border-radius: 10px; }
-  .menu summary::-webkit-details-marker { display: none; }
-  .menu summary span { display: block; height: 2.5px; width: 26px; margin-inline: auto; background: currentColor; border-radius: 2px; }
+  .menu > summary { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; cursor: pointer; list-style: none; border-radius: 10px; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary span { display: block; height: 2.5px; width: 26px; margin-inline: auto; background: currentColor; border-radius: 2px; }
   .menu nav { position: absolute; right: 0; top: 56px; width: min(86vw, 320px); display: flex; flex-direction: column; gap: 1rem; background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 1rem; box-shadow: 0 12px 32px rgba(28,43,32,.18); }
   .menu ul { list-style: none; margin: 0; padding: 0; }
-  .menu summary:hover { background: var(--mist); }
+  .menu > summary:hover { background: var(--mist); }
   .menu ul a { display: block; color: var(--ink); text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 1.05rem; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
   .menu ul a[aria-current='page'] { color: var(--forest); font-weight: 600; }
+  .menu nav { max-height: calc(100vh - 90px); overflow-y: auto; }
+  .menu .sub summary { justify-content: space-between; font-size: 1.05rem; padding: .75rem .5rem; border-bottom: 1px solid var(--line); min-height: 48px; }
+  .menu .sub summary::after { margin-right: .4rem; }
+  .menu .sub summary.is-current { color: var(--forest); font-weight: 600; }
+  .menu .sub-list { padding-left: .9rem; border-left: 3px solid var(--gold); margin: .25rem 0 .5rem .5rem; }
+  .menu .sub-list a { font-size: 1rem; font-weight: 400; }
   .btn--bar { display: none; }
   @media (max-width: 960px) {
     .nav-desktop { display: none; }

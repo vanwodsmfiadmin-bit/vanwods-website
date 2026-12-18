@@ -7,7 +7,7 @@ Local staff with no coding skills update it through **Pages CMS** after launch.
 
 Two audiences, two paths:
 1. **People who want to join / are members** (ni-Vanuatu women and men, often on a phone,
-   sometimes with English as a second language) → `/loans-savings/`, `/join/`, `/contact/`.
+   sometimes with English as a second language) → `/products/loans/`, `/products/savings/`, `/join/`, `/contact/`.
 2. **Donors, partner organisations, media** → `/support/` (landing page: urgency & need,
    vision / concept / method, what makes VANWODS different, ways to help).
 
@@ -96,7 +96,7 @@ Two audiences, two paths:
   "What VANWODS means" (`definition`) explains the name.
 - Branches have a `closed` switch: the office is greyed out with `settings.branch_closed_label` (footer, join, contact)
   and its contact details are hidden.
-- Inner pages show breadcrumbs (`Breadcrumbs.astro`, in `PageHero`); names come from the menu in `src/lib/nav.ts`.
+- Inner pages show breadcrumbs (`Breadcrumbs.astro`, in `PageHero`); names and parents come from the menu in `src/lib/nav.ts` (`trailFor`).
 - Staff can build extra pages in Pages CMS ("Extra pages", `src/content/pages/*.md`, route `src/pages/[page].astro`):
   top (title, intro, photo) + sections (heading, text, photo left/right, background white/sand/green, button).
   Address = file name; built-in addresses are reserved in `src/lib/extraPages.ts`. Optional menu link.
@@ -133,6 +133,22 @@ After each visual change: run the dev server, then use the Playwright MCP to ope
 `/`, `/loans-savings/`, `/join/`, `/support/` at 1366px and 390px, take screenshots,
 critique them against this file, and fix before reporting back.
 `npm run build` must pass before you finish.
+
+## Menu and site structure (owner, 2026-12-18)
+- Dropdown menu (`src/lib/nav.ts`, `<details>` + `public/nav.js`, same markup on phones as an accordion):
+  - **About us ▾** Who we are `/about/` · Our new chapter `/about/new-chapter/` (`chapter.json`) · Our partners `/about/partners/` (`partners.json`)
+  - **Products ▾** Loans `/products/loans/` · Savings `/products/savings/` · Other services `/products/other-services/` (only when `products.other` has items).
+    One template: `src/pages/products/[kind].astro`. `products.page_title` = the menu name "Products".
+  - **Projects ▾** All projects `/projects/` (`projects.json`) · each project (collection `src/content/projects`) · Food processing
+    `/projects/food-processing/` (when `food.show_in_menu`).
+  - News, Contact, Support us. Menu names in `settings.json` (`menu_*`). Extra pages choose `menu_group` (top/about/products/projects).
+- Old addresses redirect (astro.config `redirects`): `/loans-savings/`, `/products/`, `/food-processing/`.
+- **Recovery is not a top-level menu item** (would read as a crisis to members). The rebuilding story is "Our new chapter" under About,
+  forward-looking; details of buildings/projects live on project pages (story there, details here – avoid duplication).
+  A short band (`ChapterBand.astro`) shows on home and Support (switches in `chapter.json`).
+- Partners: collection `src/content/partners` (name, logo, text, link, order, hidden). Projects pick partners with a Pages CMS
+  `reference` field (stores the partner file path; `src/lib/partners.ts` matches by file name or name). Partner logos only with permission.
+- Staff-built sections (Extra pages, Projects) render through `Sections.astro`.
 
 ## Launch status
 - Live (not launched) at https://vanwods.vanwodsmfi.workers.dev (Cloudflare Workers, `wrangler.jsonc`).

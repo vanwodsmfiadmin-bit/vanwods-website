@@ -1,0 +1,25 @@
+---
+// Short "A new chapter for VANWODS" band (home and Support pages), linking to the full story.
+import c from '../data/chapter.json';
+const { where = 'home' } = Astro.props;
+const on = where === 'support' ? c.show_on_support : c.show_on_home;
+---
+{on && (c.short_title || c.short_text) && (
+  <section class="chapter-band">
+    <div class="wrap chapter">
+      <div>
+        {c.short_title && <h2>{c.short_title}</h2>}
+        {c.short_text && <p>{c.short_text}</p>}
+      </div>
+      {c.short_button && <a class="btn btn--forest" href="/about/new-chapter/">{c.short_button}</a>}
+    </div>
+  </section>
+)}
+
+<style>
+  .chapter-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0 0; }
+  .chapter { background: var(--sand); border-left: 8px solid var(--gold); padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; }
+  .chapter h2 { font-size: var(--h3); margin: 0 0 .6rem; }
+  .chapter p { margin: 0; max-width: 58ch; font-size: 1.1rem; }
+  @media (max-width: 760px) { .chapter-band .chapter { grid-template-columns: 1fr; } .chapter .btn { justify-self: start; } }
+</style>

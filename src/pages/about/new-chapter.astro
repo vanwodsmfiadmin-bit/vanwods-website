@@ -1,0 +1,103 @@
+---
+// Our new chapter: how VANWODS is rebuilding after fire, cyclones and an earthquake.
+// The story lives here; the details of each building or project live on the project pages.
+import { filled } from '../../lib/filled';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import Ridge from '../../components/Ridge.astro';
+import Sprig from '../../components/Sprig.astro';
+import c from '../../data/chapter.json';
+const steps = (c.steps ?? []).filter(filled);
+const paragraphs = (t: string) => (t ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const hasClosing = c.closing_title || c.closing_text || c.closing_button_join || c.closing_button_support;
+---
+<Layout title={c.menu_label || c.page_title} description={c.intro}>
+  <PageHero
+    title={c.page_title}
+    intro={c.intro}
+    image={c.hero_image}
+    image_alt={c.hero_image_alt}
+    image_position={c.hero_image_position}
+    label="Our new chapter › Top photo"
+    sprig="fern"
+  />
+
+  {(c.story_title || c.story_text) && (
+    <section class="story-band">
+      <div class="wrap story">
+        <div>
+          {c.story_title && <h2>{c.story_title}</h2>}
+          {paragraphs(c.story_text).map((p) => <p>{p}</p>)}
+        </div>
+        <Sprig name="pandanus" class="story-plant" />
+      </div>
+    </section>
+  )}
+
+  {steps.length > 0 && (
+    <section class="steps-band">
+      <div class="wrap">
+        {c.steps_title && <h2>{c.steps_title}</h2>}
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li class:list={['step', { 'step--photo': s.image }]}>
+              <span class="step-num" aria-hidden="true">{i + 1}</span>
+              <div class="step-copy">
+                {s.title && <h3>{s.title}</h3>}
+                {s.text && <p>{s.text}</p>}
+                {s.link_label && s.link && <p class="step-link"><a href={s.link}>{s.link_label}</a></p>}
+              </div>
+              {s.image && <PhotoSlot src={s.image} alt={s.image_alt} position={s.image_position} tone="mist" class="step-photo" />}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {hasClosing && (
+    <section class="closing-band">
+      <div class="wrap">
+        {c.closing_title && <h2>{c.closing_title}</h2>}
+        {c.closing_text && <p>{c.closing_text}</p>}
+        <div class="btn-row">
+          {c.closing_button_join && <a class="btn btn--gold" href="/join/">{c.closing_button_join}</a>}
+          {c.closing_button_support && <a class="btn btn--ghost" href="/support/">{c.closing_button_support}</a>}
+        </div>
+      </div>
+    </section>
+  )}
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={hasClosing ? 'var(--forest)' : '#fff'} />
+</Layout>
+
+<style>
+  .story-band { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+  .story { display: grid; grid-template-columns: minmax(0, 46rem) 1fr; gap: 2rem; align-items: end; }
+  .story p { font-size: 1.12rem; line-height: 1.75; }
+  .story :global(.story-plant) { width: 190px; justify-self: end; color: var(--green); }
+  @media (max-width: 760px) { .story { grid-template-columns: 1fr; } .story :global(.story-plant) { display: none; } }
+
+  .steps-band { background: #fff; padding: clamp(2rem, 4vw, 3rem) 0 clamp(3.5rem, 7vw, 6rem); }
+  .steps-band h2 { margin-bottom: 2rem; }
+  .steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 3px; background: var(--green); }
+  .step { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 1.5rem; padding-bottom: 2.5rem; }
+  .step:last-child { padding-bottom: 0; }
+  .step--photo { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 22rem); }
+  .step-num { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--ink); font-family: var(--head); font-size: 1.35rem; font-weight: 600; }
+  .step-copy { padding-top: .45rem; max-width: 46rem; }
+  .step h3 { font-size: var(--h3); margin: 0 0 .5rem; }
+  .step p { font-size: 1.08rem; margin: 0 0 .6rem; }
+  .step-link a { color: var(--forest); font-weight: 600; text-underline-offset: 4px; }
+  .step :global(.step-photo) { aspect-ratio: 4 / 3; }
+  @media (max-width: 620px) {
+    .step--photo { grid-template-columns: 48px minmax(0, 1fr); }
+    .step--photo :global(.step-photo) { grid-column: 2; margin-top: .75rem; }
+  }
+
+  .closing-band { background: var(--forest); color: #fff; padding: clamp(3rem, 6vw, 4.5rem) 0; --focus: var(--gold); }
+  .closing-band h2 { color: #fff; font-size: var(--h3); }
+  .closing-band p { max-width: 52ch; font-size: 1.1rem; color: #EEF3E4; }
+  .closing-band :global(.btn--ghost) { color: #fff; }
+</style>

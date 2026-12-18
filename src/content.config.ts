@@ -54,9 +54,43 @@ const pages = defineCollection({
     hero_image_position: text(),
     sections: z.array(section).nullish().transform((v) => v ?? []),
     show_in_menu: flag,
+    menu_group: text('top'),
     menu_label: text(),
     draft: flag,
   }),
 });
 
-export const collections = { news, stories, pages };
+// Projects (Solar Project and any others staff add). The food processing facility has its own page.
+const num = z.coerce.number().nullish().transform((v) => v ?? 99);
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string(),
+    menu_label: text(),
+    status: text(),
+    summary: text(),
+    intro: text(),
+    hero_image: text(),
+    hero_image_alt: text(),
+    hero_image_position: text(),
+    sections: z.array(section).nullish().transform((v) => v ?? []),
+    partners: z.array(z.string().nullish()).nullish().transform((v) => (v ?? []).filter((x): x is string => Boolean(x))),
+    order: num,
+    draft: flag,
+  }),
+});
+
+// Partner organisations, listed on "Our partners" and on the projects they belong to.
+const partners = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/partners" }),
+  schema: z.object({
+    name: z.string(),
+    logo: text(),
+    link: text(),
+    text: text(),
+    order: num,
+    hidden: flag,
+  }),
+});
+
+export const collections = { news, stories, pages, projects, partners };

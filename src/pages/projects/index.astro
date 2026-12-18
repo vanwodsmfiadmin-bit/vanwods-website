@@ -1,0 +1,88 @@
+---
+// All projects: each project from Pages CMS ("Projects"), plus the food processing facility
+// when staff have switched it on.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import Ridge from '../../components/Ridge.astro';
+import Sprig from '../../components/Sprig.astro';
+import projects from '../../data/projects.json';
+import food from '../../data/food.json';
+import { getCollection } from 'astro:content';
+import { slugFromFile, reservedProjects } from '../../lib/projects';
+
+const entries = (await getCollection('projects', ({ data }) => !data.draft))
+  .map((e) => ({ slug: slugFromFile(e.filePath ?? e.id), ...e.data }))
+  .filter((e) => !reservedProjects.includes(e.slug))
+  .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+const list = [
+  ...entries.map((e) => ({ href: `/projects/${e.slug}/`, title: e.title, status: e.status, text: e.summary || e.intro, image: e.hero_image, alt: e.hero_image_alt, position: e.hero_image_position })),
+  ...(food.show_in_menu ? [{ href: '/projects/food-processing/', title: food.menu_label || food.title, status: food.status, text: food.home_text || food.intro, image: food.home_image || food.hero_image, alt: food.home_image_alt || food.hero_image_alt, position: food.home_image_position || food.hero_image_position }] : []),
+];
+const sprigs = ['taro', 'flower', 'cassava', 'fern'];
+---
+<Layout title={projects.page_title} description={projects.intro}>
+  <PageHero
+    title={projects.page_title}
+    intro={projects.intro}
+    image={projects.hero_image}
+    image_alt={projects.hero_image_alt}
+    image_position={projects.hero_image_position}
+    label="Projects › Top photo"
+    sprig="taro"
+  />
+
+  <section class="projects-band">
+    <div class="wrap">
+      <ul class="projects">
+        {list.map((p, i) => (
+          <li class="project">
+            <a href={p.href} class="project-photo-link" tabindex="-1" aria-hidden="true">
+              <PhotoSlot src={p.image} alt="" position={p.position} label={`${p.title} › Top photo`} tone={i % 2 ? 'sand' : 'mist'} sprig={sprigs[i % sprigs.length]} class="project-photo" />
+            </a>
+            <div class="project-copy">
+              {p.status && <p class="project-status">{p.status}</p>}
+              <h2><a href={p.href}>{p.title}</a></h2>
+              {p.text && <p>{p.text}</p>}
+              {projects.read_more && <a class="btn btn--forest" href={p.href}>{projects.read_more}<span class="sr-only"> – {p.title}</span></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {projects.closing_title && (
+    <section class="closing-band">
+      <div class="wrap closing">
+        <h2>{projects.closing_title}</h2>
+        {projects.closing_button && <a class="btn btn--forest" href="/support/#ways">{projects.closing_button}</a>}
+        <Sprig name="pandanus" class="closing-plant" />
+      </div>
+    </section>
+  )}
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={projects.closing_title ? 'var(--sand)' : '#fff'} />
+</Layout>
+
+<style>
+  .projects-band { background: #fff; padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem); }
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .project { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .project:nth-child(even) .project-photo-link { order: 2; }
+  .project-photo-link { display: block; }
+  .project :global(.project-photo) { aspect-ratio: 4 / 3; }
+  .project-status { display: inline-block; font-weight: 600; background: var(--gold); color: var(--ink); padding: .2rem .7rem; margin: 0 0 .9rem; }
+  .project h2 { font-size: var(--h3); margin: 0 0 .7rem; }
+  .project h2 a { color: inherit; text-decoration: none; }
+  .project h2 a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .project-copy p { font-size: 1.08rem; max-width: 52ch; }
+  .closing-band { background: var(--sand); padding: clamp(2.5rem, 5vw, 4rem) 0; }
+  .closing { position: relative; }
+  .closing h2 { font-size: var(--h3); max-width: 24ch; }
+  .closing :global(.closing-plant) { position: absolute; right: 0; bottom: -1rem; width: 150px; color: var(--green); }
+  @media (max-width: 760px) { .closing :global(.closing-plant) { display: none; } }
+  @media (max-width: 620px) {
+    .project { grid-template-columns: 1fr; }
+    .project:nth-child(even) .project-photo-link { order: 0; }
+  }
+</style>

@@ -1,12 +1,12 @@
 ---
-import { filled } from '../lib/filled';
-import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
-import Ridge from '../components/Ridge.astro';
-import Sprig from '../components/Sprig.astro';
-import food from '../data/food.json';
-import settings from '../data/settings.json';
+import { filled } from '../../lib/filled';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import Ridge from '../../components/Ridge.astro';
+import Sprig from '../../components/Sprig.astro';
+import food from '../../data/food.json';
+import settings from '../../data/settings.json';
 const contactHref = settings.partner_form_url || (settings.email ? `mailto:${settings.email}?subject=Food%20processing%20facility` : '/contact/');
 const pillarTones = ['green', 'gold', 'red'];
 const pillarSprigs = ['cassava', 'vine', 'flower'];
