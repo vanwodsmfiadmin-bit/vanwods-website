@@ -7,5 +7,6 @@ export default defineConfig({
     '/loans-savings/': '/products/loans/',
     '/products/': '/products/loans/',
     '/food-processing/': '/projects/food-processing/',
+    '/about/mission/': '/about/values/',
   },
 });

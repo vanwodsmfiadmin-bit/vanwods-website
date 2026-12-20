@@ -8,7 +8,7 @@ import projects from '../data/projects.json';
 import about from '../data/about.json';
 import { extraPages, slugFromFile } from './extraPages';
 import { projectList } from './projects';
-import { partPages, hasPart } from './about';
+import { partPages, pageReady } from './about';
 
 // Main menu, built from the list staff arrange in Pages CMS ("Menu", src/data/menu.json).
 // Each row is a main menu item or a page "in the dropdown of the main item above",
@@ -38,7 +38,7 @@ const builtIn: Record<string, { label: string; ready?: boolean }> = {
   '/join/': { label: settings.join_button_label || 'Become a member' },
 };
 // About us parts with a page of their own (/about/values/ ...); not ready while the part is empty.
-for (const p of partPages) builtIn[`/about/${p.slug}/`] = { label: p.title, ready: hasPart[p.part] };
+for (const p of partPages) builtIn[`/about/${p.slug}/`] = { label: p.title, ready: pageReady(p) };
 for (const p of extraPages) builtIn[`/${p.slug}/`] = { label: p.menu_label || p.title! };
 for (const p of projectList) builtIn[`/projects/${p.slug}/`] = { label: p.menu_label || p.title! };
 

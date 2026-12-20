@@ -1,22 +1,24 @@
 ---
-// A part of About us on its own page: /about/values/, /about/history/, /about/mission/, /about/governance/.
+// A part of About us on its own page: /about/values/ (mission and values), /about/history/, /about/governance/.
 // A part with nothing filled in gets no page (and drops out of the menu).
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Ridge from '../../components/Ridge.astro';
 import AboutPart from '../../components/AboutPart.astro';
 import AboutMore from '../../components/AboutMore.astro';
-import { partPages, hasPart } from '../../lib/about';
+import { type Part, partPages, pageReady, hasPart } from '../../lib/about';
 export function getStaticPaths() {
-  return partPages.filter((p) => hasPart[p.part]).map((p) => ({ params: { part: p.slug }, props: p }));
+  return partPages.filter(pageReady).map((p) => ({ params: { part: p.slug }, props: p }));
 }
-const { part, slug, title } = Astro.props;
+const { parts, slug, title } = Astro.props;
 const href = `/about/${slug}/`;
-const bg = part === 'governance' ? 'gold' : 'white';
+const shown = (parts as Part[]).filter((k) => hasPart[k]);
+// Governance keeps its yellow field; other parts alternate white and sand.
+const bgs = shown.map((k, i) => (k === 'governance' ? 'gold' : i % 2 ? 'sand' : 'white'));
 ---
 <Layout title={title}>
-  <PageHero title={title} next={bg === 'gold' ? 'var(--gold)' : '#fff'} />
-  <AboutPart part={part} bg={bg} pageTitle={title} />
+  <PageHero title={title} next={bgs[0] === 'gold' ? 'var(--gold)' : '#fff'} />
+  {shown.map((k, i) => <AboutPart part={k} bg={bgs[i]} pageTitle={title} />)}
   <AboutMore current={href} />
   <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--mist)" />
 </Layout>

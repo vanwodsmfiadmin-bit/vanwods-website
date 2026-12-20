@@ -23,9 +23,11 @@ export const hasPart: Record<Part, boolean> = {
 };
 
 // Parts with a page of their own: address after /about/, and the page title.
-export const partPages: { part: Part; slug: string; title: string }[] = [
-  { part: 'values', slug: 'values', title: t(a.values_page_title) || t(a.values_title) || 'Principles and values' },
-  { part: 'history', slug: 'history', title: t(a.history_page_title) || 'Our history' },
-  { part: 'mission', slug: 'mission', title: t(a.mission_page_title) || t(a.mission_title) || 'Our mission' },
-  { part: 'governance', slug: 'governance', title: t(a.governance_page_title) || t(a.governance_title) || 'Governance' },
+// `parts`: what the page shows, top to bottom (the mission sits on the values page; owner, 2026-12-21).
+export const partPages: { part: Part; parts: Part[]; slug: string; title: string }[] = [
+  { part: 'values', parts: ['mission', 'values'], slug: 'values', title: t(a.values_page_title) || 'Mission and values' },
+  { part: 'history', parts: ['history'], slug: 'history', title: t(a.history_page_title) || 'Our history' },
+  { part: 'governance', parts: ['governance'], slug: 'governance', title: t(a.governance_page_title) || t(a.governance_title) || 'Governance' },
 ];
+// A page is built while at least one of its parts has content.
+export const pageReady = (p: { parts: Part[] }) => p.parts.some((k) => hasPart[k]);

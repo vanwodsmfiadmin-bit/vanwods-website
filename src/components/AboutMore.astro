@@ -2,11 +2,11 @@
 // "More about us": links to the other pages in the About us dropdown, so people can go
 // from one short page to the next. The list follows the menu staff arrange in Pages CMS.
 import { nav } from '../lib/nav';
-import { partPages, hasPart } from '../lib/about';
+import { partPages, pageReady } from '../lib/about';
 import about from '../data/about.json';
 const { current = '/about/' } = Astro.props;
 const group = nav.find((n) => n.children?.some((c) => c.href === current || c.href === '/about/')) ?? nav.find((n) => n.href === '/about/');
-const fallback = partPages.filter((p) => hasPart[p.part]).map((p) => ({ href: `/about/${p.slug}/`, label: p.title }));
+const fallback = partPages.filter(pageReady).map((p) => ({ href: `/about/${p.slug}/`, label: p.title }));
 const links = ((group?.children?.length ? group.children : fallback) ?? []).filter((l) => l.href !== current && l.label);
 ---
 {links.length > 0 && (

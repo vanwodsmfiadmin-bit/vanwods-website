@@ -2,9 +2,8 @@
   "items": [
     {"label": "About us", "level": "main", "page": "/about/", "extra_page": "", "address": "", "hidden": false},
     {"label": "Who we are", "level": "under", "page": "/about/", "extra_page": "", "address": "", "hidden": false},
-    {"label": "Principles and values", "level": "under", "page": "/about/values/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Mission and values", "level": "under", "page": "/about/values/", "extra_page": "", "address": "", "hidden": false},
     {"label": "Our history", "level": "under", "page": "/about/history/", "extra_page": "", "address": "", "hidden": false},
-    {"label": "Our mission", "level": "under", "page": "/about/mission/", "extra_page": "", "address": "", "hidden": false},
     {"label": "Governance", "level": "under", "page": "/about/governance/", "extra_page": "", "address": "", "hidden": false},
     {"label": "Our new chapter", "level": "under", "page": "/about/new-chapter/", "extra_page": "", "address": "", "hidden": false},
     {"label": "Our partners", "level": "under", "page": "/about/partners/", "extra_page": "", "address": "", "hidden": false},
