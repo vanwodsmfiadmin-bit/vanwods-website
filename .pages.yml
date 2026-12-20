@@ -324,7 +324,7 @@ content:
         label: Show the logo on the big top photo (on a white leaf)
         type: boolean
         default: true
-        description: The VANWODS logo sits on a white tropical leaf at the bottom right of the top of the page, reaching a little into the numbers below. When off, a small line leaf is shown on the photo instead. The logo itself is changed under "Notice, numbers and contact".
+        description: The VANWODS logo sits on a white tropical leaf at the bottom right of the top photo. Choose a top photo with no face in the bottom right corner. When off, a small line leaf is shown on the photo instead. The logo itself is changed under "Notice, numbers and contact".
       - name: logo_show
         label: Show the logo under the big top photo
         type: boolean
