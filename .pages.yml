@@ -102,6 +102,10 @@ content:
             options:
               values:
                 - { value: /about/, label: About us (Who we are) }
+                - { value: /about/values/, label: Principles and values }
+                - { value: /about/history/, label: Our history }
+                - { value: /about/mission/, label: Our mission }
+                - { value: /about/governance/, label: Governance }
                 - { value: /about/new-chapter/, label: Our new chapter }
                 - { value: /about/partners/, label: Our partners }
                 - { value: /products/savings/, label: Savings }
@@ -693,10 +697,10 @@ content:
         type: text
         description: What the name VANWODS stands for, in one or two short sentences. Leave empty to hide this part.
       - name: section_order
-        label: Order of the parts on the page
+        label: Parts shown on the Who we are page
         type: select
         list: true
-        description: Drag the parts into the order you want, from top to bottom. A part you remove from this list is still shown, at the end. A part with no text is hidden.
+        description: The Who we are page (/about/) is a short overview. Choose the few parts to show on it and drag them into order. Keep it short, people do not scroll far. Principles and values, history, mission and governance also each have a page of their own (in the About us menu), whether or not you show them here. A part with no text is hidden.
         options:
           values:
             - { value: definition, label: What VANWODS means }
@@ -705,6 +709,26 @@ content:
             - { value: mission, label: Mission }
             - { value: wide_photo, label: Wide photo }
             - { value: governance, label: Governance and Board of Trustees }
+      - name: more_title
+        label: Heading above the links to the other About us pages
+        type: string
+        description: For example "More about us". Shown at the bottom of each About us page, above links to the other pages in the About us menu.
+      - name: values_page_title
+        label: Principles and values page – title
+        type: string
+        description: The page is at /about/values/. It shows the principles and values below.
+      - name: history_page_title
+        label: History page – title
+        type: string
+        description: The page is at /about/history/. It shows the history text, photo and milestones below.
+      - name: mission_page_title
+        label: Mission page – title
+        type: string
+        description: The page is at /about/mission/.
+      - name: governance_page_title
+        label: Governance page – title
+        type: string
+        description: The page is at /about/governance/. It shows the governance text and the Board of Trustees.
       - name: hero_image
         label: Top photo (optional)
         type: image

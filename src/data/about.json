@@ -9,11 +9,8 @@
   "intro": "VANWODS stands for Vanuatu Women's Development Scheme.",
   "section_order": [
     "definition",
-    "values",
-    "history",
     "mission",
-    "wide_photo",
-    "governance"
+    "wide_photo"
   ],
   "hero_image": "/uploads/b99a240e-4939-49b4-b30a-920a9b31a5b9.jpeg",
   "history_title": "Rooted in Vanuatu's communities",
@@ -87,5 +84,10 @@
       "text": "We keep improving so that everyone can prosper."
     }
   ],
-  "governance": "VANWODS Microfinance Inc. is a non-profit, non-partisan charitable organisation governed by a Board of Trustees with expertise in business, accounting, policy, human resources, law and Pacific education and culture, including a representative from the Office of the Prime Minister. We regularly hold a Stakeholders Consultation, where members, government and partner organisations review our progress."
+  "governance": "VANWODS Microfinance Inc. is a non-profit, non-partisan charitable organisation governed by a Board of Trustees with expertise in business, accounting, policy, human resources, law and Pacific education and culture, including a representative from the Office of the Prime Minister. We regularly hold a Stakeholders Consultation, where members, government and partner organisations review our progress.",
+  "values_page_title": "Principles and values",
+  "history_page_title": "Our history",
+  "mission_page_title": "Our mission",
+  "governance_page_title": "Governance",
+  "more_title": "More about us"
 }

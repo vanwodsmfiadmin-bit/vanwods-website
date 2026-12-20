@@ -1,19 +1,23 @@
 {
   "items": [
-    { "label": "About us", "level": "main", "page": "/about/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Who we are", "level": "under", "page": "/about/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Our new chapter", "level": "under", "page": "/about/new-chapter/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Our partners", "level": "under", "page": "/about/partners/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Products", "level": "main", "page": "", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Savings", "level": "under", "page": "/products/savings/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Loans", "level": "under", "page": "/products/loans/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Other services", "level": "under", "page": "/products/other-services/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Projects", "level": "main", "page": "/projects/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "All projects", "level": "under", "page": "/projects/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Each project", "level": "under", "page": "auto:projects", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Food processing", "level": "under", "page": "/projects/food-processing/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "News", "level": "main", "page": "/news/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Contact", "level": "main", "page": "/contact/", "extra_page": "", "address": "", "hidden": false },
-    { "label": "Support us", "level": "main", "page": "/support/", "extra_page": "", "address": "", "hidden": false }
+    {"label": "About us", "level": "main", "page": "/about/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Who we are", "level": "under", "page": "/about/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Principles and values", "level": "under", "page": "/about/values/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Our history", "level": "under", "page": "/about/history/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Our mission", "level": "under", "page": "/about/mission/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Governance", "level": "under", "page": "/about/governance/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Our new chapter", "level": "under", "page": "/about/new-chapter/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Our partners", "level": "under", "page": "/about/partners/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Products", "level": "main", "page": "", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Savings", "level": "under", "page": "/products/savings/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Loans", "level": "under", "page": "/products/loans/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Other services", "level": "under", "page": "/products/other-services/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Projects", "level": "main", "page": "/projects/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "All projects", "level": "under", "page": "/projects/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Each project", "level": "under", "page": "auto:projects", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Food processing", "level": "under", "page": "/projects/food-processing/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "News", "level": "main", "page": "/news/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Contact", "level": "main", "page": "/contact/", "extra_page": "", "address": "", "hidden": false},
+    {"label": "Support us", "level": "main", "page": "/support/", "extra_page": "", "address": "", "hidden": false}
   ]
 }

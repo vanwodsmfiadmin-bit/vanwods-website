@@ -1,28 +1,15 @@
 ---
-import { filled } from '../lib/filled';
+// About us › Who we are: a short overview. Staff choose which parts appear here
+// ("Parts shown on the Who we are page"); every longer part also has its own page
+// (/about/values/, /about/history/, ...), linked from "More about us" and the menu.
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Ridge from '../components/Ridge.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
-import Sprig from '../components/Sprig.astro';
+import AboutPart from '../components/AboutPart.astro';
+import AboutMore from '../components/AboutMore.astro';
 import about from '../data/about.json';
-import trusteesData from '../data/trustees.json';
-const trustees = (trusteesData.trustees ?? []).filter((t) => t.name && t.name.trim());
-
-// Staff choose the order of the parts in the CMS ("Order of the parts on the page").
-// Parts missing from the list are added at the end, so nothing disappears by mistake;
-// a part with no content is skipped.
-const allParts = ['definition', 'values', 'history', 'mission', 'wide_photo', 'governance'];
-const has: Record<string, boolean> = {
-  definition: Boolean(about.definition_title?.trim() || about.definition?.trim()),
-  values: [about.principles_title, about.principles_text, about.values_title].some((x) => x?.trim()) || (about.principles ?? []).some(filled) || (about.values ?? []).some(filled),
-  history: Boolean(about.history_title?.trim() || about.history_text?.trim() || about.history_image) || (about.milestones ?? []).some(filled),
-  mission: Boolean(about.mission_title?.trim() || about.mission?.trim()),
-  wide_photo: true,
-  governance: Boolean(about.governance_title?.trim() || about.governance?.trim()) || trustees.length > 0,
-};
-const chosen = ((about.section_order ?? []) as string[]).filter((k) => allParts.includes(k));
-const order = [...new Set([...chosen, ...allParts])].filter((k) => has[k]);
+import { allParts, hasPart, type Part } from '../lib/about';
+const order = [...new Set(((about.section_order ?? []) as string[]).filter((k): k is Part => (allParts as readonly string[]).includes(k)))].filter((k) => hasPart[k]);
 // Text parts alternate white and sand; governance keeps its yellow field.
 let sandNext = false;
 const bg: Record<string, string> = {};
@@ -32,10 +19,8 @@ for (const k of order) {
   bg[k] = sandNext ? 'sand' : 'white';
   sandNext = !sandNext;
 }
-const last = order[order.length - 1];
-const ridgeBg = { white: '#fff', sand: 'var(--sand)', gold: 'var(--gold)' }[bg[last]] ?? '#fff';
 ---
-<Layout title="About us" description={about.intro}>
+<Layout title={about.page_title || 'About us'} description={about.intro}>
   <PageHero
     title={about.page_title || 'About VANWODS'}
     intro={about.intro}
@@ -45,112 +30,7 @@ const ridgeBg = { white: '#fff', sand: 'var(--sand)', gold: 'var(--gold)' }[bg[l
     label="About us › Top photo"
     sprig="taro"
   />
-
-  {order.map((k) => (
-    k === 'definition' ? (
-      <section class={`sec sec--${bg[k]}`}>
-        <div class="wrap definition">
-          {about.definition_title && <h2>{about.definition_title}</h2>}
-          {about.definition && <p class="definition-text">{about.definition}</p>}
-        </div>
-      </section>
-    ) : k === 'values' ? (
-      <section class={`sec sec--${bg[k]}`}>
-        <div class="wrap two">
-          <div>
-            {about.principles_title && <h2>{about.principles_title}</h2>}
-            {about.principles_text && <p>{about.principles_text}</p>}
-            {(about.principles ?? []).filter(filled).length > 0 && <ol class="principles">{(about.principles ?? []).filter(filled).map((p) => <li>{p}</li>)}</ol>}
-          </div>
-          <div>
-            {about.values_title && <h2>{about.values_title}</h2>}
-            {(about.values ?? []).filter(filled).length > 0 && <dl class="values">
-              {(about.values ?? []).filter(filled).map((v) => (<div>{v.name && <dt>{v.name}</dt>}{v.text && <dd>{v.text}</dd>}</div>))}
-            </dl>}
-          </div>
-        </div>
-      </section>
-    ) : k === 'history' ? (
-      <section class={`sec sec--${bg[k]}`}>
-        <div class="wrap two history">
-          <div>
-            {about.history_title && <h2>{about.history_title}</h2>}
-            {about.history_text && <p>{about.history_text}</p>}
-            <PhotoSlot src={about.history_image} position={about.history_image_position} alt={about.history_image_alt} label="About us › History photo" tone="mist" sprig="fern" class="history-photo" />
-          </div>
-          {(about.milestones ?? []).filter(filled).length > 0 && <ol class="timeline" aria-label="Milestones">
-            {(about.milestones ?? []).filter(filled).map((m) => (
-              <li>{m.year && <span class="year">{m.year}</span>}{m.text && <span>{m.text}</span>}</li>
-            ))}
-          </ol>}
-        </div>
-      </section>
-    ) : k === 'mission' ? (
-      <section class={`sec sec--${bg[k]} mission-sec`}>
-        <Sprig name="pandanus" class="mission-plant" />
-        <div class="wrap mission-wrap">
-          {about.mission_title && <h2>{about.mission_title}</h2>}
-          {about.mission && <p class="mission">{about.mission}</p>}
-        </div>
-      </section>
-    ) : k === 'wide_photo' ? (
-      <PhotoSlot src={about.wide_image} position={about.wide_image_position} alt={about.wide_image_alt} label="About us › Wide photo" tone="green" sprig="cassava" class="wide-photo" />
-    ) : (
-      <section class={`sec sec--${bg[k]}`}>
-        <div class="wrap">
-          <div class="narrow">
-            {about.governance_title && <h2>{about.governance_title}</h2>}
-            {about.governance && <p>{about.governance}</p>}
-          </div>
-          {trustees.length > 0 && (
-            <>
-              {about.board_title && <h3 class="board-title">{about.board_title}</h3>}
-              <ul class="board">
-                {trustees.map((t) => (
-                  <li>{t.name && <p class="t-name">{t.name}</p>}{t.role && <p class="t-role">{t.role}</p>}{t.expertise && <p class="t-exp">{t.expertise}</p>}</li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      </section>
-    )
-  ))}
-  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg={ridgeBg} />
+  {order.map((k) => <AboutPart part={k} bg={bg[k]} />)}
+  <AboutMore current="/about/" />
+  <Ridge to="var(--forest-deep)" back="var(--moss)" mid="var(--forest)" bg="var(--mist)" />
 </Layout>
-
-<style>
-  .sec { background: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
-  .sec--white { background: #fff; }
-  .sec--sand { background: var(--sand); }
-  .definition { max-width: 52rem; }
-  .definition-text { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4; margin: 0; }
-  .sec--gold { background: var(--gold); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-  .history :global(.history-photo) { aspect-ratio: 3 / 2; margin-top: 1.75rem; }
-  :global(.wide-photo) { aspect-ratio: 21 / 8; max-height: 520px; width: 100%; }
-  @media (max-width: 620px) { :global(.wide-photo) { aspect-ratio: 4 / 3; } }
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); }
-  .year { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 650; font-size: 1.25rem; color: var(--green); }
-  .mission-wrap { max-width: 52rem; }
-  .mission-sec { position: relative; overflow: hidden; }
-  .mission-sec :global(.mission-plant) { position: absolute; right: max(1.25rem, calc((100vw - var(--wrap)) / 2)); bottom: -12px; width: 190px; color: var(--green); }
-  @media (max-width: 1100px) { .mission-sec :global(.mission-plant) { display: none; } }
-  .mission { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4; margin: 0; padding-left: 1.25rem; border-left: 6px solid var(--green); }
-  .principles { padding-left: 1.6rem; font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: 1.3rem; }
-  .principles li { margin-bottom: .5rem; padding-left: .3rem; }
-  .principles li::marker { color: var(--green); font-weight: 650; }
-  .values { margin: 0; }
-  .values div { padding: .8rem 0; border-top: 1px solid var(--line); }
-  .values dt { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.15rem; }
-  .values dd { margin: .2rem 0 0; color: var(--ink-soft); }
-  .board-title { margin-top: 2.5rem; }
-  .board { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 2rem; }
-  .board li { padding: .9rem 0; border-top: 2px solid var(--ink); }
-  .board p { margin: 0; }
-  .t-name { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.2rem; }
-  .t-role { font-weight: 600; }
-  .t-exp { font-size: .95rem; }
-  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
-</style>

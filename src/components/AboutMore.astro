@@ -1,0 +1,31 @@
+---
+// "More about us": links to the other pages in the About us dropdown, so people can go
+// from one short page to the next. The list follows the menu staff arrange in Pages CMS.
+import { nav } from '../lib/nav';
+import { partPages, hasPart } from '../lib/about';
+import about from '../data/about.json';
+const { current = '/about/' } = Astro.props;
+const group = nav.find((n) => n.children?.some((c) => c.href === current || c.href === '/about/')) ?? nav.find((n) => n.href === '/about/');
+const fallback = partPages.filter((p) => hasPart[p.part]).map((p) => ({ href: `/about/${p.slug}/`, label: p.title }));
+const links = ((group?.children?.length ? group.children : fallback) ?? []).filter((l) => l.href !== current && l.label);
+---
+{links.length > 0 && (
+  <section class="more" aria-label={about.more_title || 'More about us'}>
+    <div class="wrap">
+      {about.more_title && <h2 class="more-title">{about.more_title}</h2>}
+      <ul class="more-list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .more { background: var(--mist); padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
+  .more-title { font-size: var(--h3); margin: 0 0 1rem; }
+  .more-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; }
+  .more-list li { border-top: 1px solid var(--line); }
+  .more-list a { display: block; position: relative; padding: .85rem 0 .85rem 1.3rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .more-list a::before { content: ""; position: absolute; left: 0; top: 1.45em; width: .7rem; height: 3px; background: var(--green); }
+  .more-list a:hover { color: var(--green); text-decoration: underline; }
+</style>

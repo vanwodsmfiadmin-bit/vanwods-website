@@ -98,8 +98,11 @@ Two audiences, two paths:
   count (one row up to five), so keep layouts count-independent. The `icon` field is no longer rendered.
 - Every photo field `X` has a `X_position` select (CMS "Photo position", shared `photoPositions` options) that sets
   object-position via `src/lib/photoPosition.ts`. Pass `position` to `PhotoSlot`/`Img` for any new photo.
-- About page parts are ordered by staff (`about.json` → `section_order`, CMS "Order of the parts on the page");
-  parts missing from the list are appended, empty parts are skipped, white/sand alternate automatically.
+- About us is split into short pages (owner, 2026-12-21: the long About page was not read): Who we are `/about/` (overview),
+  Principles and values `/about/values/`, Our history `/about/history/`, Our mission `/about/mission/`, Governance `/about/governance/`
+  (`src/pages/about/[part].astro`, parts in `src/components/AboutPart.astro`, list in `src/lib/about.ts`). Page titles: `about.*_page_title`.
+  `section_order` (CMS "Parts shown on the Who we are page") now picks the few parts shown on `/about/` (no auto-append; keep it short).
+  Every About page ends with "More about us" links (`AboutMore.astro`, follows the About dropdown in `menu.json`). An empty part has no page.
   "What VANWODS means" (`definition`) explains the name.
 - Branches have a `closed` switch: the office is greyed out with `settings.branch_closed_label` (footer, join, contact)
   and its contact details are hidden.
@@ -143,7 +146,7 @@ critique them against this file, and fix before reporting back.
 
 ## Menu and site structure (owner, 2026-12-18)
 - Dropdown menu (`src/lib/nav.ts`, `<details>` + `public/nav.js`, same markup on phones as an accordion):
-  - **About us ▾** Who we are `/about/` · Our new chapter `/about/new-chapter/` (`chapter.json`) · Our partners `/about/partners/` (`partners.json`)
+  - **About us ▾** Who we are `/about/` · Principles and values · Our history · Our mission · Governance · Our new chapter `/about/new-chapter/` (`chapter.json`) · Our partners `/about/partners/` (`partners.json`)
   - **Products ▾** Loans `/products/loans/` · Savings `/products/savings/` · Other services `/products/other-services/` (only when `products.other` has items).
     One template: `src/pages/products/[kind].astro`. `products.page_title` = the menu name "Products".
   - **Projects ▾** All projects `/projects/` (`projects.json`) · each project (collection `src/content/projects`) · Food processing
