@@ -43,7 +43,8 @@ Two audiences, two paths:
 - **The logo (`public/vanwods-logo.png`) has a white background → the header/logo area must stay white.**
   Staff can replace it in Pages CMS (`settings.json` → `logo`, "Notice, numbers and contact"); empty = the standard file.
   Use `logoSrc` from `src/lib/logo.ts`. Never put the bare logo on green/photos (white box); it needs a white shape. Home (owner, 2026-12-21): the logo sits on a
-  white hibiscus at the top-left of the top photo (`home.hero_logo_show`, replaces the taro leaf; never over the heading or faces).
+  white tropical leaf at the bottom right of the home top on every screen, reaching a little over the edge into the numbers
+  (`home.hero_logo_show`, replaces the taro leaf; never over text – on phones the numbers start below it).
   The older spot under the top (`home.logo_show`, beside the numbers) is off by default. Owner wants a Pacific/Vanuatu feel (tropical flowers) and no "VANWODS" text in the tab icon.
   Tab icon (owner, 2026-12-21) = the three dots cut unchanged from the logo, on white (`public/favicon-32.png`, `favicon.png`,
   `apple-touch-icon.png`). Do not redraw or recolour them.
