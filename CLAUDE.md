@@ -44,6 +44,8 @@ Two audiences, two paths:
   Staff can replace it in Pages CMS (`settings.json` → `logo`, "Notice, numbers and contact"); empty = the standard file.
   Use `logoSrc` from `src/lib/logo.ts`. Never put the logo on green/photos (white box). Home shows it on white under the top
   (`home.logo_show`, beside the numbers, with a hibiscus). Owner wants a Pacific/Vanuatu feel (tropical flowers) and no "VANWODS" text in the tab icon.
+  Tab icon (owner, 2026-12-21) = the three dots cut unchanged from the logo, on white (`public/favicon-32.png`, `favicon.png`,
+  `apple-touch-icon.png`). Do not redraw or recolour them.
 - Accessibility: WCAG AA contrast, visible keyboard focus, `prefers-reduced-motion` respected,
   works at 360px wide, body text ≥ 16px.
 - Keep `public/_headers` (security headers / CSP). No third-party scripts or CDNs; fonts are self-hosted via @fontsource.
