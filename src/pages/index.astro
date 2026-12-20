@@ -209,7 +209,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .hero-media :global(.hero-slot) { position: absolute; inset: 0; }
   .hero-media :global(.hero-taro) { position: absolute; left: -46px; top: 9%; width: 112px; color: var(--gold); transform: rotate(-24deg); z-index: 2; }
   /* Logo on a white leaf at the bottom right of the top photo, kept above the ridgeline and clear of all text. */
-  .hero-badge { position: absolute; right: max(1rem, calc((100vw - var(--wrap)) / 2)); bottom: clamp(40px, 5vw, 66px); width: clamp(190px, 19vw, 260px); aspect-ratio: 260 / 168; z-index: 4; display: grid; place-items: center; pointer-events: none; }
+  .hero-badge { position: absolute; right: max(1rem, calc((100vw - var(--wrap)) / 2 - 56px)); bottom: clamp(40px, 5vw, 66px); width: clamp(190px, 19vw, 260px); aspect-ratio: 260 / 168; z-index: 4; display: grid; place-items: center; pointer-events: none; }
   .badge-leaf { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-8deg); overflow: visible; }
   .badge-leaf .blade { fill: #fff; stroke: var(--green); stroke-width: 3; stroke-linejoin: round; }
   .badge-leaf .stem { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
