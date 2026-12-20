@@ -27,6 +27,20 @@ const offers = inOrder([
   { key: 'savings', title: products.savings_title, text: products.savings_text, href: '/products/savings/', show: (products.savings ?? []).length > 0 },
   { key: 'other', title: products.other_title, text: products.other_text, href: '/products/other-services/', show: (products.other ?? []).length > 0 },
 ], (products as any).order).filter((o) => o.show && o.title);
+// White hibiscus behind the logo on the top photo (the logo has a white background, so it needs a white shape).
+const petal = (i: number) => {
+  const a = (i * 72 * Math.PI) / 180;
+  const p = (x: number, y: number) => `${Math.round((x * Math.cos(a) - y * Math.sin(a)) * 10) / 10} ${Math.round((x * Math.sin(a) + y * Math.cos(a)) * 10) / 10}`;
+  return `M${p(0, 0)} C${p(-22, -22)} ${p(-46, -58)} ${p(-24, -80)} C${p(-14, -90)} ${p(-4, -80)} ${p(2, -86)} C${p(14, -94)} ${p(44, -70)} ${p(24, -26)} C${p(16, -12)} ${p(8, -4)} ${p(0, 0)}Z`;
+};
+// Five petals around a solid white centre, each drawn as its own shape so the fill has no holes.
+const hibiscus = [...[0, 1, 2, 3, 4].map(petal), 'M-64 0 a64 64 0 1 0 128 0 a64 64 0 1 0 -128 0Z'];
+// Short lines where the petals meet, so the white shape reads as a hibiscus.
+const folds = [0, 1, 2, 3, 4].map((i) => {
+  const a = ((i * 72 + 36) * Math.PI) / 180;
+  const pt = (r: number, bend = 0) => `${Math.round((r * Math.sin(a) + bend * Math.cos(a)) * 10) / 10} ${Math.round((-r * Math.cos(a) + bend * Math.sin(a)) * 10) / 10}`;
+  return `M${pt(38)} Q${pt(52, 3)} ${pt(63)}`;
+});
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Layout>
@@ -43,7 +57,14 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     </div>
     <div class="hero-media">
       <PhotoSlot src={home.hero_image} position={home.hero_image_position} alt={home.hero_image_alt} label="Home page › Big top photo" tone="green" sprig="cassava" class="hero-slot" eager />
-      <Sprig name="taro" class="hero-taro" />
+      {home.hero_logo_show ? (
+        <div class="hero-badge">
+          <svg class="badge-flower" viewBox="-92 -92 184 184" aria-hidden="true">{hibiscus.map((d) => <path class="edge" d={d} />)}{hibiscus.map((d) => <path class="fill" d={d} />)}{folds.map((d) => <path class="fold" d={d} />)}<path class="stamen" d="M30 -50 C40 -62 50 -74 58 -90" /><circle class="pollen" cx="58" cy="-91" r="5" /><circle class="pollen" cx="66" cy="-84" r="4" /><circle class="pollen" cx="51" cy="-96" r="4" /></svg>
+          <img src={logoSrc} alt={settings.site_name || 'VANWODS Microfinance'} width="255" height="97" />
+        </div>
+      ) : (
+        <Sprig name="taro" class="hero-taro" />
+      )}
     </div>
     <Ridge class="hero-ridge" to="#fff" back="var(--moss)" mid="var(--green)" />
   </section>
@@ -195,11 +216,21 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .hero-media { position: relative; }
   .hero-media :global(.hero-slot) { position: absolute; inset: 0; }
   .hero-media :global(.hero-taro) { position: absolute; left: -46px; top: 9%; width: 112px; color: var(--gold); transform: rotate(-24deg); z-index: 2; }
+  .hero-badge { position: absolute; left: 22px; top: 5%; width: 230px; aspect-ratio: 1; z-index: 2; display: grid; place-items: center; }
+  .badge-flower { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-14deg); overflow: visible; }
+  /* Outline drawn underneath and covered by the white fill, so only the outer edge of the flower shows. */
+  .badge-flower .edge { fill: none; stroke: var(--green); stroke-width: 6; stroke-linejoin: round; }
+  .badge-flower .fill { fill: #fff; }
+  .badge-flower .fold { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
+  .badge-flower .stamen { fill: none; stroke: #D52B1E; stroke-width: 4; stroke-linecap: round; }
+  .badge-flower .pollen { fill: #D52B1E; }
+  .hero-badge img { position: relative; width: 70%; height: auto; }
   .hero :global(.hero-ridge) { position: absolute; left: 0; right: 0; bottom: -3px; z-index: 3; }
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; min-height: 0; }
     .hero-media { order: -1; aspect-ratio: 4 / 3; max-height: 60vh; }
     .hero-media :global(.hero-taro) { left: auto; right: 12px; top: auto; bottom: -26px; width: 78px; transform: rotate(16deg); }
+    .hero-badge { left: auto; right: 10px; top: auto; bottom: -44px; width: 150px; }
     .hero-copy { padding: 2.5rem 1.25rem calc(56px + 2.5rem); }
     .hero h1 { font-size: clamp(2.3rem, 10vw, 3rem); }
     .home-logo { padding-left: 46px; }

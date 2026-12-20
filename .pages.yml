@@ -320,6 +320,11 @@ content:
         label: Top button for supporters
         type: string
         description: Short, for example "Support our work".
+      - name: hero_logo_show
+        label: Show the logo on the big top photo (on a white hibiscus)
+        type: boolean
+        default: true
+        description: The VANWODS logo sits on a white hibiscus at the edge of the top photo. When off, a small line leaf is shown there instead. The logo itself is changed under "Notice, numbers and contact".
       - name: logo_show
         label: Show the logo under the big top photo
         type: boolean
