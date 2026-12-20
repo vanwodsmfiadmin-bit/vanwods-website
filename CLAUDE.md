@@ -39,7 +39,8 @@ Two audiences, two paths:
     amounts (VT…), percentages, weekly amounts, number of weeks/sessions, meeting days or months
     (e.g. "every July"), board size. Do not promise centre meetings (they run irregularly), do not
     say where/how repayments are made. Keep copy general; ask the owner when unsure.
-  - Member count "4,500+". Trustee names / branch contacts are filled in by staff later; empty fields must render gracefully (hide, not "undefined").
+  - Member count "4,500+" = everyone who has joined since 1996, not current members (owner, 2026-12-21): never word it as
+    "members today" / "current members"; use "since we began". Trustee names / branch contacts are filled in by staff later; empty fields must render gracefully (hide, not "undefined").
 - **The logo (`public/vanwods-logo.png`) has a white background → the header/logo area must stay white.**
   Staff can replace it in Pages CMS (`settings.json` → `logo`, "Notice, numbers and contact"); empty = the standard file.
   Use `logoSrc` from `src/lib/logo.ts`. Never put the bare logo on green/photos (white box); it needs a white shape. Home (owner, 2026-12-21): the logo sits on a
