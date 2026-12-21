@@ -43,9 +43,8 @@ Two audiences, two paths:
     "members today" / "current members"; use "since we began". Trustee names / branch contacts are filled in by staff later; empty fields must render gracefully (hide, not "undefined").
 - **The logo (`public/vanwods-logo.png`) has a white background → the header/logo area must stay white.**
   Staff can replace it in Pages CMS (`settings.json` → `logo`, "Notice, numbers and contact"); empty = the standard file.
-  Use `logoSrc` from `src/lib/logo.ts`. Never put the bare logo on green/photos (white box); it needs a white shape. Home (owner, 2026-12-21): the logo sits on a
-  plain white tropical leaf (no veins, short stem) at the bottom right of the top photo on every screen, above the
-  ridgeline and never over text or numbers (`home.hero_logo_show`, replaces the taro leaf).
+  Use `logoSrc` from `src/lib/logo.ts`. Never put the bare logo on green/photos (white box); it needs a white shape. Home (owner, 2026-12-21, final): the logo sits on a
+  small white plate on the left, above the big title (`home.hero_logo_show`). The white leaf on the photo was tried and dropped.
   The older spot under the top (`home.logo_show`, beside the numbers) is off by default. Owner wants a Pacific/Vanuatu feel (tropical flowers) and no "VANWODS" text in the tab icon.
   Tab icon (owner, 2026-12-21) = the three dots cut unchanged from the logo, on white (`public/favicon-32.png`, `favicon.png`,
   `apple-touch-icon.png`). Do not redraw or recolour them.
