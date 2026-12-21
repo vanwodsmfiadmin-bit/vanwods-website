@@ -12,12 +12,14 @@ const heading = (h?: string | null) => (h && !same(h) ? h : '');
 const principles = (about.principles ?? []).filter(filled);
 const values = (about.values ?? []).filter(filled);
 const milestones = (about.milestones ?? []).filter(filled);
+// Introduction: paragraphs are separated by an empty line; the first one is shown large.
+const intro = (about.definition ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
 ---
 {part === 'definition' ? (
   <section class={`sec sec--${bg}`}>
     <div class="wrap definition">
       {heading(about.definition_title) && <h2>{heading(about.definition_title)}</h2>}
-      {about.definition && <p class="definition-text">{about.definition}</p>}
+      {intro.map((x, i) => <p class={i === 0 ? 'definition-text' : 'definition-more'}>{x}</p>)}
     </div>
   </section>
 ) : part === 'values' ? (
@@ -89,6 +91,7 @@ const milestones = (about.milestones ?? []).filter(filled);
   .sec--gold { background: var(--gold); }
   .definition { max-width: 52rem; }
   .definition-text { font-family: var(--head); font-variation-settings: 'SOFT' 100; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4; margin: 0; }
+  .definition-more { max-width: 44rem; margin: 1.25rem 0 0; font-size: 1.1rem; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .history :global(.history-photo) { aspect-ratio: 3 / 2; margin-top: 1.75rem; }
   :global(.wide-photo) { aspect-ratio: 21 / 8; max-height: 520px; width: 100%; }

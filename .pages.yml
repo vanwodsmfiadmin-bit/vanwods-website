@@ -689,12 +689,12 @@ content:
         label: Introduction
         type: text
       - name: definition_title
-        label: What VANWODS means – heading
+        label: Who we are – heading
         type: string
       - name: definition
-        label: What VANWODS means – text
+        label: Who we are – introduction
         type: text
-        description: What the name VANWODS stands for, in one or two short sentences. Leave empty to hide this part.
+        description: A short introduction to VANWODS (what kind of organisation it is and who it serves). Separate paragraphs with an empty line. The first paragraph is shown in large letters, so keep it to one sentence. Leave empty to hide this part.
       - name: section_order
         label: Parts shown on the Who we are page
         type: select
@@ -702,7 +702,7 @@ content:
         description: The Who we are page (/about/) is a short overview. Choose the few parts to show on it and drag them into order. Keep it short, people do not scroll far. Mission and values, history and governance also each have a page of their own (in the About us menu), whether or not you show them here. A part with no text is hidden.
         options:
           values:
-            - { value: definition, label: What VANWODS means }
+            - { value: definition, label: Who we are (introduction) }
             - { value: values, label: Principles and values }
             - { value: history, label: History and milestones }
             - { value: mission, label: Mission }

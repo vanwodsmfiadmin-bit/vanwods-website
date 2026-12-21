@@ -104,7 +104,7 @@ Two audiences, two paths:
   (`src/pages/about/[part].astro`, parts in `src/components/AboutPart.astro`, list in `src/lib/about.ts`). Page titles: `about.*_page_title`.
   `section_order` (CMS "Parts shown on the Who we are page") now picks the few parts shown on `/about/` (no auto-append; keep it short).
   Every About page ends with "More about us" links (`AboutMore.astro`, follows the About dropdown in `menu.json`). An empty part has no page.
-  "What VANWODS means" (`definition`) explains the name.
+  The `definition` part is now the "Who we are" introduction (owner, 2026-12-21: microfinance institution, NGO, for women); paragraphs split on empty lines, the first is shown large.
 - Branches have a `closed` switch: the office is greyed out with `settings.branch_closed_label` (footer, join, contact)
   and its contact details are hidden.
 - Inner pages show breadcrumbs (`Breadcrumbs.astro`, in `PageHero`); names and parents come from the menu in `src/lib/nav.ts` (`trailFor`).
