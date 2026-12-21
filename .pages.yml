@@ -326,8 +326,8 @@ content:
       - name: hero_logo_show
         label: Show the logo above the big title at the top
         type: boolean
-        default: true
-        description: The VANWODS logo sits on a small white plate above the big title, on the left of the top photo. The logo itself is changed under "Notice, numbers and contact".
+        default: false
+        description: The VANWODS logo sits on a white plate above the big title, next to the top photo. The logo itself is changed under "Notice, numbers and contact".
       - name: logo_show
         label: Show the logo under the big top photo
         type: boolean

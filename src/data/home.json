@@ -6,7 +6,7 @@
   "hero_image_position": "left-little",
   "hero_button_join": "Join us",
   "hero_button_support": "Support our work",
-  "hero_logo_show": true,
+  "hero_logo_show": false,
   "logo_show": false,
   "paths_title": "Get involved to improve our economy",
   "member_title": "Financial Access to Improve Your Life",
