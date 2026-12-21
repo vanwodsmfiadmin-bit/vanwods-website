@@ -198,14 +198,13 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .hero-media :global(.hero-slot) { position: absolute; inset: 0; }
   .hero-media :global(.hero-taro) { position: absolute; left: -46px; top: 9%; width: 112px; color: var(--gold); transform: rotate(-24deg); z-index: 2; }
   /* Logo on a small white plate above the big title (owner, 2026-12-21). */
-  .hero-logo { display: inline-block; background: #fff; padding: .7rem 1rem; border-radius: var(--radius); margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-  .hero-logo img { display: block; width: clamp(170px, 16vw, 220px); height: auto; }
+  .hero-logo { display: block; background: #fff; padding: clamp(.9rem, 1.6vw, 1.4rem) clamp(1rem, 2vw, 1.75rem); border-radius: var(--radius); margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .hero-logo img { display: block; width: 100%; height: auto; }
   .hero :global(.hero-ridge) { position: absolute; left: 0; right: 0; bottom: -3px; z-index: 3; }
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; min-height: 0; }
     .hero-media { order: -1; aspect-ratio: 4 / 3; max-height: 60vh; }
     .hero-media :global(.hero-taro) { left: auto; right: 12px; top: auto; bottom: -26px; width: 78px; transform: rotate(16deg); }
-    .hero-logo img { width: 170px; }
     .hero-copy { padding: 2.5rem 1.25rem calc(56px + 2.5rem); }
     .hero h1 { font-size: clamp(2.3rem, 10vw, 3rem); }
     .home-logo { padding-left: 46px; }
